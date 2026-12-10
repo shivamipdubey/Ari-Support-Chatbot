@@ -96,9 +96,12 @@ def test_timeout_goes_to_human_never_low(monkeypatch):
     import httpx
     from openai import APITimeoutError
     _fast(monkeypatch)
-    r, f = _run("I'm stressed about exams", APITimeoutError(request=httpx.Request("POST", "https://x")), json.dumps(GOOD))
+    t = lambda: APITimeoutError(request=httpx.Request("POST", "https://x"))
+    r, f = _run("I'm stressed about exams", t(), t(), t(), json.dumps(GOOD))
     assert r["rule_fired"] == "timeout" and r["needs_human_review"] is True and r["risk_level"] is None
-    assert r["recommended_resource_type"] == "human_escalation" and len(f.sent) == 1  # no second call
+    assert r["recommended_resource_type"] == "human_escalation" and len(f.sent) == 3  # first call plus 2 retries, then stop
+    r, f = _run("I'm stressed about exams", t(), t(), json.dumps(GOOD))
+    assert r["primary_category"] == "WEL" and r["rule_fired"] != "timeout" and len(f.sent) == 3
 
 
 def test_client_timeout_and_no_sdk_retries(monkeypatch):

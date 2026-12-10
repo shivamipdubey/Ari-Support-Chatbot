@@ -228,7 +228,13 @@ def classify(transcript: str, client=None, sleep=time.sleep, system: str = None,
     for attempt in range(2):
         extra = note + ("" if attempt == 0 else f"\n\nYour last output failed validation: {last_error}. Return only the JSON object with every field.")
         try:
-            raw, w, (ti, to) = call_model(client, transcript, extra, system)
+            for t in range(config.SETTINGS["timeout_retries"] + 1):   # the free endpoint stalls at times: retry a timeout
+                try:
+                    raw, w, (ti, to) = call_model(client, transcript, extra, system)
+                    break
+                except (APITimeoutError, TimeoutError):
+                    if t == config.SETTINGS["timeout_retries"]:
+                        raise
             waited, tok_in, tok_out = waited + w, tok_in + ti, tok_out + to
             result = apply_rules(Classification(**parse_json(raw)), transcript)
             result["attempts"] = attempt + 1
@@ -236,8 +242,8 @@ def classify(transcript: str, client=None, sleep=time.sleep, system: str = None,
         except (ValueError, ValidationError, json.JSONDecodeError) as e:
             last_error = str(e)[:300]
         except (APITimeoutError, TimeoutError):
-            # No retry: the student is waiting. A person reviews, risk stays unknown, never low.
-            result = failure_record(transcript, f"TIMEOUT after {config.SETTINGS['model_timeout_s']} s")
+            # Every retry timed out. A person reviews, risk stays unknown, never low.
+            result = failure_record(transcript, f"TIMEOUT after {config.SETTINGS['timeout_retries'] + 1} tries of {config.SETTINGS['model_timeout_s']} s")
             result.update(rule_fired="timeout", attempts=attempt + 1)
             break
         except Exception as e:  # API error, timeout, rate limit

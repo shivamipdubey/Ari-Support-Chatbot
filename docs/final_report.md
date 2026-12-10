@@ -130,6 +130,7 @@ Full text: `docs/ux_review.md`.
 - Negations, hyperbole and research questions that contain crisis words escalate.
 - Campus crisis contacts are TEMP placeholders, and many cards are only scraped and not checked by a person.
 - Some campuses have no academic advising card; Northeastern is one, so its coursework students get Disability Services.
+- `escalation_contacts.json` has no domestic-violence or stalking hotline. SAF escalations show 988, 911 and RAINN, which covers sexual assault only. A person should verify and add the National Domestic Violence Hotline.
 - There is no chunking or multi-query retrieval, which the card-shaped library doesn't need.
 - The free NVIDIA endpoint has no service guarantee, and its data-use terms must be recorded before any test beyond the class demo.
 - The provider's own safety filter blocked nothing in our runs, but it could soften distress language without warning.

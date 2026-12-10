@@ -104,9 +104,10 @@ def test_near_miss_goes_to_human_review_not_escalation(mk):
 def test_timeout_goes_to_human_review(mk):
     from openai import APITimeoutError
     import httpx
-    g, f, s, _ = mk(APITimeoutError(request=httpx.Request("POST", "https://x")))
+    g, f, s, _ = mk(*(APITimeoutError(request=httpx.Request("POST", "https://x")) for _ in range(3)))
     out = G.chat_turn(g, "a", "hello")
-    assert out["route"] == "human_review" and out["classification"]["risk_level"] is None and s.sent == []
+    assert out["route"] == "human_review" and out["classification"]["rule_fired"] == "timeout"
+    assert out["classification"]["risk_level"] is None and s.sent == [] and len(f.sent) == 3
 
 
 def test_topic_change_keeps_followup_counts_per_topic(mk):
