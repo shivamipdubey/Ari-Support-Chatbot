@@ -56,3 +56,14 @@ Prompt and model changes. Every entry names the version, the change, and the har
   correct, 0 invented resources, every off-topic query gets no resource and an offer of a person.
 - Two categories: one card each (FIN basic needs plus ACA advising on the two-category query).
 - Phase 2 gate rerun with retrieval: 10/10 (one earlier run 9/10 on a 12 s model timeout, routed to human review).
+
+## 2026-12-10, Phase 4
+- app/log.py: one JSON line per turn (23 allow-listed fields: ids, labels, route, resource ids, latency, prompt and
+  completion tokens, model, prompt version) plus thumbs up/down lines. Any string that is not an id or code, or that
+  looks like an email or phone, is written as [REDACTED]; unknown fields are dropped.
+- app/classify.py returns prompt_tokens and completion_tokens, summed over attempts. Prompt unchanged.
+- eval/metrics.py: escalation rate, human review rate, containment, task success, p50/p95 latency, tokens and cost per
+  resolution (price per million tokens in settings, 0 on the free tier), thumbs-up rate.
+- Phase 4 gate (eval/log_gate.py, one 6-turn session with a name, email and phone, real model): pass. 6 rows for
+  6 turns, every field present, no PII or message words in the log, tokens on all 4 model turns (about 1,300 in and
+  200 out per call).

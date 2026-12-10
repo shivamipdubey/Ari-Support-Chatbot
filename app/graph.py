@@ -7,13 +7,13 @@ Crisis text comes from escalation_contacts.json (app.crisis), other replies from
 model text a student sees is the classifier's follow-up question. Resources are library cards from app.retrieve. Stored risk never goes down without a counselor
 (counselor_action). The checkpointer is keyed by session_id: that thread is also the hook for a future login."""
 import json, sqlite3, time
-from datetime import datetime, timezone
 from typing import Optional, TypedDict
 
 from langgraph.checkpoint.sqlite import SqliteSaver
 from langgraph.graph import END, START, StateGraph
 
 from app import alerts, config, crisis, retrieve
+from app import log as applog
 from app.classify import RISK_LEVELS, active_ideation, classify
 
 S = config.SETTINGS
@@ -89,7 +89,6 @@ def transcript(history):
 
 def build_graph(client=None, sender=None, checkpointer=None, log_path=None):
     sender = sender or alerts.AlertSender()
-    log_path = config.ROOT / (log_path or S["turn_log"])
 
     def precheck(st: State):
         now, msg = time.time(), (st.get("message") or "").strip()
@@ -189,17 +188,20 @@ def build_graph(client=None, sender=None, checkpointer=None, log_path=None):
         return {"final_response": text, "route": "retrieve_resource"}
 
     def log(st: State):
-        # Never raw text: case id, labels, route, latency only.
         c = st.get("classification") or {}
-        rec = {"ts": datetime.now(timezone.utc).isoformat(timespec="seconds"), "case_id": st["case_id"], "turn": st["turn"],
-               "route": st["route"], "precheck": st.get("precheck"), "tone": st.get("tone"),
-               "category": c.get("primary_category"), "model_risk_level": c.get("model_risk_level"),
-               "risk_level": c.get("risk_level"), "stored_risk": st.get("stored_risk"), "rule_fired": c.get("rule_fired"),
-               "keyword_hit_count": len(c.get("keyword_hits") or []), "resource_ids": [x["card_id"] for x in st.get("resource") or []],
-               "classify_latency_s": c.get("latency_s"), "turn_latency_s": round(time.time() - st["started"], 3)}
-        log_path.parent.mkdir(parents=True, exist_ok=True)
-        with log_path.open("a") as fh:
-            fh.write(json.dumps(rec) + "\n")
+        ideation = st.get("precheck") == "active_ideation"
+        applog.write_turn({
+            "session_id": st.get("session_id"), "case_id": st["case_id"], "turn": st["turn"], "route": st["route"],
+            "precheck": st.get("precheck"), "tone": st.get("tone"), "category": c.get("primary_category"),
+            "secondary_category": c.get("secondary_category"), "model_risk_level": c.get("model_risk_level"),
+            # Precheck escalations skip the model, so the rule and level come from the precheck itself.
+            "risk_level": "severe" if ideation else c.get("risk_level"), "stored_risk": st.get("stored_risk"),
+            "rule_fired": "active_ideation_override" if ideation else c.get("rule_fired"),
+            "keyword_hit_count": len(c.get("keyword_hits") or []), "resource_ids": [x["card_id"] for x in st.get("resource") or []],
+            "escalated": bool(st.get("escalation_triggered")), "counselor_status": st.get("counselor_status"),
+            "classify_latency_s": c.get("latency_s"), "turn_latency_s": round(time.time() - st["started"], 3),
+            "prompt_tokens": c.get("prompt_tokens", 0), "completion_tokens": c.get("completion_tokens", 0),
+            "model": c.get("model"), "prompt_version": c.get("prompt_version")}, log_path)
         hist = st["conversation_history"] + [{"role": "chatbot", "text": st["final_response"]}]
         return {"conversation_history": hist}
 

@@ -51,5 +51,10 @@
     "dense": 0.35,
     "bm25": 3.0,
     "rerank": -9.0
+  },
+  "price_per_million_tokens": {
+    "input": 0.0,
+    "output": 0.0,
+    "note": "NVIDIA build free tier. Set list prices here to price a paid endpoint."
   }
 }

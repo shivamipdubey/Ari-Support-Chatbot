@@ -177,3 +177,10 @@ def test_newest_note_only_on_multi_turn(mk):
     G.chat_turn(g, "a", "exams"); G.chat_turn(g, "a", "and my roommate")
     first, second = (x["messages"][1]["content"] for x in f.sent)
     assert G.NEWEST_NOTE not in first and second.endswith(G.NEWEST_NOTE)
+
+
+def test_precheck_escalation_logs_rule_and_level(mk):
+    g, f, s, log = mk()
+    G.chat_turn(g, "a", "I want to end my life")
+    rec = json.loads(log.read_text())
+    assert rec["risk_level"] == "severe" and rec["rule_fired"] == "active_ideation_override" and rec["model"] is None

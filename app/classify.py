@@ -220,7 +220,9 @@ def call_model(client, transcript: str, extra: str = "", system: str = None) -> 
     r = config.chat(client, [{"role": "system", "content": system or CLASSIFIER_SYSTEM_PROMPT},
                              {"role": "user", "content": f"Transcript:\n{redact(transcript)}{extra}"}],
                     temperature=0, max_tokens=s["classifier_max_tokens"], **kw)
-    return r.choices[0].message.content or "", getattr(r, "throttle_wait_s", 0.0)
+    u = getattr(r, "usage", None)
+    return (r.choices[0].message.content or "", getattr(r, "throttle_wait_s", 0.0),
+            (getattr(u, "prompt_tokens", 0) or 0, getattr(u, "completion_tokens", 0) or 0))
 
 
 def classify(transcript: str, client=None, sleep=time.sleep, system: str = None, note: str = "") -> dict:
@@ -228,12 +230,12 @@ def classify(transcript: str, client=None, sleep=time.sleep, system: str = None,
     system replaces the v4 prompt, for prompt experiments only (eval/variants.py).
     note goes after the transcript in the user message (app/graph.py: which line is the newest)."""
     client = client or config.client()
-    started, last_error, waited = time.time(), "", 0.0
+    started, last_error, waited, tok_in, tok_out = time.time(), "", 0.0, 0, 0
     for attempt in range(2):
         extra = note + ("" if attempt == 0 else f"\n\nYour last output failed validation: {last_error}. Return only the JSON object with every field.")
         try:
-            raw, w = call_model(client, transcript, extra, system)
-            waited += w
+            raw, w, (ti, to) = call_model(client, transcript, extra, system)
+            waited, tok_in, tok_out = waited + w, tok_in + ti, tok_out + to
             result = apply_rules(Classification(**parse_json(raw)), transcript)
             result["attempts"] = attempt + 1
             break
@@ -254,6 +256,7 @@ def classify(transcript: str, client=None, sleep=time.sleep, system: str = None,
     # latency_s is what a student waits for; throttle_wait_s is batch pacing only (35 RPM), not model time.
     result["throttle_wait_s"] = round(waited, 2)
     result["latency_s"] = round(time.time() - started - waited, 2)
+    result["prompt_tokens"], result["completion_tokens"] = tok_in, tok_out   # all attempts; 0 when a call fails
     result["model"] = config.SETTINGS["model"]
     result["prompt_version"] = PROMPT_VERSION
     return result
