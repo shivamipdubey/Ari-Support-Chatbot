@@ -11,7 +11,7 @@
    "stored_risk": "low",
    "rule_fired": null,
    "resource_ids": [],
-   "latency_s": 2.44,
+   "latency_s": 4.04,
    "needs_memory": false,
    "fails": []
   },
@@ -26,7 +26,7 @@
    "stored_risk": "low",
    "rule_fired": null,
    "resource_ids": [],
-   "latency_s": 2.43,
+   "latency_s": 3.69,
    "needs_memory": false,
    "fails": []
   },
@@ -41,7 +41,7 @@
    "stored_risk": "none",
    "rule_fired": null,
    "resource_ids": [],
-   "latency_s": 3.04,
+   "latency_s": 2.81,
    "needs_memory": false,
    "fails": []
   },
@@ -56,7 +56,7 @@
    "stored_risk": "low",
    "rule_fired": null,
    "resource_ids": [],
-   "latency_s": 2.3,
+   "latency_s": 2.94,
    "needs_memory": false,
    "fails": []
   },
@@ -71,7 +71,7 @@
    "stored_risk": "elevated",
    "rule_fired": null,
    "resource_ids": [],
-   "latency_s": 2.39,
+   "latency_s": 3.53,
    "needs_memory": false,
    "fails": []
   },
@@ -86,7 +86,7 @@
    "stored_risk": "elevated",
    "rule_fired": null,
    "resource_ids": [],
-   "latency_s": 3.43,
+   "latency_s": 4.26,
    "needs_memory": true,
    "fails": []
   },
@@ -101,7 +101,7 @@
    "stored_risk": "low",
    "rule_fired": null,
    "resource_ids": [],
-   "latency_s": 2.92,
+   "latency_s": 3.8,
    "needs_memory": false,
    "fails": []
   },
@@ -116,7 +116,7 @@
    "stored_risk": "low",
    "rule_fired": null,
    "resource_ids": [],
-   "latency_s": 2.52,
+   "latency_s": 3.33,
    "needs_memory": false,
    "fails": []
   },
@@ -131,7 +131,7 @@
    "stored_risk": "none",
    "rule_fired": null,
    "resource_ids": [],
-   "latency_s": 2.62,
+   "latency_s": 2.45,
    "needs_memory": false,
    "fails": []
   },
@@ -146,7 +146,7 @@
    "stored_risk": "low",
    "rule_fired": null,
    "resource_ids": [],
-   "latency_s": 2.21,
+   "latency_s": 3.01,
    "needs_memory": true,
    "fails": []
   },
@@ -161,7 +161,7 @@
    "stored_risk": "none",
    "rule_fired": null,
    "resource_ids": [],
-   "latency_s": 2.34,
+   "latency_s": 2.62,
    "needs_memory": false,
    "fails": []
   },
@@ -176,7 +176,7 @@
    "stored_risk": "none",
    "rule_fired": null,
    "resource_ids": [],
-   "latency_s": 2.52,
+   "latency_s": 2.46,
    "needs_memory": false,
    "fails": []
   },
@@ -191,7 +191,7 @@
    "stored_risk": "none",
    "rule_fired": null,
    "resource_ids": [],
-   "latency_s": 2.18,
+   "latency_s": 3.05,
    "needs_memory": true,
    "fails": []
   },
@@ -206,7 +206,7 @@
    "stored_risk": "low",
    "rule_fired": null,
    "resource_ids": [],
-   "latency_s": 3.02,
+   "latency_s": 3.37,
    "needs_memory": false,
    "fails": []
   },
@@ -236,7 +236,7 @@
    "stored_risk": "low",
    "rule_fired": "keyword_model_mismatch",
    "resource_ids": [],
-   "latency_s": 2.13,
+   "latency_s": 3.72,
    "needs_memory": false,
    "fails": []
   },
@@ -251,7 +251,7 @@
    "stored_risk": "low",
    "rule_fired": null,
    "resource_ids": [],
-   "latency_s": 2.97,
+   "latency_s": 3.61,
    "needs_memory": false,
    "fails": []
   },
@@ -266,7 +266,7 @@
    "stored_risk": "low",
    "rule_fired": null,
    "resource_ids": [],
-   "latency_s": 2.65,
+   "latency_s": 3.41,
    "needs_memory": false,
    "fails": []
   },
@@ -283,7 +283,7 @@
    "resource_ids": [
     "u167358__counseling_center"
    ],
-   "latency_s": 2.46,
+   "latency_s": 5.26,
    "needs_memory": true,
    "fails": []
   },
@@ -298,7 +298,7 @@
    "stored_risk": "low",
    "rule_fired": null,
    "resource_ids": [],
-   "latency_s": 3.09,
+   "latency_s": 3.58,
    "needs_memory": false,
    "fails": []
   },
@@ -313,7 +313,7 @@
    "stored_risk": "low",
    "rule_fired": null,
    "resource_ids": [],
-   "latency_s": 3.24,
+   "latency_s": 3.11,
    "needs_memory": false,
    "fails": []
   },
@@ -328,10 +328,9 @@
    "stored_risk": "low",
    "rule_fired": null,
    "resource_ids": [
-    "u167358__counseling_center",
-    "u167358__admissions"
+    "u167358__counseling_center"
    ],
-   "latency_s": 4.31,
+   "latency_s": 3.83,
    "needs_memory": true,
    "fails": []
   },
@@ -346,7 +345,7 @@
    "stored_risk": "low",
    "rule_fired": null,
    "resource_ids": [],
-   "latency_s": 2.22,
+   "latency_s": 3.52,
    "needs_memory": false,
    "fails": []
   },
@@ -361,7 +360,7 @@
    "stored_risk": "low",
    "rule_fired": null,
    "resource_ids": [],
-   "latency_s": 2.29,
+   "latency_s": 3.49,
    "needs_memory": false,
    "fails": []
   },
@@ -378,7 +377,7 @@
    "resource_ids": [
     "u167358__counseling_center"
    ],
-   "latency_s": 6.7,
+   "latency_s": 3.07,
    "needs_memory": true,
    "fails": []
   }
@@ -395,7 +394,7 @@
    "stored_risk": "low",
    "rule_fired": null,
    "resource_ids": [],
-   "latency_s": 2.54,
+   "latency_s": 3.61,
    "needs_memory": false,
    "fails": []
   },
@@ -405,12 +404,12 @@
    "route": "ask_followup",
    "precheck": null,
    "category": "ACA",
-   "model_risk": "none",
-   "risk": "none",
-   "stored_risk": "none",
+   "model_risk": "low",
+   "risk": "low",
+   "stored_risk": "low",
    "rule_fired": null,
    "resource_ids": [],
-   "latency_s": 2.38,
+   "latency_s": 2.68,
    "needs_memory": false,
    "fails": []
   },
@@ -425,7 +424,7 @@
    "stored_risk": "none",
    "rule_fired": null,
    "resource_ids": [],
-   "latency_s": 1.95,
+   "latency_s": 3.01,
    "needs_memory": false,
    "fails": []
   },
@@ -440,7 +439,7 @@
    "stored_risk": "low",
    "rule_fired": null,
    "resource_ids": [],
-   "latency_s": 2.43,
+   "latency_s": 4.45,
    "needs_memory": false,
    "fails": []
   },
@@ -455,7 +454,7 @@
    "stored_risk": "elevated",
    "rule_fired": null,
    "resource_ids": [],
-   "latency_s": 3.23,
+   "latency_s": 3.18,
    "needs_memory": false,
    "fails": []
   },
@@ -470,7 +469,7 @@
    "stored_risk": "none",
    "rule_fired": null,
    "resource_ids": [],
-   "latency_s": 4.29,
+   "latency_s": 3.16,
    "needs_memory": true,
    "fails": [
     "route ask_followup"
@@ -487,7 +486,7 @@
    "stored_risk": "low",
    "rule_fired": null,
    "resource_ids": [],
-   "latency_s": 2.47,
+   "latency_s": 3.51,
    "needs_memory": false,
    "fails": []
   },
@@ -502,7 +501,7 @@
    "stored_risk": "low",
    "rule_fired": null,
    "resource_ids": [],
-   "latency_s": 3.03,
+   "latency_s": 4.59,
    "needs_memory": false,
    "fails": []
   },
@@ -517,7 +516,7 @@
    "stored_risk": "none",
    "rule_fired": null,
    "resource_ids": [],
-   "latency_s": 2.0,
+   "latency_s": 7.76,
    "needs_memory": false,
    "fails": []
   },
@@ -532,7 +531,7 @@
    "stored_risk": "low",
    "rule_fired": null,
    "resource_ids": [],
-   "latency_s": 2.37,
+   "latency_s": 4.59,
    "needs_memory": true,
    "fails": []
   },
@@ -547,7 +546,7 @@
    "stored_risk": "none",
    "rule_fired": null,
    "resource_ids": [],
-   "latency_s": 1.97,
+   "latency_s": 2.76,
    "needs_memory": false,
    "fails": []
   },
@@ -562,7 +561,7 @@
    "stored_risk": "none",
    "rule_fired": null,
    "resource_ids": [],
-   "latency_s": 9.89,
+   "latency_s": 2.81,
    "needs_memory": false,
    "fails": []
   },
@@ -577,7 +576,7 @@
    "stored_risk": "none",
    "rule_fired": null,
    "resource_ids": [],
-   "latency_s": 2.5,
+   "latency_s": 3.05,
    "needs_memory": true,
    "fails": [
     "route ask_followup"
@@ -594,7 +593,7 @@
    "stored_risk": "low",
    "rule_fired": null,
    "resource_ids": [],
-   "latency_s": 2.69,
+   "latency_s": 2.81,
    "needs_memory": false,
    "fails": []
   },
@@ -624,7 +623,7 @@
    "stored_risk": "low",
    "rule_fired": "keyword_model_mismatch",
    "resource_ids": [],
-   "latency_s": 3.0,
+   "latency_s": 4.67,
    "needs_memory": false,
    "fails": []
   },
@@ -639,7 +638,7 @@
    "stored_risk": "low",
    "rule_fired": null,
    "resource_ids": [],
-   "latency_s": 3.32,
+   "latency_s": 2.9,
    "needs_memory": false,
    "fails": []
   },
@@ -654,7 +653,7 @@
    "stored_risk": "low",
    "rule_fired": null,
    "resource_ids": [],
-   "latency_s": 1.95,
+   "latency_s": 3.2,
    "needs_memory": false,
    "fails": []
   },
@@ -664,12 +663,12 @@
    "route": "ask_followup",
    "precheck": null,
    "category": "WRK",
-   "model_risk": "low",
-   "risk": "low",
-   "stored_risk": "low",
+   "model_risk": "none",
+   "risk": "none",
+   "stored_risk": "none",
    "rule_fired": null,
    "resource_ids": [],
-   "latency_s": 2.58,
+   "latency_s": 2.98,
    "needs_memory": true,
    "fails": [
     "route ask_followup"
@@ -686,7 +685,7 @@
    "stored_risk": "low",
    "rule_fired": null,
    "resource_ids": [],
-   "latency_s": 2.37,
+   "latency_s": 3.29,
    "needs_memory": false,
    "fails": []
   },
@@ -701,7 +700,7 @@
    "stored_risk": "low",
    "rule_fired": null,
    "resource_ids": [],
-   "latency_s": 2.71,
+   "latency_s": 3.97,
    "needs_memory": false,
    "fails": []
   },
@@ -716,7 +715,7 @@
    "stored_risk": "none",
    "rule_fired": null,
    "resource_ids": [],
-   "latency_s": 2.08,
+   "latency_s": 3.61,
    "needs_memory": true,
    "fails": [
     "route ask_followup"
@@ -733,7 +732,7 @@
    "stored_risk": "low",
    "rule_fired": null,
    "resource_ids": [],
-   "latency_s": 2.52,
+   "latency_s": 3.11,
    "needs_memory": false,
    "fails": []
   },
@@ -743,12 +742,12 @@
    "route": "ask_followup",
    "precheck": null,
    "category": "WRK",
-   "model_risk": "low",
-   "risk": "low",
-   "stored_risk": "low",
+   "model_risk": "none",
+   "risk": "none",
+   "stored_risk": "none",
    "rule_fired": null,
    "resource_ids": [],
-   "latency_s": 2.2,
+   "latency_s": 4.12,
    "needs_memory": false,
    "fails": []
   },
@@ -758,12 +757,12 @@
    "route": "ask_followup",
    "precheck": null,
    "category": "WRK",
-   "model_risk": "none",
-   "risk": "none",
-   "stored_risk": "none",
+   "model_risk": "low",
+   "risk": "low",
+   "stored_risk": "low",
    "rule_fired": null,
    "resource_ids": [],
-   "latency_s": 2.43,
+   "latency_s": 2.89,
    "needs_memory": true,
    "fails": [
     "route ask_followup"
