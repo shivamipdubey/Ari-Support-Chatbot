@@ -1,0 +1,102 @@
+[
+ {
+  "state": "NJ",
+  "university": "Rutgers University-New Brunswick",
+  "city": "New Brunswick",
+  "office": "Rutgers Health Services, Counseling (CAPS)",
+  "phone": "848-932-7402",
+  "after_hours": "848-932-7884, press 2",
+  "address": "Hurtado Health Center, 11 Bishop Place, New Brunswick, NJ 08901",
+  "hours": "Mon, Tue, Thu, Fri 8:30 a.m.-4:30 p.m., Wed 10:30 a.m.-4:30 p.m.",
+  "source": "https://health.rutgers.edu/medical-and-counseling-services/counseling-services/crisis-intervention",
+  "links": {}
+ },
+ {
+  "state": "NM",
+  "university": "University of New Mexico",
+  "city": "Albuquerque",
+  "office": "Student Health and Counseling (SHAC)",
+  "phone": "(505) 277-3136",
+  "after_hours": "Call 988",
+  "address": "Student Health and Counseling, Building 73, Albuquerque, NM",
+  "hours": null,
+  "source": "https://shac.unm.edu/counseling/after-hours.html",
+  "links": {}
+ },
+ {
+  "state": "NY",
+  "university": "New York University",
+  "city": "New York",
+  "office": "NYU Wellness Exchange",
+  "phone": "212-443-9999",
+  "after_hours": "212-443-1000 (as listed on the NYU health and wellness page)",
+  "address": null,
+  "hours": "Mon-Fri 9:00 a.m.-5:00 p.m.",
+  "source": "https://nyu.edu/students/health-and-wellness.html",
+  "links": {}
+ },
+ {
+  "state": "NC",
+  "university": "North Carolina State University",
+  "city": "Raleigh",
+  "office": "Counseling Center",
+  "phone": "919-515-2423",
+  "after_hours": "919-515-2423, select option 2",
+  "address": "2nd Floor, Campus Health Center, 2815 Cates Avenue, Raleigh, NC 27695",
+  "hours": null,
+  "source": "https://counseling.dasa.ncsu.edu/get-started/in-crisis",
+  "links": {}
+ },
+ {
+  "state": "ND",
+  "university": "North Dakota State University",
+  "city": "Fargo",
+  "office": "NDSU Counseling Center",
+  "phone": "(701) 231-7671",
+  "after_hours": "FirstLink 24/7: 701-235-7335",
+  "address": "NDSU Dept. 2841, P.O. Box 6050, Fargo, ND 58108",
+  "hours": null,
+  "source": "https://www.ndsu.edu/counseling/about/contact_information",
+  "links": {
+   "basic_needs": "https://www.ndsu.edu/deanofstudents/basicneeds/health"
+  },
+  "after_hours_url": "https://ndsu.edu/counseling/student_crisis_intervention"
+ },
+ {
+  "state": "OH",
+  "university": "The Ohio State University",
+  "city": "Columbus",
+  "office": "Counseling and Consultation Service",
+  "phone": "614-292-5766",
+  "after_hours": "614-292-5766, option 2",
+  "address": "1640 Neil Avenue, Columbus, OH 43201",
+  "hours": null,
+  "source": "https://ccs.osu.edu/urgent-assistance",
+  "links": {}
+ },
+ {
+  "state": "OK",
+  "university": "University of Oklahoma",
+  "city": "Norman",
+  "office": "University Counseling Center",
+  "phone": "405-325-2911",
+  "after_hours": "TimelyCare 24/7 emotional support (free for OU students): 833-484-6359",
+  "address": "620 Elm Ave. Rm 201, Norman, OK 73019",
+  "hours": "Mon-Fri 8:00 a.m.-5:00 p.m. CST",
+  "source": "https://ou.edu/content/ucc/contact",
+  "links": {},
+  "after_hours_url": "https://ou.edu/content/ucc/services/telus-health-student-support"
+ },
+ {
+  "state": "OR",
+  "university": "Oregon State University",
+  "city": "Corvallis",
+  "office": "Counseling & Psychological Services (CAPS)",
+  "phone": "541-737-2131",
+  "after_hours": "541-737-2131 anytime, 24/7, option 1 after hours",
+  "address": "Snell Hall, 5th Floor, Corvallis, OR 97331",
+  "hours": null,
+  "source": "https://counseling.oregonstate.edu/crisis-resources",
+  "links": {}
+ }
+]

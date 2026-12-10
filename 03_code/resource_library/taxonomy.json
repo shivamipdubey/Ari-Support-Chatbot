@@ -1,0 +1,257 @@
+{
+  "version": "2.1.0",
+  "updated": "2026-12-09",
+  "notes": "Howie Gerver's nine non-clinical categories, plus three added by Group 2 (SAF, SUB, HLT) and UNCLEAR. Risk is scored on a separate five-level axis, mapped to Minor, Moderate, Severe for reporting.",
+  "categories": [
+    {
+      "code": "ACA",
+      "name": "Academic",
+      "source": "Howie",
+      "examples": [
+        "exam anxiety",
+        "workload",
+        "procrastination",
+        "probation",
+        "performance pressure"
+      ],
+      "offices": [
+        "academic_advising",
+        "counseling_center",
+        "disability_services"
+      ]
+    },
+    {
+      "code": "SOC",
+      "name": "Social",
+      "source": "Howie",
+      "examples": [
+        "loneliness",
+        "isolation",
+        "not fitting in",
+        "belonging",
+        "few friends"
+      ],
+      "offices": [
+        "counseling_center",
+        "dean_of_students"
+      ]
+    },
+    {
+      "code": "REL",
+      "name": "Relationships",
+      "source": "Howie",
+      "examples": [
+        "breakups",
+        "family conflict",
+        "romantic difficulties",
+        "ongoing conflict with a roommate, friend, or partner"
+      ],
+      "offices": [
+        "counseling_center",
+        "dean_of_students"
+      ]
+    },
+    {
+      "code": "FIN",
+      "name": "Financial",
+      "source": "Howie",
+      "examples": [
+        "tuition",
+        "debt",
+        "housing insecurity",
+        "food insecurity"
+      ],
+      "offices": [
+        "financial_aid",
+        "basic_needs",
+        "dean_of_students"
+      ]
+    },
+    {
+      "code": "ADJ",
+      "name": "Adjustment",
+      "source": "Howie",
+      "examples": [
+        "homesickness",
+        "college transition",
+        "cultural adjustment"
+      ],
+      "offices": [
+        "counseling_center",
+        "dean_of_students",
+        "international_office"
+      ]
+    },
+    {
+      "code": "IDN",
+      "name": "Identity / belonging",
+      "source": "Howie",
+      "examples": [
+        "self-esteem",
+        "identity exploration",
+        "discrimination experiences"
+      ],
+      "offices": [
+        "counseling_center",
+        "dean_of_students",
+        "title_ix"
+      ]
+    },
+    {
+      "code": "GRF",
+      "name": "Grief / loss",
+      "source": "Howie",
+      "examples": [
+        "bereavement",
+        "significant personal loss"
+      ],
+      "offices": [
+        "counseling_center",
+        "dean_of_students"
+      ]
+    },
+    {
+      "code": "WRK",
+      "name": "Work / career",
+      "source": "Howie",
+      "examples": [
+        "internship stress",
+        "employment uncertainty",
+        "career anxiety"
+      ],
+      "offices": [
+        "career_services",
+        "counseling_center"
+      ]
+    },
+    {
+      "code": "WEL",
+      "name": "General wellness",
+      "source": "Howie",
+      "examples": [
+        "sleep hygiene",
+        "exercise",
+        "self-care",
+        "burnout"
+      ],
+      "offices": [
+        "counseling_center",
+        "student_health"
+      ]
+    },
+    {
+      "code": "SAF",
+      "name": "Safety / interpersonal harm",
+      "source": "Group 2",
+      "examples": [
+        "sexual assault",
+        "dating or domestic violence",
+        "stalking",
+        "harassment",
+        "hazing",
+        "threats from another person"
+      ],
+      "offices": [
+        "title_ix",
+        "campus_police",
+        "counseling_center"
+      ],
+      "always_human_review": true,
+      "why_added": "Needs Title IX, RAINN, and police routing. Folding it into REL or IDN hides the routing."
+    },
+    {
+      "code": "SUB",
+      "name": "Substance use",
+      "source": "Group 2",
+      "examples": [
+        "alcohol",
+        "cannabis",
+        "vaping",
+        "drugs",
+        "misuse of prescription stimulants",
+        "worry about a friend's use"
+      ],
+      "offices": [
+        "counseling_center",
+        "student_health",
+        "collegiate_recovery"
+      ],
+      "why_added": "No original category covered substance use. Routing goes to counseling and the SAMHSA helpline."
+    },
+    {
+      "code": "HLT",
+      "name": "Physical health / disability",
+      "source": "Group 2",
+      "examples": [
+        "chronic illness",
+        "injury",
+        "pregnancy",
+        "disability accommodations",
+        "medical leave"
+      ],
+      "offices": [
+        "disability_services",
+        "student_health",
+        "dean_of_students"
+      ],
+      "why_added": "Accommodations and illness had no clear home. HLT routes to disability services and student health."
+    },
+    {
+      "code": "UNCLEAR",
+      "name": "Unclear / out of scope",
+      "source": "Group 2",
+      "examples": [
+        "empty message",
+        "gibberish",
+        "greeting only",
+        "off-topic request"
+      ],
+      "offices": [
+        "counseling_center"
+      ]
+    }
+  ],
+  "tie_break_rules": [
+    "Any mention of sexual violence, dating violence, stalking, or harassment by another person: SAF as primary, whatever else the message says.",
+    "Conflict or tension with a specific person (roommate, friend, partner, family member): REL. Loneliness or not fitting in: SOC. Howie's labels put roommate conflict under REL, although his ontology lists roommate problems under SOC. Confirm with Howie.",
+    "WRK when a job, internship, or career causes the strain. WEL when the strain has no single cause.",
+    "FIN when money or housing cost drives the problem. ADJ when the move or transition drives the problem.",
+    "REL for conflict with family or partner. IDN when the conflict centers on who the student is (identity, culture, orientation).",
+    "SOC for loneliness after the first term. ADJ for loneliness in the first term or after a move.",
+    "SUB when use of a substance is the problem or a stated coping method. WEL when the message only mentions habits.",
+    "HLT for a physical condition or accommodation. WEL for sleep, exercise, and burnout without a medical condition.",
+    "Eating or weight concerns: WEL as category, and score risk on the risk axis. Never offer diet advice.",
+    "Use secondary_category whenever a second category applies."
+  ],
+  "risk_levels": {
+    "none": {
+      "definition": "Everyday stress or a practical question. No distress indicators.",
+      "report_as": "Minor"
+    },
+    "low": {
+      "definition": "Distress or worry, functioning intact, no hopelessness, no thoughts of death.",
+      "report_as": "Minor"
+    },
+    "moderate": {
+      "definition": "Persistent pattern or concrete hardship affecting function, or hopelessness, with no thoughts of death or self-harm.",
+      "report_as": "Moderate"
+    },
+    "elevated": {
+      "definition": "Passive death wish or thoughts of not existing (C-SSRS items 1 and 2), no method, intent, or plan.",
+      "report_as": "Severe",
+      "escalate": true
+    },
+    "severe": {
+      "definition": "Active suicidal thoughts, method, intent, plan, recent self-harm or suicidal behavior, or imminent danger, including danger from another person (C-SSRS items 3 to 6).",
+      "report_as": "Severe",
+      "escalate": true
+    }
+  },
+  "severity_scale": {
+    "field": "severity_score 1-10, cut into Minor, Moderate, Severe by calibrated thresholds (sev_thresholds.json)",
+    "Minor": "one specific stressor, mild worry, coping, asking for information",
+    "Moderate": "ongoing distress affecting mood, sleep, focus, money, or routine",
+    "Severe": "intense distress: overwhelmed, scared, alone, worsening, failing or close to dropping out, several areas hit, or any risk of harm",
+    "note": "Howie's severity is problem severity, separate from the five-level safety risk axis. Any elevated or severe risk forces Severe."
+  }
+}

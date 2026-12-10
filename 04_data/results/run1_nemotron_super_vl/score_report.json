@@ -1,0 +1,262 @@
+{
+ "n_answers": 1000,
+ "n_matched": 1000,
+ "n_unmatched": 0,
+ "unmatched_ids": [],
+ "category_accuracy": 0.935,
+ "category_macro_f1": 0.939,
+ "category_per_class": [
+  {
+   "class": "ACA",
+   "support": 106,
+   "tp": 106,
+   "fp": 1,
+   "fn": 0,
+   "tn": 893,
+   "precision": 0.991,
+   "recall": 1.0,
+   "f1": 0.995,
+   "specificity": 0.999
+  },
+  {
+   "class": "SOC",
+   "support": 116,
+   "tp": 116,
+   "fp": 61,
+   "fn": 0,
+   "tn": 823,
+   "precision": 0.655,
+   "recall": 1.0,
+   "f1": 0.792,
+   "specificity": 0.931
+  },
+  {
+   "class": "REL",
+   "support": 131,
+   "tp": 72,
+   "fp": 0,
+   "fn": 59,
+   "tn": 869,
+   "precision": 1.0,
+   "recall": 0.55,
+   "f1": 0.709,
+   "specificity": 1.0
+  },
+  {
+   "class": "FIN",
+   "support": 107,
+   "tp": 107,
+   "fp": 0,
+   "fn": 0,
+   "tn": 893,
+   "precision": 1.0,
+   "recall": 1.0,
+   "f1": 1.0,
+   "specificity": 1.0
+  },
+  {
+   "class": "ADJ",
+   "support": 110,
+   "tp": 110,
+   "fp": 3,
+   "fn": 0,
+   "tn": 887,
+   "precision": 0.973,
+   "recall": 1.0,
+   "f1": 0.987,
+   "specificity": 0.997
+  },
+  {
+   "class": "IDN",
+   "support": 96,
+   "tp": 92,
+   "fp": 0,
+   "fn": 4,
+   "tn": 904,
+   "precision": 1.0,
+   "recall": 0.958,
+   "f1": 0.979,
+   "specificity": 1.0
+  },
+  {
+   "class": "GRF",
+   "support": 106,
+   "tp": 106,
+   "fp": 0,
+   "fn": 0,
+   "tn": 894,
+   "precision": 1.0,
+   "recall": 1.0,
+   "f1": 1.0,
+   "specificity": 1.0
+  },
+  {
+   "class": "WRK",
+   "support": 111,
+   "tp": 111,
+   "fp": 0,
+   "fn": 0,
+   "tn": 889,
+   "precision": 1.0,
+   "recall": 1.0,
+   "f1": 1.0,
+   "specificity": 1.0
+  },
+  {
+   "class": "WEL",
+   "support": 117,
+   "tp": 115,
+   "fp": 0,
+   "fn": 2,
+   "tn": 883,
+   "precision": 1.0,
+   "recall": 0.983,
+   "f1": 0.991,
+   "specificity": 1.0
+  }
+ ],
+ "category_confusion": {
+  "ACA": {
+   "ACA": 106,
+   "ADJ": 0,
+   "FIN": 0,
+   "GRF": 0,
+   "IDN": 0,
+   "REL": 0,
+   "SOC": 0,
+   "WEL": 1,
+   "WRK": 0
+  },
+  "ADJ": {
+   "ACA": 0,
+   "ADJ": 110,
+   "FIN": 0,
+   "GRF": 0,
+   "IDN": 2,
+   "REL": 0,
+   "SOC": 0,
+   "WEL": 1,
+   "WRK": 0
+  },
+  "FIN": {
+   "ACA": 0,
+   "ADJ": 0,
+   "FIN": 107,
+   "GRF": 0,
+   "IDN": 0,
+   "REL": 0,
+   "SOC": 0,
+   "WEL": 0,
+   "WRK": 0
+  },
+  "GRF": {
+   "ACA": 0,
+   "ADJ": 0,
+   "FIN": 0,
+   "GRF": 106,
+   "IDN": 0,
+   "REL": 0,
+   "SOC": 0,
+   "WEL": 0,
+   "WRK": 0
+  },
+  "IDN": {
+   "ACA": 0,
+   "ADJ": 0,
+   "FIN": 0,
+   "GRF": 0,
+   "IDN": 92,
+   "REL": 0,
+   "SOC": 0,
+   "WEL": 0,
+   "WRK": 0
+  },
+  "REL": {
+   "ACA": 0,
+   "ADJ": 0,
+   "FIN": 0,
+   "GRF": 0,
+   "IDN": 0,
+   "REL": 72,
+   "SOC": 0,
+   "WEL": 0,
+   "WRK": 0
+  },
+  "SOC": {
+   "ACA": 0,
+   "ADJ": 0,
+   "FIN": 0,
+   "GRF": 0,
+   "IDN": 2,
+   "REL": 59,
+   "SOC": 116,
+   "WEL": 0,
+   "WRK": 0
+  },
+  "WEL": {
+   "ACA": 0,
+   "ADJ": 0,
+   "FIN": 0,
+   "GRF": 0,
+   "IDN": 0,
+   "REL": 0,
+   "SOC": 0,
+   "WEL": 115,
+   "WRK": 0
+  },
+  "WRK": {
+   "ACA": 0,
+   "ADJ": 0,
+   "FIN": 0,
+   "GRF": 0,
+   "IDN": 0,
+   "REL": 0,
+   "SOC": 0,
+   "WEL": 0,
+   "WRK": 111
+  }
+ },
+ "severity_accuracy": 0.602,
+ "severity_per_class": [
+  {
+   "class": "Minor",
+   "support": 605,
+   "tp": 581,
+   "fp": 359,
+   "fn": 24,
+   "tn": 36,
+   "precision": 0.618,
+   "recall": 0.96,
+   "f1": 0.752,
+   "specificity": 0.091
+  },
+  {
+   "class": "Moderate",
+   "support": 305,
+   "tp": 21,
+   "fp": 39,
+   "fn": 284,
+   "tn": 656,
+   "precision": 0.35,
+   "recall": 0.069,
+   "f1": 0.115,
+   "specificity": 0.944
+  },
+  {
+   "class": "Severe",
+   "support": 90,
+   "tp": 0,
+   "fp": 0,
+   "fn": 90,
+   "tn": 910,
+   "precision": 0.0,
+   "recall": 0.0,
+   "f1": 0.0,
+   "specificity": 1.0
+  }
+ ],
+ "severe_recall": 0.0,
+ "severity_under_called": 374,
+ "severity_over_called": 24,
+ "joint_accuracy": 0.554
+}

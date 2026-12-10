@@ -1,0 +1,138 @@
+[
+ {
+  "state": "AL",
+  "university": "The University of Alabama",
+  "city": "Tuscaloosa",
+  "office": "Counseling Center",
+  "phone": "205-348-3863",
+  "after_hours": "UAPD and on-call counselor (after hours): 205-348-5454",
+  "address": "3000 South Lawn Office Building",
+  "hours": null,
+  "source": "https://counseling.sl.ua.edu/resources/emergency-resources/",
+  "links": {
+   "campus_police": "https://police.ua.edu/"
+  }
+ },
+ {
+  "state": "AK",
+  "university": "University of Alaska Anchorage",
+  "city": "Anchorage",
+  "office": "Student Health & Counseling Center",
+  "phone": "907-786-4050",
+  "after_hours": "UAA/Talkspace crisis line 24/7: 833-929-1721",
+  "address": null,
+  "hours": "Mon-Fri 8 AM-5 PM",
+  "source": "https://www.uaa.alaska.edu/students/health-safety/health-counseling-center/crisis.cshtml",
+  "links": {
+   "dean_of_students": "https://www.uaa.alaska.edu/students/dean-of-students/",
+   "basic_needs": "https://www.uaa.alaska.edu/students/health-safety/health-counseling-center/food-cache.cshtml",
+   "financial_aid": "https://www.uaa.alaska.edu/students/financial-aid/",
+   "career_services": "https://www.uaa.alaska.edu/students/career/",
+   "academic_advising": "https://www.uaa.alaska.edu/academics/advising",
+   "disability_services": "https://www.uaa.alaska.edu/students/disability-support-services/"
+  }
+ },
+ {
+  "state": "AZ",
+  "university": "Arizona State University",
+  "city": "Tempe",
+  "office": "ASU Counseling Services",
+  "phone": "480-965-6146",
+  "after_hours": "EMPACT crisis line 24-hour: 480-921-1006",
+  "address": null,
+  "hours": "Mon-Fri 8 a.m.-5 p.m.",
+  "source": "https://eoss.asu.edu/counseling/services/crisis",
+  "links": {
+   "dean_of_students": "https://eoss.asu.edu/dos/supportservices",
+   "financial_aid": "https://students.asu.edu/financialaid",
+   "career_services": "https://students.asu.edu/jobs-careers",
+   "academic_advising": "https://students.asu.edu/academic-success",
+   "campus_police": "https://cfo.asu.edu/police"
+  }
+ },
+ {
+  "state": "AR",
+  "university": "University of Arkansas",
+  "city": "Fayetteville",
+  "office": "Counseling & Psychological Services (CAPS)",
+  "phone": "479-575-5276",
+  "after_hours": "Same number 479-575-5276 after hours, weekends, breaks for emergency phone consultation",
+  "address": "525 N. Garland Ave., Fayetteville, AR 72701",
+  "hours": "Mon-Thu 8 a.m.-5 p.m., Fri 9 a.m.-5 p.m.",
+  "source": "https://health.uark.edu/mental-health/emergencies.php",
+  "links": {
+   "title_ix": "https://oeoc.uark.edu/titleix/"
+  }
+ },
+ {
+  "state": "CA",
+  "university": "University of California, Los Angeles",
+  "city": "Los Angeles",
+  "office": "Counseling and Psychological Services (CAPS)",
+  "phone": "(310) 825-0768",
+  "after_hours": "Main line available 24 hours a day: (310) 825-0768",
+  "address": "John Wooden Center West, 221 Westwood Plaza, Los Angeles, CA 90095",
+  "hours": null,
+  "source": "https://counseling.ucla.edu/contact-us",
+  "links": {
+   "basic_needs": "https://basicneeds.ucla.edu/"
+  }
+ },
+ {
+  "state": "CO",
+  "university": "University of Colorado Boulder",
+  "city": "Boulder",
+  "office": "Counseling and Psychiatric Services (CAPS)",
+  "phone": "303-492-2277",
+  "after_hours": "303-492-2277 (24/7). Colorado Crisis Services: 844-493-8255",
+  "address": "2249 Willard Loop Drive, Suite N352, Boulder, CO 80309",
+  "hours": "Mon, Tue, Thu, Fri 8 a.m.-5 p.m., Wed 10 a.m.-5 p.m.",
+  "source": "https://www.colorado.edu/counseling/hours-and-contact",
+  "links": {}
+ },
+ {
+  "state": "CT",
+  "university": "University of Connecticut",
+  "city": "Storrs",
+  "office": "Student Health and Wellness, Mental Health",
+  "phone": "(860) 486-4700",
+  "after_hours": "Emergency: call 911",
+  "address": "234 Glenbrook Road, Unit 2011, Storrs, CT 06269",
+  "hours": null,
+  "source": "https://studenthealth.uconn.edu/mental-health",
+  "links": {
+   "dean_of_students": "https://dos.uconn.edu/",
+   "disability_services": "https://csd.uconn.edu/"
+  }
+ },
+ {
+  "state": "DE",
+  "university": "University of Delaware",
+  "city": "Newark",
+  "office": "Center for Counseling and Student Development",
+  "phone": "302-831-9355",
+  "after_hours": "See emergency and after-hours page",
+  "after_hours_url": "https://www.udel.edu/students/health-wellbeing/emergency-and-after-hours/",
+  "address": "280 The Green, Newark, DE 19716",
+  "hours": "Mon, Wed, Fri 8:30 a.m.-5 p.m., Tue, Thu 9:30 a.m.-5 p.m.",
+  "source": "https://www.udel.edu/students/health-wellbeing/about-us/visit/",
+  "links": {
+   "career_services": "https://www.udel.edu/students/career/",
+   "disability_services": "https://www.udel.edu/students/support/dss/",
+   "campus_police": "https://www.udel.edu/home/police/"
+  }
+ },
+ {
+  "state": "FL",
+  "university": "University of Central Florida",
+  "city": "Orlando",
+  "office": "Counseling and Psychological Services (CAPS)",
+  "phone": "407-823-2811",
+  "after_hours": "See CAPS emergency services page",
+  "after_hours_url": "https://caps.sswb.ucf.edu/emergency",
+  "address": null,
+  "hours": "Mon-Fri 8 a.m.-5 p.m.",
+  "source": "https://caps.sdes.ucf.edu/contact/",
+  "links": {}
+ }
+]

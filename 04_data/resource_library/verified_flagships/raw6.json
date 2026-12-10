@@ -1,0 +1,88 @@
+[
+ {
+  "state": "UT",
+  "university": "University of Utah",
+  "city": "Salt Lake City",
+  "office": "University Counseling Center",
+  "phone": "801-581-6826",
+  "after_hours": "Call or text 988",
+  "address": "201 South 1460 East, Room 426, Student Services Building, Salt Lake City, UT 84112",
+  "hours": "Mon-Fri 8 a.m.-5 p.m.",
+  "source": "https://counselingcenter.utah.edu/services/crisis.php",
+  "links": {}
+ },
+ {
+  "state": "VT",
+  "university": "University of Vermont",
+  "city": "Burlington",
+  "office": "Center for Health and Wellbeing, Counseling and Psychiatry Services",
+  "phone": "802-656-3340",
+  "after_hours": "802-488-7777",
+  "address": null,
+  "hours": null,
+  "source": "https://www.uvm.edu/health/additional-mental-health-resources",
+  "links": {
+   "dean_of_students": "https://www.uvm.edu/deanofstudents/uvm-care-team"
+  }
+ },
+ {
+  "state": "VA",
+  "university": "Virginia Tech",
+  "city": "Blacksburg",
+  "office": "Cook Counseling Center",
+  "phone": "540-231-6557",
+  "after_hours": "540-231-6557",
+  "address": "220 Gilbert Street, Suite 2400, Blacksburg, VA 24060",
+  "hours": null,
+  "source": "https://ucc.vt.edu/about/contact_us.html",
+  "links": {}
+ },
+ {
+  "state": "WA",
+  "university": "University of Washington",
+  "city": "Seattle",
+  "office": "Husky HelpLine (UW Counseling and well-being)",
+  "phone": "206-616-7777",
+  "after_hours": "206-616-7777, 24/7",
+  "address": null,
+  "hours": "24/7",
+  "source": "https://wellbeing.uw.edu/huskyhelpline/",
+  "links": {}
+ },
+ {
+  "state": "WV",
+  "university": "West Virginia University",
+  "city": "Morgantown",
+  "office": "Carruth Center for Counseling and Psychological Services",
+  "phone": "304-293-4431",
+  "after_hours": "304-293-4431",
+  "address": null,
+  "hours": "Mon-Fri 8:30 a.m.-5 p.m.",
+  "source": "https://carruth.wvu.edu/emergency",
+  "links": {}
+ },
+ {
+  "state": "WI",
+  "university": "University of Wisconsin-Madison",
+  "city": "Madison",
+  "office": "University Health Services, Mental Health",
+  "phone": "608-265-5600",
+  "after_hours": "UHS crisis line 24 hours: 608-265-5600, option 9",
+  "address": null,
+  "hours": null,
+  "source": "https://www.uhs.wisc.edu/healthy-academics/strategies/referral-and-reporting-processes/uhs-crisis-line",
+  "links": {}
+ },
+ {
+  "state": "WY",
+  "university": "University of Wyoming",
+  "city": "Laramie",
+  "office": "University Counseling Center",
+  "phone": "(307) 766-2187",
+  "after_hours": "(307) 766-8989",
+  "address": "Knight Hall, Room 341, 1000 E. University Ave, Laramie, WY 82071",
+  "hours": "Mon-Fri",
+  "source": "https://www.uwyo.edu/ucc/index.html",
+  "links": {}
+ }
+]

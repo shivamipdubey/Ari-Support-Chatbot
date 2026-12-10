@@ -1,0 +1,88 @@
+[
+ {
+  "state": "MA",
+  "university": "Northeastern University",
+  "city": "Boston",
+  "office": "University Health and Counseling Services (UHCS)",
+  "phone": "617-373-2772",
+  "after_hours": "Uwill 24/7 urgent mental health support: 877-233-9477",
+  "address": "70 Forsyth St., Suite 135, Boston, MA",
+  "hours": null,
+  "source": "https://uhcs.northeastern.edu/services/mental-health-visits-at-uhcs",
+  "links": {}
+ },
+ {
+  "state": "PA",
+  "university": "The Pennsylvania State University",
+  "city": "University Park",
+  "office": "Counseling and Psychological Services (CAPS)",
+  "phone": "814-863-0395",
+  "after_hours": "Penn State crisis line 24/7: 1-877-229-6400",
+  "address": "501 Student Health Center, 542 Eisenhower Rd, University Park, PA 16802",
+  "hours": "Mon-Fri 8:00 a.m.-5:00 p.m.",
+  "source": "https://studentaffairs.psu.edu/health-wellbeing/mental-health-services/crisis-intervention",
+  "links": {}
+ },
+ {
+  "state": "RI",
+  "university": "University of Rhode Island",
+  "city": "Kingston",
+  "office": "Counseling Center",
+  "phone": "401-874-2288",
+  "after_hours": "Call or text 988",
+  "address": "217 Roosevelt Hall, Kingston, RI",
+  "hours": "Mon-Fri 8:30 a.m.-4:30 p.m.",
+  "source": "https://web.uri.edu/counseling/crisis/",
+  "links": {}
+ },
+ {
+  "state": "SC",
+  "university": "University of South Carolina",
+  "city": "Columbia",
+  "office": "Student Health and Well-Being, Counseling and Psychiatry",
+  "phone": "803-777-5223",
+  "after_hours": "844-287-6963",
+  "address": null,
+  "hours": null,
+  "source": "https://www.sc.edu/about/offices_and_divisions/student-health-well-being/mental-health/services.php",
+  "links": {}
+ },
+ {
+  "state": "SD",
+  "university": "South Dakota State University",
+  "city": "Brookings",
+  "office": "Counseling Services",
+  "phone": "605-697-9355",
+  "after_hours": "Call or text 988",
+  "address": "1440 North Campus Dr., Brookings, SD 57007",
+  "hours": "Mon-Fri 8:30-11 a.m. and 12:30-3 p.m.",
+  "source": "https://www.sdstate.edu/university-wellbeing/counseling-services",
+  "links": {}
+ },
+ {
+  "state": "TN",
+  "university": "University of Tennessee, Knoxville",
+  "city": "Knoxville",
+  "office": "Student Counseling Center",
+  "phone": "865-974-2196",
+  "after_hours": "865-974-2196",
+  "address": "Student Health Building, 2nd floor, 1800 Volunteer Blvd., Knoxville, TN 37996",
+  "hours": "Mon-Fri 8:00 a.m.-5:00 p.m.",
+  "source": "https://studentlife.utk.edu/counselingcenter/crisis-resources",
+  "links": {
+   "title_ix": "https://titleix.utk.edu/get-help/resources-and-support/"
+  }
+ },
+ {
+  "state": "TX",
+  "university": "The University of Texas at Austin",
+  "city": "Austin",
+  "office": "Counseling and Mental Health Center (CMHC)",
+  "phone": "512-471-3515",
+  "after_hours": "CMHC crisis line 24/7: 512-471-2255",
+  "address": "Student Services Building, 5th Floor, 100 West Dean Keeton Street, Austin, TX 78712",
+  "hours": "Mon-Fri 8 a.m.-5 p.m.",
+  "source": "https://healthyhorns.utexas.edu/cmhc/contact.html",
+  "links": {}
+ }
+]

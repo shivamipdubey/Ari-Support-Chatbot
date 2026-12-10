@@ -1,0 +1,116 @@
+[
+ {
+  "state": "MD",
+  "university": "University of Maryland, College Park",
+  "city": "College Park",
+  "office": "Counseling Center",
+  "phone": "(301) 314-7651",
+  "after_hours": "(301) 314-7651",
+  "address": "1101 Shoemaker Building, 4281 Chapel Lane, College Park, MD",
+  "hours": "Fall and spring: Mon-Thu 8:30 a.m.-7:00 p.m., Fri 8:30 a.m.-4:30 p.m.",
+  "source": "https://counseling.umd.edu/aboutus/hours-contact-info",
+  "links": {
+   "dean_of_students": "https://deanofstudents.umd.edu/after-hours-crisis-support"
+  }
+ },
+ {
+  "state": "MI",
+  "university": "University of Michigan",
+  "city": "Ann Arbor",
+  "office": "Counseling and Psychological Services (CAPS)",
+  "phone": "734-764-8312",
+  "after_hours": "Call or text 988",
+  "address": "Michigan Union, Suite 4079, 530 South State Street, Ann Arbor, MI 48109",
+  "hours": null,
+  "source": "https://uhc.umich.edu/",
+  "links": {}
+ },
+ {
+  "state": "MN",
+  "university": "University of Minnesota Twin Cities",
+  "city": "Minneapolis",
+  "office": "Boynton Health, Mental Health",
+  "phone": "612-625-3222",
+  "after_hours": "612-301-4673",
+  "address": "410 Church St S.E., Minneapolis, MN",
+  "hours": "Mon-Fri, about 8 a.m.-4:30 p.m.",
+  "source": "https://boynton.umn.edu/mental-health-crisis-resources",
+  "links": {}
+ },
+ {
+  "state": "MS",
+  "university": "University of Mississippi",
+  "city": "Oxford",
+  "office": "University Counseling Center",
+  "phone": "662-915-3784",
+  "after_hours": "24/7 crisis support: 662-915-3784",
+  "address": "Lester Hall, University, MS",
+  "hours": null,
+  "source": "https://counseling.olemiss.edu/?p=1717",
+  "links": {}
+ },
+ {
+  "state": "MO",
+  "university": "University of Missouri",
+  "city": "Columbia",
+  "office": "Student Health & Well-Being",
+  "phone": "573-882-6601",
+  "after_hours": "573-882-6601",
+  "address": "G202 MU Student Center, Columbia, MO 65211",
+  "hours": "Mon-Fri 8 a.m.-5 p.m.",
+  "source": "https://wellbeing.missouri.edu/emergencies-crisis",
+  "links": {}
+ },
+ {
+  "state": "MT",
+  "university": "Montana State University",
+  "city": "Bozeman",
+  "office": "Counseling & Psychological Services",
+  "phone": "(406) 994-4531",
+  "after_hours": "Bozeman Help Center 24/7: 406-586-3333",
+  "address": "Student Wellness Center, 3rd Floor, 950 W. Grant Street, Bozeman, MT 59717",
+  "hours": "Mon-Fri 8 a.m.-5 p.m.",
+  "source": "https://www.montana.edu/wellness/counseling/crisis-how-cps-can-help.html",
+  "links": {},
+  "after_hours_url": "https://www.montana.edu/assist/"
+ },
+ {
+  "state": "NE",
+  "university": "University of Nebraska-Lincoln",
+  "city": "Lincoln",
+  "office": "Counseling and Psychological Services (CAPS)",
+  "phone": "402-472-7450",
+  "after_hours": "402-472-7450",
+  "address": "Level two, Nebraska Medicine University Health Center, Lincoln, NE",
+  "hours": null,
+  "source": "https://caps.unl.edu/immediate-assistance",
+  "links": {}
+ },
+ {
+  "state": "NV",
+  "university": "University of Nevada, Las Vegas",
+  "city": "Las Vegas",
+  "office": "Student Counseling and Psychological Services (CAPS)",
+  "phone": "702-895-3627",
+  "after_hours": "Call or text 988 (listed by UNLV CAPS)",
+  "after_hours_url": "https://www.unlv.edu/caps/services/crisis",
+  "address": "4505 S. Maryland Pkwy., Las Vegas, NV 89154",
+  "hours": "Mon-Thu 8 a.m.-5 p.m., Fri 9 a.m.-5 p.m.",
+  "source": "https://unlv.edu/caps/contact",
+  "links": {}
+ },
+ {
+  "state": "NH",
+  "university": "University of New Hampshire",
+  "city": "Durham",
+  "office": "Psychological & Counseling Services (PACS)",
+  "phone": "(603) 862-9355",
+  "after_hours": "Same number, available 24/7",
+  "address": "The Wellness Center, 4 Pettee Brook Lane, Durham, NH 03824",
+  "hours": "Mon-Fri 8 a.m.-5 p.m.",
+  "source": "https://www.unh.edu/pacs/services/crisis-emergency-services",
+  "links": {
+   "financial_aid": "https://www.unh.edu/financialaid/"
+  }
+ }
+]
