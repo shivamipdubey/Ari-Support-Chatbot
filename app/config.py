@@ -46,6 +46,6 @@ def client():
 def chat(c, messages, **kw):
     """One throttled chat completion. Every model call goes through here."""
     waited = RATE.wait() or 0.0
-    r = c.chat.completions.create(model=SETTINGS["model"], messages=messages, **kw)
+    r = c.chat.completions.create(messages=messages, **{"model": SETTINGS["model"], **kw})   # model= overrides (judges)
     r.throttle_wait_s = waited
     return r

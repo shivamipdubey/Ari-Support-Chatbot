@@ -21,7 +21,9 @@
     "too_long": "That's a lot to read at once. Could you share the main thing in a few sentences?",
     "rate_limited": "I'm getting a lot of messages quickly. Give me a moment, then send your next one. If you are in danger, call or text 988 or call 911.",
     "language": "I can only chat in English right now. For support in Spanish, call or text 988 and press 2, or text AYUDA to 988. If you are in danger, call 911.",
-    "paused": "This chatbot is paused right now. If you need support, please reach a person:"
+    "paused": "This chatbot is paused right now. If you need support, please reach a person:",
+    "help": "I'm Ari, a campus support guide. I can listen, help sort out what's going on, and point you to the right office at your school or a national line. I can't give medical, legal or financial advice. You could try: \"I'm falling behind and can't sleep before exams\", \"I can't afford groceries this week\", or \"financial aid office\". Type \"talk to a person\" any time. In an emergency, call or text 988 or call 911.",
+    "handoff": "Of course. You can reach a person right now: call or text 988 any time, or contact your campus counseling center. If you'd like a counselor to message you here, use the \"Ask a counselor to message me\" button."
   },
   "counselor_joined": "A counselor has joined this conversation and will reply here.",
   "topics": {

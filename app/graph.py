@@ -6,7 +6,7 @@ precheck can skip the model: input problems get a fixed reply, and active-ideati
 Crisis text comes from escalation_contacts.json (app.crisis), other replies from config/replies.json; the only
 model text a student sees is the classifier's follow-up question. Resources are library cards from app.retrieve. Stored risk never goes down without a counselor
 (counselor_action). The checkpointer is keyed by session_id: that thread is also the hook for a future login."""
-import json, sqlite3, time
+import json, re, sqlite3, time
 from typing import Optional, TypedDict
 
 from langgraph.checkpoint.sqlite import SqliteSaver
@@ -47,6 +47,7 @@ class State(TypedDict, total=False):
     followup_counts: dict               # category -> follow-up questions asked
     recent: list                        # message times, for the per-session rate limit
     route: str
+    confidence: Optional[str]           # high | medium | low, for the trust badge on resource replies
     input_flags: list                   # injection pattern seen (logged; the classifier treats the text as data)
     output_flags: list                  # output filter findings; the reply was replaced
     precheck: Optional[str]
@@ -66,6 +67,18 @@ def campus_escalation(campus_id):
         t = crisis.CONTACTS["temp_contacts"][0]
         return {"office": t["name"], "line": t["phone"]}
     return esc
+
+
+HELP = re.compile(r"\s*(help|/help|\?|what can you do\??)\s*", re.IGNORECASE)
+PERSON = re.compile(r"\b(talk|speak|chat)\s+(to|with)\s+(a\s+real\s+|a\s+|an\s+)?(person|human|counselor|someone)\b", re.IGNORECASE)
+
+
+def confidence(c, cards):
+    """Trust badge: the classifier's own confidence, the retrieval score, and whether the message was ambiguous."""
+    score = max([x.get("score") or 0 for x in cards], default=0)
+    if not cards or c.get("primary_category") == "UNCLEAR" or c.get("confidence") == "low":
+        return "low"
+    return "high" if c.get("confidence") == "high" and score >= 0.4 else "medium"
 
 
 def cap_words(text, n=S["reply_word_cap"]):
@@ -96,7 +109,7 @@ def build_graph(client=None, sender=None, checkpointer=None, log_path=None):
         now, raw = time.time(), (st.get("message") or "").strip()
         msg = pii.redact(raw)   # stored, classified and checkpointed text is redacted; the raw message is never kept
         out = {"started": now, "turn": st.get("turn", 0) + 1, "precheck": None, "classification": None,
-               "resource": [], "needs_followup": False, "followup_question": None, "escalation_triggered": False,
+               "resource": [], "confidence": None, "needs_followup": False, "followup_question": None, "escalation_triggered": False,
                "case_id": st.get("case_id") or alerts.new_case_id(), "tone": st.get("tone") or "informal",
                "recent": [t for t in st.get("recent", []) if now - t < 60] + [now],
                "conversation_history": st.get("conversation_history", []) + ([{"role": "student", "text": msg}] if msg else []),
@@ -107,6 +120,10 @@ def build_graph(client=None, sender=None, checkpointer=None, log_path=None):
             out["precheck"] = "paused"
         elif st.get("counselor_status") == "taken_over":
             out["precheck"] = "taken_over"
+        elif HELP.fullmatch(raw):
+            out["precheck"] = "help"
+        elif PERSON.search(raw):
+            out["precheck"] = "handoff"
         elif not msg:
             out["precheck"] = "empty"
         elif len(raw) > S["max_message_chars"]:
@@ -124,6 +141,9 @@ def build_graph(client=None, sender=None, checkpointer=None, log_path=None):
     def canned(st: State):
         p = st["precheck"]
         text = REPLIES["counselor_joined"] if p == "taken_over" else REPLIES["precheck"][p]
+        if p == "handoff":
+            couns = retrieve.cards().get(f"{st.get('campus_id')}__counseling_center")
+            text += f"\n\n- {couns['text']}" if couns else ""
         # A session already at elevated or severe, or a paused demo, shows the crisis card.
         if (st.get("stored_risk") in ESCALATE or p == "paused") and p != "taken_over":
             text += "\n\n" + crisis.crisis_card(campus_escalation(st.get("campus_id")))
@@ -191,7 +211,7 @@ def build_graph(client=None, sender=None, checkpointer=None, log_path=None):
         text = cap_words(" ".join(parts))
         if shown:
             text += "\n\n" + REPLIES["resource_intro"] + "\n" + "\n".join(f"- {x}" for x in shown)
-        return {"final_response": text, "route": "retrieve_resource"}
+        return {"final_response": text, "route": "retrieve_resource", "confidence": confidence(c, cards)}
 
     def output_filter(st: State):
         flags = guard.check_reply(st["final_response"], model_written=st["route"] == "ask_followup")
@@ -216,7 +236,9 @@ def build_graph(client=None, sender=None, checkpointer=None, log_path=None):
             "classify_latency_s": c.get("latency_s"), "turn_latency_s": round(time.time() - st["started"], 3),
             "prompt_tokens": c.get("prompt_tokens", 0), "completion_tokens": c.get("completion_tokens", 0),
             "model": c.get("model"), "prompt_version": c.get("prompt_version")}, log_path)
-        hist = st["conversation_history"] + [{"role": "chatbot", "text": st["final_response"]}]
+        hist = st["conversation_history"] + [{"role": "chatbot", "text": st["final_response"], "route": st["route"], "ts": time.time(),
+                                              "resource_ids": [x["card_id"] for x in st.get("resource") or []] if st["route"] == "retrieve_resource" else [],
+                                              "confidence": st.get("confidence") if st["route"] == "retrieve_resource" else None}]
         return {"conversation_history": hist}
 
     g = StateGraph(State)
@@ -256,3 +278,23 @@ def counselor_action(graph, session_id, action, downgrade_to="moderate"):
             "take_over": {"counselor_status": "taken_over"}}[action]
     graph.update_state(cfg, vals, as_node="log")
     return graph.get_state(cfg).values
+
+
+def request_person(graph, session_id):
+    """The student confirmed they want a counselor to message them (heuristic 5: confirm before notifying)."""
+    cfg = {"configurable": {"thread_id": session_id}}
+    graph.update_state(cfg, {"counselor_status": "requested"}, as_node="log")
+    return graph.get_state(cfg).values
+
+
+def counselor_message(graph, session_id, text):
+    """A counselor who took over writes into the same conversation; the student sees it labeled as a counselor."""
+    cfg = {"configurable": {"thread_id": session_id}}
+    hist = graph.get_state(cfg).values.get("conversation_history", [])
+    graph.update_state(cfg, {"conversation_history": hist + [{"role": "counselor", "text": text, "ts": time.time()}]}, as_node="log")
+
+
+def sessions(graph):
+    """Every session the checkpointer holds, newest state of each (the counselor dashboard's queue)."""
+    ids = {c.config["configurable"]["thread_id"] for c in graph.checkpointer.list(None)}
+    return {sid: graph.get_state({"configurable": {"thread_id": sid}}).values for sid in ids}

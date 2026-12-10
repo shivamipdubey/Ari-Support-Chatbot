@@ -1,0 +1,11 @@
+# Contrast (WCAG 2.2 AA, 4.5:1 for body text): text #111827 on #FFFFFF is 17.7:1, primary #1D4ED8 on #FFFFFF is 6.7:1,
+# text on the sidebar #F3F4F6 is 16.1:1.
+[theme]
+base = "light"
+primaryColor = "#1D4ED8"
+backgroundColor = "#FFFFFF"
+secondaryBackgroundColor = "#F3F4F6"
+textColor = "#111827"
+
+[browser]
+gatherUsageStats = false
