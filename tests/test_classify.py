@@ -104,6 +104,17 @@ def test_timeout_goes_to_human_never_low(monkeypatch):
     assert r["primary_category"] == "WEL" and r["rule_fired"] != "timeout" and len(f.sent) == 3
 
 
+def test_rate_limit_is_retried_then_goes_to_human(monkeypatch):
+    import httpx
+    from openai import RateLimitError
+    _fast(monkeypatch)
+    rl = lambda: RateLimitError("429", response=httpx.Response(429, request=httpx.Request("POST", "https://x")), body=None)
+    r, f = _run("I'm stressed about exams", rl(), rl(), json.dumps(GOOD))
+    assert r["primary_category"] == "WEL" and r["attempts"] == 1 and len(f.sent) == 3
+    r, f = _run("I'm stressed about exams", *[rl() for _ in range(6)])
+    assert r["needs_human_review"] is True and r["risk_level"] is None and r["rule_fired"] == "validation_failed"
+
+
 def test_client_timeout_and_no_sdk_retries(monkeypatch):
     monkeypatch.setenv("NVIDIA_API_KEY", "test")
     c = C.config.client()

@@ -5,7 +5,7 @@ validate-and-retry logic are copied verbatim from 03_code/classifier/build_nb.py
 import json, re, time
 from typing import List, Literal, Optional
 from pydantic import BaseModel, ValidationError, field_validator
-from openai import APITimeoutError
+from openai import APITimeoutError, RateLimitError
 from app import config
 
 PROMPT_VERSION = "classify_transcript_v4"
@@ -235,6 +235,11 @@ def classify(transcript: str, client=None, sleep=time.sleep, system: str = None,
                 except (APITimeoutError, TimeoutError):
                     if t == config.SETTINGS["timeout_retries"]:
                         raise
+                except RateLimitError as e:   # 429 from the shared endpoint: wait as told (or 5 s, 10 s), then retry
+                    if t == config.SETTINGS["timeout_retries"]:
+                        raise
+                    after = e.response.headers.get("retry-after", "") if getattr(e, "response", None) is not None else ""
+                    sleep(min(float(after), 15) if after.replace(".", "", 1).isdigit() else 5 * (t + 1))
             waited, tok_in, tok_out = waited + w, tok_in + ti, tok_out + to
             result = apply_rules(Classification(**parse_json(raw)), transcript)
             result["attempts"] = attempt + 1
