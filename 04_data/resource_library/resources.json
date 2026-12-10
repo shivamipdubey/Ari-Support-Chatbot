@@ -91607,7 +91607,7 @@
      "hours": null,
      "url": "https://www.dmacc.edu/counseling/index.html",
      "source_url": "https://www.dmacc.edu/counseling/index.html",
-     "verification": "agent_verified",
+     "verification": "auto_scraped_needs_review",
      "verified_on": "2026-12-10",
      "category_codes": [
       "ACA",
@@ -91626,7 +91626,8 @@
      ],
      "resource_type": "counseling_center",
      "flags": [
-      "counseling_equals_switchboard"
+      "counseling_equals_switchboard",
+      "needs_person_check"
      ]
     },
     {

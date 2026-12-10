@@ -22,9 +22,11 @@ MANUAL = {
 }
 # Rows a person must confirm, decided by hand. Queue rows the check agent marked already carry the flag from merge_checked.py.
 # CU Denver and MSU Denver list 303-615-9911, the shared Auraria 24/7 crisis line; neither page names who runs it (2026-12-10).
+# Des Moines Area Community College: counseling phone still equals the main switchboard after the agent check (2026-12-10).
 PERSON_CHECK = {"Emerson College", "Boston College", "Amherst College", "Wellesley College", "Lawrence Memorial Hospital School of Nursing",
                 "Benjamin Franklin Cummings Institute of Technology", "Northeastern University Professional Programs",
-                "University of Colorado Denver/Anschutz Medical Campus", "Metropolitan State University of Denver"}
+                "University of Colorado Denver/Anschutz Medical Campus", "Metropolitan State University of Denver",
+                "Des Moines Area Community College"}
 
 
 def digits(m):

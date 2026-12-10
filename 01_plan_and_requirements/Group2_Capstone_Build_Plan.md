@@ -1,5 +1,7 @@
 # Group 2 Capstone Build Plan
 
+Where this plan and CLAUDE.md disagree on stack or model choices (for example google-genai), CLAUDE.md wins.
+
 Dec 9, 2026 · @Shivam Indraprasad Dubey
 
 ## Scope and decisions
