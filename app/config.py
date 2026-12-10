@@ -16,6 +16,9 @@ def load_env(path=ROOT / ".env"):
             os.environ.setdefault(k.strip(), v.strip().strip("'\""))
 
 
+load_env()   # at import, so alerts and the counselor password see .env before the first model call
+
+
 class Rate:
     """Spaces calls 60/rpm seconds apart across threads (copied from 03_code/resource_library/scrape_counseling_v2.py)."""
     def __init__(self, rpm=SETTINGS["requests_per_minute"]):

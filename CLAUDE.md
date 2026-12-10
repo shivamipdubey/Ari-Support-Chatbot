@@ -18,7 +18,7 @@ Read README.md and 01_plan_and_requirements/Group2_Capstone_Build_Plan.md before
 - Never commit .env or any key.
 
 ## Working rules
-- Work one phase at a time. After each phase, run its pass condition, show the output, and wait for approval.
+- Work one phase at a time. After each phase, run its pass condition and show the output, then go on without waiting for approval (changed by the user on 2026-12-10). Make any fix the tests show is needed.
 - Write tests in tests/ for every module. Run pytest before reporting a phase done.
 - Do not change files in 04_data/ground_truth or 04_data/conversations.
 - Keep 03_code/ as the reference. New app code goes in app/, ui/, tests/.
