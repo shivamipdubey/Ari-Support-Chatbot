@@ -180,6 +180,8 @@ def build_graph(client=None, sender=None, checkpointer=None, log_path=None):
         if risk not in ESCALATE:   # keyword mismatch, timeout or bad JSON: a person reviews, nobody is paged
             return {"final_response": REPLIES["review"] + "\n\n" + card, "route": "human_review",
                     "counselor_status": st.get("counselor_status") or "review"}
+        if c.get("primary_category") == "SAF":   # harm from another person: add the reviewed safety lines after 988 and 911
+            card += "\n\n" + crisis.CONTACTS["safety_template"].format(campus_sentence="").strip()
         out = {"final_response": card, "route": "escalate", "escalation_triggered": True, "stored_risk": risk,
                "counselor_status": st.get("counselor_status") or "pending"}
         if higher(st.get("alerted_risk"), risk) != st.get("alerted_risk"):   # first alert, or elevated -> severe

@@ -191,3 +191,9 @@ def test_followups_stop_after_two_in_a_row_even_when_topic_drifts(mk):
     g, f, s, _ = mk(*(reply(primary_category=c, **fq) for c in ["UNCLEAR", "WEL", "HLT"]))
     routes = [G.chat_turn(g, "a", m, campus_id=CAMPUS)["route"] for m in ["idk", "can't sleep", "bed at 3"]]
     assert routes == ["ask_followup", "ask_followup", "retrieve_resource"]
+
+
+def test_saf_escalation_keeps_988_first_and_adds_safety_lines(mk):
+    g, f, s, _ = mk(reply(primary_category="SAF", risk_level="elevated"))
+    out = G.chat_turn(g, "a", "my ex keeps following me", campus_id=CAMPUS)["final_response"]
+    assert out.startswith(G.crisis.crisis_card(G.campus_escalation(CAMPUS))) and "800-656-4673" in out and len(s.sent) == 1
