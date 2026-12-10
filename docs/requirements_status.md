@@ -48,7 +48,7 @@ The build plan's requirement gap list (54 rows), each marked **Done** or **Limit
 | M14 | Trust calibration: badge, citation, hedging | Done | Badge with icon and text, verification level and source on every card |
 | M14 | Four graceful failure patterns and refusal | Done | `docs/ux_review.md` |
 | M14 | Human handoff: queue, context, continuity | Done | Handoff request, queue position, counselor messages in the same thread |
-| M14 | WCAG 2.2 AA audit and screen-reader test | Limitation | Checklist done and contrast measured; the VoiceOver and keyboard run needs a person |
+| M14 | WCAG 2.2 AA audit and screen-reader test | Done, one limitation | axe-core 0 violations and 76/76 browser checks in Chrome (`eval/browser_check.py`), keyboard-only conversation passes; a spoken VoiceOver run still needs a person |
 | M14 | Nielsen review | Done | No high finding open; both mediums fixed |
 | M14 | Project and slides | PENDING | Phase 8 |
 | Howie | Log time and diagnosis for every interaction | Done | `logs/turns.jsonl` |

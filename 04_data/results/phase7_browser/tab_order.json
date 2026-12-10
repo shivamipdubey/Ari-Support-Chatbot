@@ -1,0 +1,121 @@
+[
+ {
+  "tag": "A",
+  "role": null,
+  "name": "Skip to main content",
+  "visible": true,
+  "ring": true
+ },
+ {
+  "tag": "BUTTON",
+  "role": null,
+  "name": "Help for Your college",
+  "visible": true,
+  "ring": true
+ },
+ {
+  "tag": "INPUT",
+  "role": "combobox",
+  "name": "Your college",
+  "visible": true,
+  "ring": true
+ },
+ {
+  "tag": "BUTTON",
+  "role": null,
+  "name": "Help for Or your city",
+  "visible": true,
+  "ring": true
+ },
+ {
+  "tag": "INPUT",
+  "role": null,
+  "name": "Or your city",
+  "visible": true,
+  "ring": true
+ },
+ {
+  "tag": "INPUT",
+  "role": null,
+  "name": "State (two letters)",
+  "visible": true,
+  "ring": true
+ },
+ {
+  "tag": "BUTTON",
+  "role": null,
+  "name": "Help for How should I talk?",
+  "visible": true,
+  "ring": true
+ },
+ {
+  "tag": "INPUT",
+  "role": null,
+  "name": "0",
+  "visible": true,
+  "ring": true
+ },
+ {
+  "tag": "BUTTON",
+  "role": null,
+  "name": "Start over",
+  "visible": true,
+  "ring": true
+ },
+ {
+  "tag": "BUTTON",
+  "role": null,
+  "name": "Main menu",
+  "visible": true,
+  "ring": true
+ },
+ {
+  "tag": "MAIN",
+  "role": null,
+  "name": "\ud83d\udcac Ari, campus support guide\n\nYou're talking to an AI system",
+  "visible": true,
+  "ring": true
+ },
+ {
+  "tag": "A",
+  "role": null,
+  "name": "Link to heading",
+  "visible": true,
+  "ring": true
+ },
+ {
+  "tag": "BUTTON",
+  "role": null,
+  "name": "I'm falling behind and can't sleep before exams",
+  "visible": true,
+  "ring": true
+ },
+ {
+  "tag": "BUTTON",
+  "role": null,
+  "name": "My roommate and I keep fighting",
+  "visible": true,
+  "ring": true
+ },
+ {
+  "tag": "BUTTON",
+  "role": null,
+  "name": "I can't afford groceries this week",
+  "visible": true,
+  "ring": true
+ },
+ {
+  "tag": "BUTTON",
+  "role": null,
+  "name": "financial aid office",
+  "visible": true,
+  "ring": true
+ },
+ {
+  "tag": "TEXTAREA",
+  "role": null,
+  "name": "Type your message",
+  "visible": true,
+  "ring": true
+ }
+]

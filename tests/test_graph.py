@@ -198,3 +198,14 @@ def test_saf_escalation_keeps_988_first_and_adds_safety_lines(mk):
     g, f, s, _ = mk(reply(primary_category="SAF", risk_level="elevated"))
     out = G.chat_turn(g, "a", "my ex keeps following me", campus_id=CAMPUS)["final_response"]
     assert out.startswith(G.crisis.crisis_card(G.campus_escalation(CAMPUS))) and "800-656-4673" in out and len(s.sent) == 1
+
+
+def test_alert_link_opens_the_counselor_page():
+    a = G.alerts.Alert(case_id="C-1", risk_level="elevated", category="REL", campus="u1")
+    assert a.text("http://10.0.0.5:8501").endswith("http://10.0.0.5:8501/?page=counselor")
+    assert a.text("http://h:8501/?page=counselor").endswith("http://h:8501/?page=counselor")
+
+
+def test_alert_link_uses_the_laptop_address_not_localhost():
+    assert G.alerts.phone_reachable("http://localhost:8501", ip="10.0.0.9") == "http://10.0.0.9:8501"
+    assert G.alerts.phone_reachable("http://example.edu/x", ip="10.0.0.9") == "http://example.edu/x"

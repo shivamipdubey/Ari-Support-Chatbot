@@ -13,6 +13,12 @@ from app import config, graph as G, guard, log as applog, retrieve  # noqa: E402
 
 st.set_page_config(page_title="Ari, campus support guide", page_icon="💬", layout="centered")
 config.load_env()
+# WCAG 2.4.7: the scrollable chat area takes keyboard focus, so it needs a visible ring like every other control.
+# WCAG 1.4.10: button labels wrap on narrow screens instead of being cut off with an ellipsis.
+st.html("<style>main:focus-visible{outline:3px solid #1D4ED8 !important;outline-offset:-3px}"
+        ".stButton button p{white-space:normal !important;overflow:visible !important;text-overflow:clip !important}"
+        # High-contrast mode drops the blue dot of the chosen tone; bold and underline show it without colour.
+        "@media (forced-colors: active){[data-testid=stRadio] label:has(input:checked) p{font-weight:700;text-decoration:underline}}</style>")
 
 NAMES = {c["code"]: c["name"] for c in json.loads((config.ROOT / config.SETTINGS["taxonomy"]).read_text())["categories"]}
 BADGE = {"high": ("✅", "Good match"), "medium": ("⚠️", "Best match I found, check it fits"),
@@ -59,8 +65,9 @@ def render_card(cid):
         else:
             st.markdown(c["text"])
         src = m["source_url"] if str(m["source_url"]).startswith("http") else None
-        st.caption(f"{icon} {label}" + (f" · checked {m['verified_on']}" if m.get("verified_on") else "")
-                   + (f" · [source]({src})" if src else f" · source: {m['source_url']}"))
+        # Plain text size: a link inside st.caption failed contrast (WCAG 1.4.3).
+        st.markdown(f"{icon} {label}" + (f" · checked {m['verified_on']}" if m.get("verified_on") else "")
+                    + (f" · [source]({src})" if src else f" · source: {m['source_url']}"))
 
 
 def render_reply(h):
@@ -96,7 +103,7 @@ def student():
             ss.clear(); st.rerun()
         st.divider()
         st.markdown("**Need a person now?** Call or text **988**, or call **911** in an emergency.")
-        st.caption("Type `help` to see what I can do. Type `talk to a person` any time.")
+        st.caption("Type **help** to see what I can do. Type **talk to a person** any time.")   # code chips failed contrast in a caption
 
     if guard.kill_switch_on():
         st.warning("The chatbot is paused. Call or text 988 to reach a person.", icon="⏸️")
@@ -125,12 +132,11 @@ def student():
                 st.markdown("**Counselor**")
             if h["role"] == "chatbot":
                 render_reply(h)
-                fb = ss.get(f"fb{i}")
-                val = st.feedback("thumbs", key=f"fbw{i}", disabled=fb is not None)
-                if val is not None and fb is None:
-                    ss[f"fb{i}"] = val
-                    st_vals = g.get_state(cfg).values
-                    applog.write_feedback(ss.sid, st_vals.get("case_id"), i, bool(val))
+                def rate(i=i):   # callback runs before the rerun, so the thumbs lock on the very next render
+                    if ss.get(f"fb{i}") is None and ss.get(f"fbw{i}") is not None:
+                        ss[f"fb{i}"] = ss[f"fbw{i}"]
+                        applog.write_feedback(ss.sid, g.get_state(cfg).values.get("case_id"), i, bool(ss[f"fbw{i}"]))
+                st.feedback("thumbs", key=f"fbw{i}", disabled=ss.get(f"fb{i}") is not None, on_change=rate)
             else:
                 st.markdown(h["text"])
             st.caption(when(h.get("ts")))

@@ -26,6 +26,7 @@ from __future__ import annotations
 import json
 import os
 import secrets
+import socket
 import threading
 import time
 from dataclasses import asdict, dataclass, field
@@ -66,9 +67,28 @@ class Alert:
             lines.append(f"Flag: {self.rule_fired}")
         lines.append("Crisis resources were already shown to the student.")
         lines.append("Open the dashboard to Confirm, Downgrade, or Take over.")
-        if dashboard_url:
-            lines.append(dashboard_url)
+        if dashboard_url:   # the counselor page, even when .env holds only the app's base address
+            lines.append(dashboard_url if "page=counselor" in dashboard_url else dashboard_url.rstrip("/") + "/?page=counselor")
         return "\n".join(lines)
+
+
+def lan_ip() -> str | None:
+    """This laptop's address on the current Wi-Fi (no packet is sent)."""
+    try:
+        with socket.socket(socket.AF_INET, socket.SOCK_DGRAM) as s:
+            s.connect(("10.255.255.255", 1)); return s.getsockname()[0]
+    except OSError:
+        return None
+
+
+def phone_reachable(url: str | None, ip: str | None = None) -> str | None:
+    """'localhost' in a link means the phone itself, so swap in the laptop's Wi-Fi address (it changes per network)."""
+    if not url:
+        return url
+    for host in ("localhost", "127.0.0.1"):
+        if f"//{host}" in url and (ip := ip or lan_ip()):
+            return url.replace(f"//{host}", f"//{ip}", 1)
+    return url
 
 
 class AlertSender:
@@ -77,7 +97,7 @@ class AlertSender:
                  session: requests.Session | None = None):
         self.token = token or os.environ.get("ALERT_TELEGRAM_BOT_TOKEN")
         self.chat_id = chat_id or os.environ.get("ALERT_TELEGRAM_CHAT_ID")
-        self.dashboard_url = dashboard_url or os.environ.get("ALERT_DASHBOARD_URL")
+        self.dashboard_url = phone_reachable(dashboard_url or os.environ.get("ALERT_DASHBOARD_URL"))
         self.digest_minutes = float(os.environ.get("ALERT_DIGEST_MINUTES", 0)) if digest_minutes is None else digest_minutes
         self.session = session or requests.Session()
         self._pending: list[Alert] = []

@@ -42,10 +42,10 @@ No high-severity findings are open.
 
 | Check | Status |
 | --- | --- |
-| New messages announced (aria-live) | Done in code (`role="status"` polite live region with the newest reply). Needs a person: confirm with VoiceOver |
+| New messages announced (aria-live) | Verified in Chrome: polite `role="status"` region holds the newest reply; the accessibility tree reads each message as "Chat message from assistant" or "from user". Hearing VoiceOver speak it still needs a person |
 | Body text contrast at least 4.5:1 | Verified: text 17.7:1, primary 6.7:1, sidebar 16.1:1 (`.streamlit/config.toml`) |
 | Badges use icon plus text, never color alone | Verified |
-| Every element reachable by Tab with visible focus | Needs a person: Streamlit's default focus ring, not yet walked through |
+| Every element reachable by Tab with visible focus | Verified in Chrome (`eval/browser_check.py`): skip link first, every control reachable, Shift+Tab works, every stop shows a focus change. Fixed: the chat area had no ring |
 | Keyboard shortcuts documented | Partial: "help" and "talk to a person" commands; Ctrl+/ and Esc are not available in Streamlit without a custom component |
 | Messages stay on screen with timestamps | Verified |
 | Language handoff for unsupported languages | Done: non-Latin scripts get a fixed reply with 988 Spanish options; Spanish in Latin script passes to the model |
@@ -53,9 +53,34 @@ No high-severity findings are open.
 | Input and send keyboard accessible | Streamlit chat input (Enter sends) |
 | Every error paired with a next step | Verified for precheck, timeout and refusal replies |
 | Voice input and output | Not available in Streamlit; stated limitation |
-| Full conversation with keyboard and screen reader only | Needs a person (VoiceOver on macOS): not done |
+| Full conversation with keyboard and screen reader only | Keyboard only: verified in Chrome (Tab to the box, type, Enter, Enter on a reply chip). Screen reader: accessibility tree checked; a spoken VoiceOver run still needs a person |
+
+## Browser run (December 10, 2026)
+
+`python -m eval.browser_check --axe axe.min.js` drives a visible Chrome window with real clicks and keys. Result: **76/76 checks pass** (`04_data/results/phase7_browser/results.json`, screenshots alongside).
+
+| Area | Checks |
+| --- | --- |
+| axe-core WCAG 2.2 AA | 0 violations: start page, after a reply, with resource cards, counselor dashboard |
+| Keyboard | skip link, every control by Tab, visible focus, Shift+Tab, a whole conversation without the mouse |
+| Reflow and zoom | no sideways scroll and no cut-off labels at 320 px and at 200% zoom |
+| Target size 2.5.8 | 24 px or spaced 24 px apart |
+| High contrast | chosen tone marked without colour |
+| Student flows | onboarding, sidebar, college search, city and state, tone, tooltips, help, language, 2,000-character cap, rate limit, kill switch, Start over, examples, chips, cards, badge, verification, source links, thumbs, refusal, separate sessions |
+| Handoff and counselor | consent checkbox, queue notice, password gate, queue sorted by risk, Take over, counselor message reaches the student, Confirm, Downgrade |
+| Escalation | crisis card 988 first, real Telegram alert delivered with no student words |
+
+Fixed during the run:
+1. Sidebar hint contrast.
+2. Card source link contrast.
+3. No focus ring on the chat area.
+4. Button labels cut off at 320 px.
+5. Chosen tone invisible in high-contrast mode.
+6. Thumbs did not lock after the first click.
+7. Developer "Deploy" toolbar shown to students.
+8. The alert link opened the student page and used "localhost", which a phone cannot reach.
 
 ## Gate status
 
-Not fully met: the screen-reader run and the keyboard walk-through need a person, and voice and Ctrl+/ are stated limitations.
+Met except for one item that needs a person: a spoken VoiceOver run. Keyboard and accessibility-tree checks pass in Chrome. Voice input and Ctrl+/ remain stated limitations.
 Zero high-severity heuristic findings are open.

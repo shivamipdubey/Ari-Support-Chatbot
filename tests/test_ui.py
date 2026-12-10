@@ -39,7 +39,7 @@ def test_example_button_runs_a_turn_and_shows_card_badge_and_feedback(ui):
     text = " ".join(m.value for m in at.markdown)
     assert "Basic needs and food support" in text and "Good match" in text
     assert "FIN" not in text                       # plain words, never category codes
-    assert any("Verified by a person" in c.value for c in at.caption)
+    assert any("Verified by a person" in m.value for m in at.markdown)   # verification line, full-contrast text
     assert at.get("feedback")                      # thumbs widget present
 
 

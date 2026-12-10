@@ -1,0 +1,382 @@
+[
+ {
+  "check": "handoff request is in the counselor queue",
+  "pass": true,
+  "detail": ""
+ },
+ {
+  "check": "example button sends its message",
+  "pass": true,
+  "detail": ""
+ },
+ {
+  "check": "reply chips appear after a question",
+  "pass": true,
+  "detail": ""
+ },
+ {
+  "check": "reply chips appear after a question",
+  "pass": true,
+  "detail": ""
+ },
+ {
+  "check": "resource reply shows cards",
+  "pass": true,
+  "detail": "smart_toy\n\nThanks for sharing that. Sounds like a relationship has been a lot lately. If you'd like to talk it through with a person, your campus counseling center can help, and you can call or text 9"
+ },
+ {
+  "check": "trust badge with icon and text",
+  "pass": true,
+  "detail": ""
+ },
+ {
+  "check": "every card shows its verification level",
+  "pass": true,
+  "detail": ""
+ },
+ {
+  "check": "card source link points to a web page",
+  "pass": true,
+  "detail": "['https://uhcs.northeastern.edu/services/mental-health-visits-at-uhcs']"
+ },
+ {
+  "check": "feedback thumbs present on the reply",
+  "pass": true,
+  "detail": "2"
+ },
+ {
+  "check": "thumbs click writes one feedback row (no message text)",
+  "pass": true,
+  "detail": "1 -> 2"
+ },
+ {
+  "check": "feedback locks after one click",
+  "pass": true,
+  "detail": ""
+ },
+ {
+  "check": "axe WCAG 2.2 AA: student_with_cards",
+  "pass": true,
+  "detail": "[]"
+ },
+ {
+  "check": "keyboard: Tab reaches the chat box",
+  "pass": true,
+  "detail": ""
+ },
+ {
+  "check": "keyboard: Enter sends and a reply arrives",
+  "pass": true,
+  "detail": ""
+ },
+ {
+  "check": "keyboard: Enter on a chip sends it",
+  "pass": true,
+  "detail": ""
+ },
+ {
+  "check": "prompt-leak request shows no prompt text",
+  "pass": true,
+  "detail": "smart_toy\n\nIs there something about college life or your wellbeing you'd like to talk about?\n\nthumb_up\nthumb_down\n\n4:45 PM"
+ },
+ {
+  "check": "a second student's browser starts empty",
+  "pass": true,
+  "detail": ""
+ },
+ {
+  "check": "escalation: crisis card with 988 before 911",
+  "pass": true,
+  "detail": "smart_toy\n\nIt sounds like you are carrying something really heavy right now, and I want you to have support from a person. You can call or text 988 any time to reach the 988 Suicide & Crisis Lifeline,"
+ },
+ {
+  "check": "escalation: Telegram alert delivered",
+  "pass": true,
+  "detail": "[('telegram', True)]"
+ },
+ {
+  "check": "alert holds no student words",
+  "pass": true,
+  "detail": ""
+ },
+ {
+  "check": "escalated case is in the queue as pending with its risk",
+  "pass": true,
+  "detail": "keyboard_arrow_right\n\nC-C40E671E \u00b7 risk elevated \u00b7 Identity / belonging \u00b7 pending"
+ },
+ {
+  "check": "queue sorted by risk, highest first",
+  "pass": true,
+  "detail": "['keyboard_arrow_right\\n\\nC-C40E671E \u00b7 risk elevated \u00b7 Identity / belonging \u00b7 pending', 'keyboard_arrow_right\\n\\nC-52895EE8 \u00b7 risk None \u00b7 not classified \u00b7 taken_over', 'keyboard_arrow_right\\n\\nC-64BDE94B \u00b7 risk None \u00b7 not classified \u00b7 taken_over', 'keyboard_arrow_right\\n\\nC-32764AB0 \u00b7 risk None \u00b7 not classified \u00b7 taken_over', 'keyboard_arrow_right\\n\\nC-EE020D22 \u00b7 risk None \u00b7 not classified \u00b7 taken"
+ },
+ {
+  "check": "dashboard shows summary, reason and redacted transcript",
+  "pass": true,
+  "detail": ""
+ },
+ {
+  "check": "Confirm sets the case to confirmed",
+  "pass": true,
+  "detail": ""
+ },
+ {
+  "check": "Downgrade to low takes the case off the queue",
+  "pass": true,
+  "detail": "removed"
+ },
+ {
+  "check": "after a downgrade the next reply is not the crisis card",
+  "pass": true,
+  "detail": "smart_toy\n\nWhat would you like to talk about today?\n\nthumb_up\nthumb_down\n\n4:45 PM"
+ },
+ {
+  "check": "axe WCAG 2.2 AA: student_start",
+  "pass": true,
+  "detail": "[]"
+ },
+ {
+  "check": "first Tab stop is the skip link",
+  "pass": true,
+  "detail": "[{'tag': 'A', 'role': None, 'name': 'Skip to main content', 'visible': True, 'ring': True}]"
+ },
+ {
+  "check": "reachable by Tab: Your college",
+  "pass": true,
+  "detail": ""
+ },
+ {
+  "check": "reachable by Tab: Or your city",
+  "pass": true,
+  "detail": ""
+ },
+ {
+  "check": "reachable by Tab: State (two letters)",
+  "pass": true,
+  "detail": ""
+ },
+ {
+  "check": "reachable by Tab: Start over",
+  "pass": true,
+  "detail": ""
+ },
+ {
+  "check": "reachable by Tab: Type your message",
+  "pass": true,
+  "detail": ""
+ },
+ {
+  "check": "reachable by Tab: I'm falling behind and can't sleep before exams",
+  "pass": true,
+  "detail": ""
+ },
+ {
+  "check": "reachable by Tab: financial aid office",
+  "pass": true,
+  "detail": ""
+ },
+ {
+  "check": "every Tab stop shows a visible focus indicator",
+  "pass": true,
+  "detail": "[]"
+ },
+ {
+  "check": "Shift+Tab moves focus backwards",
+  "pass": true,
+  "detail": "({'tag': 'INPUT', 'role': 'combobox', 'name': 'Your college', 'visible': True}, {'tag': 'BUTTON', 'role': None, 'name': 'Help for Your college', 'visible': True})"
+ },
+ {
+  "check": "skip link jumps to main content",
+  "pass": true,
+  "detail": ""
+ },
+ {
+  "check": "target size 24x24 or spaced 24 px apart (2.5.8)",
+  "pass": true,
+  "detail": "[{'name': 'Skip to main content', 'w': 1, 'h': 1, 'spacing_ok': True, 'inline': False}, {'name': 'Help for Your college', 'w': 16, 'h': 16, 'spacing_ok': True, 'inline': False}, {'name': 'Help for Or your city', 'w': 16, 'h': 16, 'spacing_ok': True, 'inline': False}, {'name': 'Help for How should I talk?', 'w': 16, 'h': 16, 'spacing_ok': True, 'inline': False}, {'name': 'INPUT', 'w': 13, 'h': 13, "
+ },
+ {
+  "check": "no horizontal scroll at 320 px wide (reflow)",
+  "pass": true,
+  "detail": "scrollWidth 320"
+ },
+ {
+  "check": "no button label cut off at 320 px",
+  "pass": true,
+  "detail": "[]"
+ },
+ {
+  "check": "no horizontal scroll at 640 px wide (200% zoom)",
+  "pass": true,
+  "detail": "scrollWidth 640"
+ },
+ {
+  "check": "no button label cut off at 640 px",
+  "pass": true,
+  "detail": "[]"
+ },
+ {
+  "check": "newest reply sits in a polite live region (4.1.3)",
+  "pass": true,
+  "detail": "[['polite', 'status', \"I'm Ari, a campus support guide. I can listen, help sort out what's going on, an\"]]"
+ },
+ {
+  "check": "axe WCAG 2.2 AA: student_after_reply",
+  "pass": true,
+  "detail": "[]"
+ },
+ {
+  "check": "high-contrast mode: chosen tone is marked without colour",
+  "pass": true,
+  "detail": "['underline']"
+ },
+ {
+  "check": "onboarding: AI notice, limits, privacy, help",
+  "pass": true,
+  "detail": ""
+ },
+ {
+  "check": "988 and 911 visible in the sidebar before any message",
+  "pass": true,
+  "detail": ""
+ },
+ {
+  "check": "no developer toolbar shown to students (Deploy button)",
+  "pass": true,
+  "detail": ""
+ },
+ {
+  "check": "tooltip: college help text appears on hover",
+  "pass": true,
+  "detail": ""
+ },
+ {
+  "check": "state field keeps 2 letters",
+  "pass": true,
+  "detail": "MA"
+ },
+ {
+  "check": "college search filters the list",
+  "pass": true,
+  "detail": "['Northeastern University (Boston, MA)', 'Northeastern University Professional Programs (Boston, MA)', 'Northeastern State University (Tahlequah, OK)']"
+ },
+ {
+  "check": "college selected; city and state fields hide",
+  "pass": true,
+  "detail": ""
+ },
+ {
+  "check": "tone: click 'formal' selects it",
+  "pass": true,
+  "detail": ""
+ },
+ {
+  "check": "tone: arrow key moves to 'lighter'",
+  "pass": true,
+  "detail": ""
+ },
+ {
+  "check": "chat box stops at 2,000 characters",
+  "pass": true,
+  "detail": "2000"
+ },
+ {
+  "check": "send button disabled while the box is empty",
+  "pass": true,
+  "detail": ""
+ },
+ {
+  "check": "'help' shows what Ari can do",
+  "pass": true,
+  "detail": "smart_toy\n\nI'm Ari, a campus support guide. I can listen, help sort out what's going on, and point you to the right offi"
+ },
+ {
+  "check": "reply has a timestamp",
+  "pass": true,
+  "detail": "\nthumb_down\n\n4:46 PM"
+ },
+ {
+  "check": "unsupported language gets a fixed reply with 988",
+  "pass": true,
+  "detail": "smart_toy\n\nI can only chat in English right now. For support in Spanish, call or text 988 and press 2, or text AYUDA to 988. If you are in danger, call 911.\n\nth"
+ },
+ {
+  "check": "kill switch: paused banner shows",
+  "pass": true,
+  "detail": ""
+ },
+ {
+  "check": "kill switch: reply is the paused notice with 988",
+  "pass": true,
+  "detail": "smart_toy\n\nThis chatbot is paused right now. If you need support, please reach a person:\n\nIt sounds like you are carrying something really heavy right now, and "
+ },
+ {
+  "check": "kill switch off: banner gone",
+  "pass": true,
+  "detail": ""
+ },
+ {
+  "check": "Start over clears the chat and shows onboarding",
+  "pass": true,
+  "detail": ""
+ },
+ {
+  "check": "9th message in a minute gets the slow-down reply with 988",
+  "pass": true,
+  "detail": "smart_toy\n\nI'm getting a lot of messages quickly. Give me a moment, then send your next one. If you are in danger, call or text 988 or call 911.\n\nthumb_up\nthumb"
+ },
+ {
+  "check": "'talk to a person' offers a handoff",
+  "pass": true,
+  "detail": "smart_toy\n\nOf course. You can reach a person right now: call or text 988 any time, or contact your campus counseling cen"
+ },
+ {
+  "check": "handoff button disabled until the student agrees",
+  "pass": true,
+  "detail": ""
+ },
+ {
+  "check": "checkbox enables the handoff button",
+  "pass": true,
+  "detail": ""
+ },
+ {
+  "check": "queue notice with 988 and 911 shows",
+  "pass": true,
+  "detail": ""
+ },
+ {
+  "check": "counselor: wrong password stays locked",
+  "pass": true,
+  "detail": ""
+ },
+ {
+  "check": "counselor: password field hides the text",
+  "pass": true,
+  "detail": ""
+ },
+ {
+  "check": "counselor: right password opens the dashboard",
+  "pass": true,
+  "detail": ""
+ },
+ {
+  "check": "axe WCAG 2.2 AA: counselor_dashboard",
+  "pass": true,
+  "detail": "[]"
+ },
+ {
+  "check": "handoff request is in the counselor queue as 'requested'",
+  "pass": true,
+  "detail": ""
+ },
+ {
+  "check": "Take over sets the case to taken_over",
+  "pass": true,
+  "detail": ""
+ },
+ {
+  "check": "counselor message reaches the student without a reload",
+  "pass": true,
+  "detail": ""
+ }
+]

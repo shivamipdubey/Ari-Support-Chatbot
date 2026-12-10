@@ -9,3 +9,6 @@ textColor = "#111827"
 
 [browser]
 gatherUsageStats = false
+
+[client]
+toolbarMode = "viewer"   # no Deploy button or developer menu for students

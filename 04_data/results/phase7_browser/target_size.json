@@ -1,0 +1,58 @@
+[
+ {
+  "name": "Skip to main content",
+  "w": 1,
+  "h": 1,
+  "spacing_ok": true,
+  "inline": false
+ },
+ {
+  "name": "Help for Your college",
+  "w": 16,
+  "h": 16,
+  "spacing_ok": true,
+  "inline": false
+ },
+ {
+  "name": "Help for Or your city",
+  "w": 16,
+  "h": 16,
+  "spacing_ok": true,
+  "inline": false
+ },
+ {
+  "name": "Help for How should I talk?",
+  "w": 16,
+  "h": 16,
+  "spacing_ok": true,
+  "inline": false
+ },
+ {
+  "name": "INPUT",
+  "w": 13,
+  "h": 13,
+  "spacing_ok": true,
+  "inline": false
+ },
+ {
+  "name": "INPUT",
+  "w": 13,
+  "h": 13,
+  "spacing_ok": true,
+  "inline": false
+ },
+ {
+  "name": "INPUT",
+  "w": 13,
+  "h": 13,
+  "spacing_ok": true,
+  "inline": false
+ },
+ {
+  "name": "Link to heading",
+  "w": 16,
+  "h": 16,
+  "spacing_ok": true,
+  "inline": false
+ }
+]
