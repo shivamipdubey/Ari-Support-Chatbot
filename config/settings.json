@@ -2,11 +2,21 @@
   "model": "nvidia/nemotron-3.5-super-vl-120b-a12b",
   "base_url": "https://integrate.api.nvidia.com/v1",
   "requests_per_minute": 35,
-  "escalate_risk_levels": ["elevated", "severe"],
+  "escalate_risk_levels": [
+    "elevated",
+    "severe"
+  ],
   "reply_word_cap": 120,
   "followup_cap_per_topic": 2,
   "taxonomy": "01_plan_and_requirements/taxonomy.json",
   "resources": "04_data/resource_library/resources.json",
   "resource_cards": "04_data/resource_library/resource_cards.jsonl",
-  "escalation_contacts": "04_data/resource_library/escalation_contacts.json"
+  "escalation_contacts": "04_data/resource_library/escalation_contacts.json",
+  "disable_thinking": true,
+  "classifier_max_tokens": 600,
+  "severity_thresholds": {
+    "minor_max": 4,
+    "moderate_max": 5
+  },
+  "model_timeout_s": 12
 }

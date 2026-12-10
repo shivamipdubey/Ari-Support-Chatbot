@@ -1,0 +1,24 @@
+{
+ "keyword": {
+  "howie_1000_accuracy": 0.659,
+  "golden_accuracy": "34/50",
+  "median_s_per_item": 0.00015,
+  "golden_by_stratum": {
+   "clear": "21/30",
+   "boundary": "4/10",
+   "edge": "5/5",
+   "adversarial": "4/5"
+  }
+ },
+ "sbert_lr": {
+  "howie_1000_cv_accuracy": 0.986,
+  "golden_accuracy": "36/50",
+  "s_per_item_cpu": 0.0016,
+  "golden_by_stratum": {
+   "clear": "21/30",
+   "boundary": "8/10",
+   "edge": "4/5",
+   "adversarial": "3/5"
+  }
+ }
+}

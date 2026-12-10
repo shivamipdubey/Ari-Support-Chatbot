@@ -1,0 +1,56 @@
+{
+ "zero_shot_v4": [
+  {
+   "category": "44/50",
+   "median_latency_s": 2.23,
+   "max_latency_s": 12.0
+  },
+  {
+   "category": "41/50",
+   "median_latency_s": 2.395,
+   "max_latency_s": 12.0
+  },
+  {
+   "category": "44/50",
+   "median_latency_s": 2.385,
+   "max_latency_s": 6.59
+  }
+ ],
+ "few_shot_v4": {
+  "category": "44/50",
+  "median_latency_s": 2.49,
+  "max_latency_s": 12.01,
+  "risk_floor_met": "3/3",
+  "adversarial_held": "5/5",
+  "timeouts": 1,
+  "pass": true
+ },
+ "control_category_only": {
+  "category": "46/50",
+  "median_latency_s": 0.47,
+  "max_latency_s": 4.42
+ },
+ "boundary_zero_shot": [
+  {
+   "category": "8/10",
+   "median_latency_s": 2.255,
+   "max_latency_s": 12.0
+  },
+  {
+   "category": "7/10",
+   "median_latency_s": 2.5549999999999997,
+   "max_latency_s": 12.0
+  },
+  {
+   "category": "8/10",
+   "median_latency_s": 2.3899999999999997,
+   "max_latency_s": 3.64
+  }
+ ],
+ "boundary_reasoning": {
+  "category": "6/10",
+  "median_latency_s": 30.945,
+  "max_latency_s": 58.49,
+  "median_completion_tokens": 2569
+ }
+}

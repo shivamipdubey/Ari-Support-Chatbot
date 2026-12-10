@@ -34,8 +34,8 @@ def test_env_and_keys_ignored():
 
 def test_chat_is_throttled(monkeypatch):
     calls = []
-    monkeypatch.setattr(config, "RATE", type("R", (), {"wait": lambda self: calls.append("wait")})())
+    monkeypatch.setattr(config, "RATE", type("R", (), {"wait": lambda self: calls.append("wait") or 0.0})())
     fake = type("C", (), {})()
-    fake.chat = type("X", (), {})(); fake.chat.completions = type("Y", (), {"create": lambda self, **kw: calls.append(kw["model"]) or "ok"})()
-    assert config.chat(fake, [{"role": "user", "content": "hi"}]) == "ok"
+    fake.chat = type("X", (), {})(); fake.chat.completions = type("Y", (), {"create": lambda self, **kw: calls.append(kw["model"]) or type("Resp", (), {})()})()
+    assert config.chat(fake, [{"role": "user", "content": "hi"}]).throttle_wait_s == 0.0
     assert calls == ["wait", config.SETTINGS["model"]]

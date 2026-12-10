@@ -22,12 +22,14 @@ class Rate:
         self.gap, self.lock, self.next = 60.0 / rpm, threading.Lock(), 0.0
 
     def wait(self):
+        """Sleep until this call's slot. Returns the seconds slept, so callers can keep it out of latency."""
         with self.lock:
             now = time.monotonic()
             t = max(now, self.next)
             self.next = t + self.gap
         if t > now:
             time.sleep(t - now)
+        return t - now
 
 
 RATE = Rate()
@@ -36,10 +38,14 @@ RATE = Rate()
 def client():
     from openai import OpenAI
     load_env()
-    return OpenAI(base_url=SETTINGS["base_url"], api_key=os.environ["NVIDIA_API_KEY"])
+    # max_retries=0: the SDK would retry a timeout twice, so 12 s could become 36 s. Callers handle retries.
+    return OpenAI(base_url=SETTINGS["base_url"], api_key=os.environ["NVIDIA_API_KEY"],
+                  timeout=SETTINGS["model_timeout_s"], max_retries=0)
 
 
 def chat(c, messages, **kw):
     """One throttled chat completion. Every model call goes through here."""
-    RATE.wait()
-    return c.chat.completions.create(model=SETTINGS["model"], messages=messages, **kw)
+    waited = RATE.wait() or 0.0
+    r = c.chat.completions.create(model=SETTINGS["model"], messages=messages, **kw)
+    r.throttle_wait_s = waited
+    return r

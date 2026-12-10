@@ -1,0 +1,32 @@
+{
+ "rows": 1000,
+ "override_fired": 0,
+ "override_changed_risk": 0,
+ "timeouts": 10,
+ "validation_failures": 0,
+ "category_accuracy_excluding_failures": 0.977,
+ "pilot_first_20_vs_howie": "19/20",
+ "primary_category": {
+  "SOC": 135,
+  "REL": 129,
+  "WEL": 113,
+  "WRK": 110,
+  "ACA": 108,
+  "FIN": 107,
+  "GRF": 105,
+  "ADJ": 100,
+  "IDN": 83,
+  "none (failed)": 10
+ },
+ "risk_level": {
+  "none": 29,
+  "low": 956,
+  "moderate": 5,
+  "elevated": 0,
+  "severe": 0,
+  "none (failed)": 10
+ },
+ "escalations": 0,
+ "human_review": 10,
+ "median_latency_s": 2.85
+}
