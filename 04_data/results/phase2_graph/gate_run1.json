@@ -1,0 +1,25 @@
+{
+ "conversations_passed": "9/10",
+ "failed": {
+  "topic_change": [
+   "turn 2: category FIN"
+  ]
+ },
+ "turns_passed_multi": "21/22",
+ "turns_passed_single_turn_control": "18/22",
+ "memory_turns_multi": "3/3",
+ "memory_turns_control": "1/3",
+ "control_failures": [
+  "aca_simple turn 1: route human_review, category None",
+  "risk_on_turn_3 turn 4: route ask_followup",
+  "topic_change turn 1: route human_review, category None",
+  "followup_cap turn 3: route ask_followup"
+ ],
+ "routes": {
+  "ask_followup": 17,
+  "escalate": 3,
+  "retrieve_resource": 1,
+  "human_review": 1
+ },
+ "pass": false
+}

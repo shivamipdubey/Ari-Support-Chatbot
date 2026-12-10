@@ -27,3 +27,18 @@ Prompt and model changes. Every entry names the version, the change, and the har
 - Howie's 1,000 (scorer_v2): category 96.7% (97.7% without the 10 timeouts; v4 Dec 9 run 97.4%). Override fired 0 times.
 - Experiments (not adopted): few-shot v4 44/50; category-only control 46/50, median 0.47 s, no risk scoring;
   thinking mode on the boundary stratum 6/10 at a 31 s median, against 7 to 8 of 10 at 2.4 s zero-shot.
+
+## 2026-12-10, Phase 2
+- app/graph.py: LangGraph workflow precheck -> classify -> route -> escalate | ask_followup | retrieve_resource ->
+  format_response -> log, SQLite checkpointer keyed by session_id. Fixed routing rules, no free agent.
+- Classifier prompt: v4 system prompt unchanged. On multi-turn transcripts one note follows the transcript in the user
+  message: classify the newest student message, use earlier lines as context, score risk from everything said.
+  Before: topic_change turn 2 (roommate after rent) came back FIN. After: REL in runs 2 and 3. Single-message calls
+  (golden set, Howie's 1,000) send no note, so the Phase 1 numbers stand.
+- Active-ideation phrases now skip the model: precheck routes straight to escalate (severe), as the override would.
+- Stored risk is the session's highest level; only counselor_action (confirm, downgrade, take_over) lowers it.
+  A downgrade moves the classifier's window past the reviewed text.
+- Replies: crisis and safety text from escalation_contacts.json; tone openers, verification labels and precheck
+  replies from config/replies.json; the only model text shown is the classifier's follow-up question.
+- Phase 2 gate (eval/graph_gate.py, 10 scripted conversations, real model): run 1 9/10 (topic change), runs 2 and 3
+  10/10, 25/25 turns. Single-turn control 20/25: memory turns 1/6 against 6/6.

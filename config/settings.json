@@ -18,5 +18,11 @@
     "minor_max": 4,
     "moderate_max": 5
   },
-  "model_timeout_s": 12
+  "model_timeout_s": 12,
+  "replies": "config/replies.json",
+  "checkpoint_db": "logs/checkpoints.sqlite",
+  "turn_log": "logs/turns.jsonl",
+  "max_message_chars": 2000,
+  "session_max_per_minute": 8,
+  "history_entries": 8
 }

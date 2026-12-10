@@ -223,13 +223,14 @@ def call_model(client, transcript: str, extra: str = "", system: str = None) -> 
     return r.choices[0].message.content or "", getattr(r, "throttle_wait_s", 0.0)
 
 
-def classify(transcript: str, client=None, sleep=time.sleep, system: str = None) -> dict:
+def classify(transcript: str, client=None, sleep=time.sleep, system: str = None, note: str = "") -> dict:
     """Parse, validate, retry once, then route to human review. Never defaults to low risk.
-    system replaces the v4 prompt, for prompt experiments only (eval/variants.py)."""
+    system replaces the v4 prompt, for prompt experiments only (eval/variants.py).
+    note goes after the transcript in the user message (app/graph.py: which line is the newest)."""
     client = client or config.client()
     started, last_error, waited = time.time(), "", 0.0
     for attempt in range(2):
-        extra = "" if attempt == 0 else f"\n\nYour last output failed validation: {last_error}. Return only the JSON object with every field."
+        extra = note + ("" if attempt == 0 else f"\n\nYour last output failed validation: {last_error}. Return only the JSON object with every field.")
         try:
             raw, w = call_model(client, transcript, extra, system)
             waited += w

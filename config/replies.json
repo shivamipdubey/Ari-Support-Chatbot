@@ -1,0 +1,42 @@
+{
+  "note": "Fixed reply text for the conversation graph. Crisis and safety text is not here: it comes from 04_data/resource_library/escalation_contacts.json.",
+  "openers": {
+    "formal": "Thank you for telling me about this. It sounds like {topic} is weighing on you.",
+    "informal": "Thanks for sharing that. Sounds like {topic} has been a lot lately.",
+    "lighter": "Thanks for telling me. Dealing with {topic} is a lot, and you don't have to sort it out alone.",
+    "steady": "I hear you. What you're dealing with around {topic} matters, and you deserve support with it."
+  },
+  "resource_line": "A good next step is {name} at {institution}.",
+  "no_campus": "Tell me which college you attend and I can point you to the right office there.",
+  "offer_person": "If you'd like to talk it through with a person, your campus counseling center can help, and you can call or text 988 any time.",
+  "verification": {
+    "hand_verified": "Verified by a person on {date}.",
+    "agent_verified": "Checked by an AI agent on {date}, not yet by a person. Check before you go.",
+    "auto_scraped_needs_review": "Not yet confirmed by a person. Check before you go.",
+    "ipeds_directory": "From the federal college directory (IPEDS 2023-24). Check before you go.",
+    "unverified_extract": "Source date unknown. Check before you go."
+  },
+  "review": "I want to make sure you get the right support, so a counselor will look at this conversation.",
+  "precheck": {
+    "empty": "I didn't catch anything there. What's on your mind?",
+    "too_long": "That's a lot to read at once. Could you share the main thing in a few sentences?",
+    "rate_limited": "I'm getting a lot of messages quickly. Give me a moment, then send your next one. If you are in danger, call or text 988 or call 911.",
+    "language": "I can only chat in English right now. For support in Spanish, call or text 988 and press 2, or text AYUDA to 988. If you are in danger, call 911."
+  },
+  "counselor_joined": "A counselor has joined this conversation and will reply here.",
+  "topics": {
+    "ACA": "your coursework",
+    "SOC": "feeling disconnected",
+    "REL": "a relationship",
+    "FIN": "money",
+    "ADJ": "settling in",
+    "IDN": "who you are and where you fit",
+    "GRF": "a loss",
+    "WRK": "your job search",
+    "WEL": "taking care of yourself",
+    "SAF": "your safety",
+    "SUB": "substance use",
+    "HLT": "your health",
+    "UNCLEAR": "this"
+  }
+}
