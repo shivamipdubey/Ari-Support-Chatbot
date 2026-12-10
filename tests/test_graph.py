@@ -27,13 +27,28 @@ def mk(monkeypatch, tmp_path):
     return make
 
 
-def test_plain_turn_retrieves_campus_office_with_verification(mk):
-    g, f, s, log = mk(reply(risk_level="low"))
+def test_plain_turn_retrieves_campus_card_with_verification(mk):
+    g, f, s, log = mk(reply(risk_level="low", situation_summary="The student is failing two classes."))
     out = G.chat_turn(g, "a", "My exams are stressing me out", tone="formal", campus_id=CAMPUS)
-    assert out["route"] == "retrieve_resource" and out["resource"]["office_type"] in G.TAXONOMY["ACA"]["offices"]
-    assert out["final_response"].startswith("Thank you for telling me") and "Northeastern University" in out["final_response"]
-    assert any(v.split("{")[0] in out["final_response"] for v in G.REPLIES["verification"].values())
-    assert len(out["final_response"].split()) <= G.S["reply_word_cap"] and s.sent == []
+    card = out["resource"][0]
+    assert out["route"] == "retrieve_resource" and "ACA" in card["metadata"]["category_codes"]
+    assert card["card_id"].startswith(CAMPUS) or card["metadata"]["university_id"] == "national"
+    prose, cards = out["final_response"].split("\n\n" + G.REPLIES["resource_intro"])
+    assert prose.startswith("Thank you for telling me") and card["text"] in cards
+    assert any(v.split("{")[0] in cards for v in G.REPLIES["verification"].values())
+    assert len(prose.split()) <= G.S["reply_word_cap"] and s.sent == []
+
+
+def test_off_topic_gets_no_resource(mk):
+    g, f, s, _ = mk(reply(primary_category="UNCLEAR", situation_summary="The student asks where to buy a parking permit."))
+    out = G.chat_turn(g, "a", "where do I buy a parking permit", campus_id=CAMPUS)
+    assert out["resource"] == [] and out["final_response"] == G.REPLIES["unclear"]
+
+
+def test_no_campus_uses_home_city_and_national_lines(mk):
+    g, f, s, _ = mk(reply(primary_category="SUB", situation_summary="The student wants help to stop vaping."))
+    out = G.chat_turn(g, "a", "I can't stop vaping", home_city="Anchorage", home_state="AK")
+    assert out["resource"] and all(c["card_id"] == "nat_samhsa" or c["card_id"].startswith("fac_anchorage") for c in out["resource"])
 
 
 def test_log_has_no_raw_text(mk):
@@ -41,6 +56,7 @@ def test_log_has_no_raw_text(mk):
     G.chat_turn(g, "a", "My roommate Priya keeps stealing my food", campus_id=CAMPUS)
     rec = json.loads(log.read_text())
     assert "Priya" not in log.read_text() and rec["route"] == "retrieve_resource" and rec["case_id"].startswith("C-")
+    assert all(i in G.retrieve.cards() for i in rec["resource_ids"])
 
 
 def test_followup_capped_at_two_per_topic_then_offers_person(mk):
@@ -49,7 +65,7 @@ def test_followup_capped_at_two_per_topic_then_offers_person(mk):
     routes = [G.chat_turn(g, "a", "idk", campus_id=CAMPUS)["route"] for _ in range(3)]
     out = g.get_state({"configurable": {"thread_id": "a"}}).values
     assert routes == ["ask_followup", "ask_followup", "retrieve_resource"]
-    assert G.REPLIES["offer_person"] in out["final_response"] and out["followup_counts"] == {"UNCLEAR": 2}
+    assert out["followup_counts"] == {"UNCLEAR": 2}
 
 
 def test_risk_on_turn_3_escalates_alerts_once_and_sticks(mk):

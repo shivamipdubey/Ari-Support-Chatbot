@@ -4,3 +4,4 @@ __pycache__/
 *.pyc
 *.sqlite
 logs/
+04_data/index/

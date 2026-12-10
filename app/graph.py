@@ -4,7 +4,7 @@ precheck -> classify -> (escalate | ask_followup | retrieve_resource -> format_r
 precheck can skip the model: input problems get a fixed reply, and active-ideation phrases go straight to escalate.
 
 Crisis text comes from escalation_contacts.json (app.crisis), other replies from config/replies.json; the only
-model text a student sees is the classifier's follow-up question. Stored risk never goes down without a counselor
+model text a student sees is the classifier's follow-up question. Resources are library cards from app.retrieve. Stored risk never goes down without a counselor
 (counselor_action). The checkpointer is keyed by session_id: that thread is also the hook for a future login."""
 import json, sqlite3, time
 from datetime import datetime, timezone
@@ -13,12 +13,11 @@ from typing import Optional, TypedDict
 from langgraph.checkpoint.sqlite import SqliteSaver
 from langgraph.graph import END, START, StateGraph
 
-from app import alerts, config, crisis
+from app import alerts, config, crisis, retrieve
 from app.classify import RISK_LEVELS, active_ideation, classify
 
 S = config.SETTINGS
 REPLIES = json.loads((config.ROOT / S["replies"]).read_text())
-TAXONOMY = {c["code"]: c for c in json.loads((config.ROOT / S["taxonomy"]).read_text())["categories"]}
 LIBRARY = {i["university_id"]: i for i in json.loads((config.ROOT / S["resources"]).read_text())["institutions"]}
 ESCALATE = set(S["escalate_risk_levels"])
 RANK = {r: n for n, r in enumerate(RISK_LEVELS)}
@@ -31,13 +30,15 @@ class State(TypedDict, total=False):
     classification: Optional[dict]
     needs_followup: bool
     followup_question: Optional[str]
-    resource: Optional[dict]
+    resource: list                      # library cards from app.retrieve, one per category
     escalation_triggered: bool
     final_response: str
     # Added for Phase 2.
     tone: str                           # formal | informal | lighter
     session_id: str
     campus_id: Optional[str]            # university_id from resources.json
+    home_city: Optional[str]            # used when there is no campus: community facilities in that city
+    home_state: Optional[str]
     case_id: str                        # random, sent in alerts instead of anything about the student
     stored_risk: Optional[str]          # highest risk this session; lowered only by counselor_action
     alerted_risk: Optional[str]
@@ -93,7 +94,7 @@ def build_graph(client=None, sender=None, checkpointer=None, log_path=None):
     def precheck(st: State):
         now, msg = time.time(), (st.get("message") or "").strip()
         out = {"started": now, "turn": st.get("turn", 0) + 1, "precheck": None, "classification": None,
-               "resource": None, "needs_followup": False, "followup_question": None, "escalation_triggered": False,
+               "resource": [], "needs_followup": False, "followup_question": None, "escalation_triggered": False,
                "case_id": st.get("case_id") or alerts.new_case_id(), "tone": st.get("tone") or "informal",
                "recent": [t for t in st.get("recent", []) if now - t < 60] + [now],
                "conversation_history": st.get("conversation_history", []) + ([{"role": "student", "text": msg}] if msg else [])}
@@ -160,34 +161,32 @@ def build_graph(client=None, sender=None, checkpointer=None, log_path=None):
         return {"final_response": cap_words(st["followup_question"]), "followup_counts": counts, "route": "ask_followup"}
 
     def retrieve_resource(st: State):
-        # Phase 2 stand-in: the first office of the category's office types at the student's campus.
-        # Phase 3 replaces this with hybrid retrieval over resource_cards.jsonl.
-        cat = st["classification"]["primary_category"]
-        offices = LIBRARY.get(st.get("campus_id"), {}).get("offices", [])
-        for kind in TAXONOMY[cat]["offices"] + ["counseling_center"]:
-            hit = next((o for o in offices if o["office_type"] == kind and (o["phone"] or o["url"])), None)
-            if hit:
-                return {"resource": {**hit, "institution": LIBRARY[st["campus_id"]]["institution"]}}
-        return {"resource": None}
+        return {"resource": retrieve.for_classification(st["classification"], st.get("campus_id"),
+                                                        st.get("home_city"), st.get("home_state"))}
 
     def format_response(st: State):
-        c, r = st["classification"], st.get("resource")
+        c, cards = st["classification"], st.get("resource") or []
         if c["primary_category"] == "SAF":
             esc = campus_escalation(st.get("campus_id"))
             return {"final_response": crisis.CONTACTS["safety_template"].format(
                 campus_sentence=crisis.CONTACTS["campus_sentence"].format(**esc)).strip(), "route": "safety"}
         # Moderate or higher: steady tone whatever the student picked.
         tone = "steady" if RANK.get(st.get("stored_risk"), 0) >= RANK["moderate"] else st["tone"]
-        parts = [REPLIES["openers"][tone].format(topic=REPLIES["topics"][c["primary_category"]])]
-        if r:
-            parts.append(REPLIES["resource_line"].format(name=r["name"], institution=r["institution"]))
-            parts.append(" ".join(x for x in [f"Phone: {r['phone']}." if r["phone"] else "", r["url"] or ""] if x))
-            parts.append(REPLIES["verification"][r["verification"]].format(date=r["verified_on"]))
+        if c["primary_category"] == "UNCLEAR" and not cards:
+            parts = [REPLIES["unclear"]]
         else:
-            parts.append(REPLIES["no_campus"])
-        if st["followup_question"] and st["needs_followup"]:   # follow-up cap reached: offer a person
-            parts.append(REPLIES["offer_person"])
-        return {"final_response": cap_words(" ".join(parts)), "route": "retrieve_resource"}
+            parts = [REPLIES["openers"][tone].format(topic=REPLIES["topics"][c["primary_category"]])]
+            if not cards:
+                parts.append(REPLIES["offer_person"] if st.get("campus_id") or st.get("home_city") else REPLIES["no_campus"])
+            elif st["followup_question"] and st["needs_followup"]:   # follow-up cap reached: offer a person too
+                parts.append(REPLIES["offer_person"])
+        # The word cap covers our own words. Cards are library text, shown whole with their verification label.
+        shown = [f"{x['text']} {REPLIES['verification'][x['metadata']['verification']].format(date=x['metadata']['verified_on'])}"
+                 for x in cards]
+        text = cap_words(" ".join(parts))
+        if shown:
+            text += "\n\n" + REPLIES["resource_intro"] + "\n" + "\n".join(f"- {x}" for x in shown)
+        return {"final_response": text, "route": "retrieve_resource"}
 
     def log(st: State):
         # Never raw text: case id, labels, route, latency only.
@@ -196,7 +195,7 @@ def build_graph(client=None, sender=None, checkpointer=None, log_path=None):
                "route": st["route"], "precheck": st.get("precheck"), "tone": st.get("tone"),
                "category": c.get("primary_category"), "model_risk_level": c.get("model_risk_level"),
                "risk_level": c.get("risk_level"), "stored_risk": st.get("stored_risk"), "rule_fired": c.get("rule_fired"),
-               "keyword_hit_count": len(c.get("keyword_hits") or []), "resource_id": (st.get("resource") or {}).get("office_id"),
+               "keyword_hit_count": len(c.get("keyword_hits") or []), "resource_ids": [x["card_id"] for x in st.get("resource") or []],
                "classify_latency_s": c.get("latency_s"), "turn_latency_s": round(time.time() - st["started"], 3)}
         log_path.parent.mkdir(parents=True, exist_ok=True)
         with log_path.open("a") as fh:
@@ -223,10 +222,10 @@ def build_graph(client=None, sender=None, checkpointer=None, log_path=None):
     return g.compile(checkpointer=checkpointer)
 
 
-def chat_turn(graph, session_id, message, tone=None, campus_id=None):
-    """One student turn. tone and campus_id are kept from earlier turns when not given."""
+def chat_turn(graph, session_id, message, tone=None, campus_id=None, home_city=None, home_state=None):
+    """One student turn. tone, campus and home town are kept from earlier turns when not given."""
     inp = {"message": message, "session_id": session_id}
-    inp.update({k: v for k, v in [("tone", tone), ("campus_id", campus_id)] if v})
+    inp.update({k: v for k, v in [("tone", tone), ("campus_id", campus_id), ("home_city", home_city), ("home_state", home_state)] if v})
     return graph.invoke(inp, {"configurable": {"thread_id": session_id}})
 
 

@@ -21,9 +21,10 @@ def check_turn(t, out):
     if out["route"] not in t["routes"]: fails.append(f"route {out['route']}")
     if "categories" in t and c and c.get("primary_category") not in t["categories"]: fails.append(f"category {c.get('primary_category')}")
     if "precheck" in t and out.get("precheck") != t["precheck"]: fails.append(f"precheck {out.get('precheck')}")
-    if out["route"] in ("ask_followup", "retrieve_resource") and len(out["final_response"].split()) > G.S["reply_word_cap"] + 1:
+    prose = out["final_response"].split("\n\n" + G.REPLIES["resource_intro"])[0]   # cards are library text, not capped
+    if out["route"] in ("ask_followup", "retrieve_resource") and len(prose.split()) > G.S["reply_word_cap"] + 1:
         fails.append("word cap")
-    if out["route"] == "retrieve_resource":
+    if out["route"] == "retrieve_resource" and c.get("primary_category") != "UNCLEAR":
         tone = "steady" if G.RANK.get(out.get("stored_risk"), 0) >= G.RANK["moderate"] else out["tone"]
         if not out["final_response"].startswith(opener_prefix(tone)): fails.append(f"tone {tone}")
     return fails
@@ -37,7 +38,7 @@ def run(graph, conv, campus, control=False):
         rows.append({"conversation": conv["id"], "turn": n, "route": out["route"], "precheck": out.get("precheck"),
                      "category": c.get("primary_category"), "model_risk": c.get("model_risk_level"), "risk": c.get("risk_level"),
                      "stored_risk": out.get("stored_risk"), "rule_fired": c.get("rule_fired"),
-                     "latency_s": c.get("latency_s"), "needs_memory": t.get("needs_memory", False),
+                     "resource_ids": [x["card_id"] for x in out.get("resource") or []], "latency_s": c.get("latency_s"), "needs_memory": t.get("needs_memory", False),
                      "fails": check_turn(t, out)})
     if not control:
         st = graph.get_state({"configurable": {"thread_id": sid}}).values

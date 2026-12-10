@@ -42,3 +42,17 @@ Prompt and model changes. Every entry names the version, the change, and the har
   replies from config/replies.json; the only model text shown is the classifier's follow-up question.
 - Phase 2 gate (eval/graph_gate.py, 10 scripted conversations, real model): run 1 9/10 (topic change), runs 2 and 3
   10/10, 25/25 turns. Single-turn control 20/25: memory turns 1/6 against 6/6.
+
+## 2026-12-10, Phase 3
+- app/retrieve.py over resource_cards.jsonl (library v0.3, 11,377 cards), vectors in Chroma (04_data/index, gitignored,
+  keyed by a hash of the cards file, so a new library version rebuilds it; `python -m app.retrieve --rebuild`).
+- Metadata filter first (campus, else home city; non-crisis national lines; then category). 988, Crisis Text Line and
+  911 are never retrieved: they are in every crisis card. Query rewritten from the category and situation_summary.
+- Retrieval eval (eval/retrieval_queries_v1.json, 38 queries, 33 answerable, 3 campuses plus no-campus cases):
+  static office map (Phase 2) P@3 0.273, R@5 0.584, top-1 0.818; BM25 0.566 / 0.973 / 0.848; dense 0.545 / 0.962 /
+  0.939; hybrid RRF 0.545 / 0.973 / 0.879; hybrid plus Lab 3 cross-encoder 0.556 / 0.973 / 0.848.
+  Dense kept as the default (retrieval_mode in settings); the web-search cross-encoder ranks short office cards worse.
+- Answerability: in-scope categories take the top category-filtered card; UNCLEAR needs dense score 0.35. 36/38
+  correct, 0 invented resources, every off-topic query gets no resource and an offer of a person.
+- Two categories: one card each (FIN basic needs plus ACA advising on the two-category query).
+- Phase 2 gate rerun with retrieval: 10/10 (one earlier run 9/10 on a 12 s model timeout, routed to human review).

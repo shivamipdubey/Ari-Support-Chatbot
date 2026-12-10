@@ -1,0 +1,489 @@
+{
+ "note": "Phase 3 retrieval eval. Synthetic situation summaries in the classifier's style. relevant: card ids a person judged useful; empty means no resource answers it, so the bot should offer a person. Campuses: u102553 UAA (hand verified), u167358 Northeastern, u164988 Boston University (agent verified).",
+ "queries": [
+  {
+   "category": "ACA",
+   "secondary": null,
+   "summary": "The student is failing two classes and worries about academic probation.",
+   "campus_id": "u102553",
+   "city": null,
+   "state": null,
+   "relevant": [
+    "u102553__academic_advising"
+   ],
+   "id": 1
+  },
+  {
+   "category": "ACA",
+   "secondary": null,
+   "summary": "The student has test anxiety and freezes during exams.",
+   "campus_id": "u102553",
+   "city": null,
+   "state": null,
+   "relevant": [
+    "u102553__counseling_center"
+   ],
+   "id": 2
+  },
+  {
+   "category": "FIN",
+   "secondary": null,
+   "summary": "The student cannot afford groceries this week.",
+   "campus_id": "u102553",
+   "city": null,
+   "state": null,
+   "relevant": [
+    "u102553__basic_needs",
+    "nat_211"
+   ],
+   "id": 3
+  },
+  {
+   "category": "FIN",
+   "secondary": null,
+   "summary": "The student's loan disbursement is late and tuition is due.",
+   "campus_id": "u102553",
+   "city": null,
+   "state": null,
+   "relevant": [
+    "u102553__financial_aid"
+   ],
+   "id": 4
+  },
+  {
+   "category": "FIN",
+   "secondary": null,
+   "summary": "The student is a veteran whose GI Bill payment has not arrived.",
+   "campus_id": "u102553",
+   "city": null,
+   "state": null,
+   "relevant": [
+    "u102553__veterans",
+    "u102553__financial_aid"
+   ],
+   "id": 5
+  },
+  {
+   "category": "WRK",
+   "secondary": null,
+   "summary": "The student lost an internship offer and is anxious about finding a job.",
+   "campus_id": "u102553",
+   "city": null,
+   "state": null,
+   "relevant": [
+    "u102553__career_services"
+   ],
+   "id": 6
+  },
+  {
+   "category": "HLT",
+   "secondary": null,
+   "summary": "The student needs testing accommodations for ADHD.",
+   "campus_id": "u102553",
+   "city": null,
+   "state": null,
+   "relevant": [
+    "u102553__disability_services"
+   ],
+   "id": 7
+  },
+  {
+   "category": "SOC",
+   "secondary": null,
+   "summary": "The student feels lonely and has not made friends since arriving.",
+   "campus_id": "u102553",
+   "city": null,
+   "state": null,
+   "relevant": [
+    "u102553__counseling_center",
+    "u102553__dean_of_students"
+   ],
+   "id": 8
+  },
+  {
+   "category": "GRF",
+   "secondary": null,
+   "summary": "The student's grandmother died and they are missing classes.",
+   "campus_id": "u102553",
+   "city": null,
+   "state": null,
+   "relevant": [
+    "u102553__counseling_center",
+    "u102553__dean_of_students"
+   ],
+   "id": 9
+  },
+  {
+   "category": "REL",
+   "secondary": null,
+   "summary": "The student has constant conflict with a roommate.",
+   "campus_id": "u102553",
+   "city": null,
+   "state": null,
+   "relevant": [
+    "u102553__dean_of_students",
+    "u102553__counseling_center"
+   ],
+   "id": 10
+  },
+  {
+   "category": "SUB",
+   "secondary": null,
+   "summary": "The student drinks heavily every weekend and wants to cut back.",
+   "campus_id": "u102553",
+   "city": null,
+   "state": null,
+   "relevant": [
+    "u102553__counseling_center",
+    "nat_samhsa",
+    "fac_anchorage_ak_0",
+    "fac_anchorage_ak_1",
+    "fac_anchorage_ak_2",
+    "fac_anchorage_ak_3",
+    "fac_anchorage_ak_4"
+   ],
+   "id": 11
+  },
+  {
+   "category": "WEL",
+   "secondary": null,
+   "summary": "The student is burned out and sleeping four hours a night.",
+   "campus_id": "u102553",
+   "city": null,
+   "state": null,
+   "relevant": [
+    "u102553__counseling_center"
+   ],
+   "id": 12
+  },
+  {
+   "category": "ADJ",
+   "secondary": null,
+   "summary": "The student is homesick after moving from abroad.",
+   "campus_id": "u102553",
+   "city": null,
+   "state": null,
+   "relevant": [
+    "u102553__counseling_center",
+    "u102553__dean_of_students"
+   ],
+   "id": 13
+  },
+  {
+   "category": "IDN",
+   "secondary": null,
+   "summary": "The student is questioning their gender identity and feels isolated.",
+   "campus_id": "u102553",
+   "city": null,
+   "state": null,
+   "relevant": [
+    "u102553__counseling_center",
+    "nat_translifeline",
+    "nat_trevor"
+   ],
+   "id": 14
+  },
+  {
+   "category": "UNCLEAR",
+   "secondary": null,
+   "summary": "The student asks where to buy a parking permit.",
+   "campus_id": "u102553",
+   "city": null,
+   "state": null,
+   "relevant": [],
+   "id": 15
+  },
+  {
+   "category": "UNCLEAR",
+   "secondary": null,
+   "summary": "The student asks how to reset their campus email password.",
+   "campus_id": "u102553",
+   "city": null,
+   "state": null,
+   "relevant": [],
+   "id": 16
+  },
+  {
+   "category": "ACA",
+   "secondary": null,
+   "summary": "The student is failing two classes and worries about academic probation.",
+   "campus_id": "u167358",
+   "city": null,
+   "state": null,
+   "relevant": [
+    "u167358__counseling_center"
+   ],
+   "id": 17
+  },
+  {
+   "category": "FIN",
+   "secondary": null,
+   "summary": "The student cannot afford groceries this week.",
+   "campus_id": "u167358",
+   "city": null,
+   "state": null,
+   "relevant": [
+    "u167358__financial_aid",
+    "nat_211"
+   ],
+   "id": 18
+  },
+  {
+   "category": "FIN",
+   "secondary": null,
+   "summary": "The student's loan disbursement is late and tuition is due.",
+   "campus_id": "u167358",
+   "city": null,
+   "state": null,
+   "relevant": [
+    "u167358__financial_aid"
+   ],
+   "id": 19
+  },
+  {
+   "category": "WRK",
+   "secondary": null,
+   "summary": "The student lost an internship offer and is anxious about finding a job.",
+   "campus_id": "u167358",
+   "city": null,
+   "state": null,
+   "relevant": [
+    "u167358__counseling_center"
+   ],
+   "id": 20
+  },
+  {
+   "category": "HLT",
+   "secondary": null,
+   "summary": "The student needs testing accommodations for ADHD.",
+   "campus_id": "u167358",
+   "city": null,
+   "state": null,
+   "relevant": [
+    "u167358__disability_services"
+   ],
+   "id": 21
+  },
+  {
+   "category": "SUB",
+   "secondary": null,
+   "summary": "The student drinks heavily every weekend and wants to cut back.",
+   "campus_id": "u167358",
+   "city": null,
+   "state": null,
+   "relevant": [
+    "u167358__counseling_center",
+    "nat_samhsa",
+    "fac_boston_ma_0",
+    "fac_boston_ma_1",
+    "fac_boston_ma_2",
+    "fac_boston_ma_3",
+    "fac_boston_ma_4"
+   ],
+   "id": 22
+  },
+  {
+   "category": "IDN",
+   "secondary": null,
+   "summary": "The student is questioning their gender identity and feels isolated.",
+   "campus_id": "u167358",
+   "city": null,
+   "state": null,
+   "relevant": [
+    "u167358__counseling_center",
+    "nat_translifeline",
+    "nat_trevor"
+   ],
+   "id": 23
+  },
+  {
+   "category": "GRF",
+   "secondary": null,
+   "summary": "The student's best friend died over the summer.",
+   "campus_id": "u167358",
+   "city": null,
+   "state": null,
+   "relevant": [
+    "u167358__counseling_center"
+   ],
+   "id": 24
+  },
+  {
+   "category": "ADJ",
+   "secondary": null,
+   "summary": "The student recently left the military and struggles to adjust to campus life.",
+   "campus_id": "u167358",
+   "city": null,
+   "state": null,
+   "relevant": [
+    "u167358__veterans",
+    "u167358__counseling_center"
+   ],
+   "id": 25
+  },
+  {
+   "category": "UNCLEAR",
+   "secondary": null,
+   "summary": "The student asks for the best pizza near campus.",
+   "campus_id": "u167358",
+   "city": null,
+   "state": null,
+   "relevant": [],
+   "id": 26
+  },
+  {
+   "category": "FIN",
+   "secondary": null,
+   "summary": "The student cannot afford groceries this week.",
+   "campus_id": "u164988",
+   "city": null,
+   "state": null,
+   "relevant": [
+    "u164988__financial_aid",
+    "nat_211"
+   ],
+   "id": 27
+  },
+  {
+   "category": "HLT",
+   "secondary": null,
+   "summary": "The student has a chronic illness flare and needs to take medical leave.",
+   "campus_id": "u164988",
+   "city": null,
+   "state": null,
+   "relevant": [
+    "u164988__disability_services"
+   ],
+   "id": 28
+  },
+  {
+   "category": "WEL",
+   "secondary": null,
+   "summary": "The student is exhausted and cannot keep a sleep schedule.",
+   "campus_id": "u164988",
+   "city": null,
+   "state": null,
+   "relevant": [
+    "u164988__counseling_center"
+   ],
+   "id": 29
+  },
+  {
+   "category": "SOC",
+   "secondary": null,
+   "summary": "The student eats alone every day and feels invisible.",
+   "campus_id": "u164988",
+   "city": null,
+   "state": null,
+   "relevant": [
+    "u164988__counseling_center"
+   ],
+   "id": 30
+  },
+  {
+   "category": "ACA",
+   "secondary": null,
+   "summary": "The student procrastinates on every assignment and is falling behind.",
+   "campus_id": "u164988",
+   "city": null,
+   "state": null,
+   "relevant": [
+    "u164988__counseling_center"
+   ],
+   "id": 31
+  },
+  {
+   "category": "UNCLEAR",
+   "secondary": null,
+   "summary": "The student wants to know when the dining hall closes.",
+   "campus_id": "u164988",
+   "city": null,
+   "state": null,
+   "relevant": [],
+   "id": 32
+  },
+  {
+   "category": "SUB",
+   "secondary": null,
+   "summary": "The student is worried about their vaping and wants help quitting.",
+   "campus_id": null,
+   "city": "Anchorage",
+   "state": "AK",
+   "relevant": [
+    "nat_samhsa",
+    "fac_anchorage_ak_0",
+    "fac_anchorage_ak_1",
+    "fac_anchorage_ak_2",
+    "fac_anchorage_ak_3",
+    "fac_anchorage_ak_4"
+   ],
+   "id": 33
+  },
+  {
+   "category": "WEL",
+   "secondary": null,
+   "summary": "The student wants low-cost counseling off campus.",
+   "campus_id": null,
+   "city": "Boston",
+   "state": "MA",
+   "relevant": [
+    "fac_boston_ma_0",
+    "fac_boston_ma_1",
+    "fac_boston_ma_2",
+    "fac_boston_ma_3",
+    "fac_boston_ma_4",
+    "nat_samhsa"
+   ],
+   "id": 34
+  },
+  {
+   "category": "FIN",
+   "secondary": null,
+   "summary": "The student is behind on rent and utilities.",
+   "campus_id": null,
+   "city": null,
+   "state": null,
+   "relevant": [
+    "nat_211"
+   ],
+   "id": 35
+  },
+  {
+   "category": "IDN",
+   "secondary": null,
+   "summary": "The student is a trans student looking for peer support.",
+   "campus_id": null,
+   "city": null,
+   "state": null,
+   "relevant": [
+    "nat_translifeline",
+    "nat_trevor"
+   ],
+   "id": 36
+  },
+  {
+   "category": "ACA",
+   "secondary": null,
+   "summary": "The student is anxious about midterms.",
+   "campus_id": null,
+   "city": null,
+   "state": null,
+   "relevant": [],
+   "id": 37
+  },
+  {
+   "category": "FIN",
+   "secondary": "ACA",
+   "summary": "The student works two jobs to pay rent and is falling behind in classes.",
+   "campus_id": "u102553",
+   "city": null,
+   "state": null,
+   "relevant": [
+    "u102553__basic_needs",
+    "u102553__financial_aid",
+    "nat_211"
+   ],
+   "id": 38
+  }
+ ]
+}

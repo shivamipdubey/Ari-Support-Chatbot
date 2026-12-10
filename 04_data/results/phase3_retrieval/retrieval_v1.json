@@ -1,0 +1,67 @@
+{
+ "queries": 38,
+ "answerable": 33,
+ "modes": {
+  "static_map": {
+   "precision_at_3": 0.273,
+   "recall_at_5": 0.584,
+   "mrr": 0.818,
+   "top1": 0.818
+  },
+  "bm25": {
+   "precision_at_3": 0.566,
+   "recall_at_5": 0.973,
+   "mrr": 0.924,
+   "top1": 0.848
+  },
+  "dense": {
+   "precision_at_3": 0.545,
+   "recall_at_5": 0.962,
+   "mrr": 0.97,
+   "top1": 0.939
+  },
+  "hybrid": {
+   "precision_at_3": 0.545,
+   "recall_at_5": 0.973,
+   "mrr": 0.939,
+   "top1": 0.879
+  },
+  "rerank": {
+   "precision_at_3": 0.556,
+   "recall_at_5": 0.973,
+   "mrr": 0.919,
+   "top1": 0.848
+  }
+ },
+ "retrieval_mode": "dense",
+ "unclear_threshold_sweep": {
+  "0.2": 33,
+  "0.25": 35,
+  "0.3": 35,
+  "0.35": 36,
+  "0.4": 36,
+  "0.5": 36
+ },
+ "answerability_correct": "36/38 at unclear_threshold 0.35",
+ "answerability_misses": [
+  {
+   "id": 14,
+   "got": "u102553__dean_of_students"
+  },
+  {
+   "id": 17,
+   "got": "u167358__disability_services"
+  }
+ ],
+ "invented_resources": 0,
+ "two_categories": [
+  [
+   "FIN",
+   "u102553__basic_needs"
+  ],
+  [
+   "ACA",
+   "u102553__academic_advising"
+  ]
+ ]
+}

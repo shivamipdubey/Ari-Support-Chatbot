@@ -24,5 +24,32 @@
   "turn_log": "logs/turns.jsonl",
   "max_message_chars": 2000,
   "session_max_per_minute": 8,
-  "history_entries": 8
+  "history_entries": 8,
+  "index_dir": "04_data/index",
+  "embed_model": "all-MiniLM-L6-v2",
+  "rerank_model": "cross-encoder/ms-marco-MiniLM-L-6-v2",
+  "rrf_k": 60,
+  "rerank_pool": 10,
+  "office_topics": {
+    "counseling_center": "counseling for stress, anxiety, depression, loneliness, relationships, grief, homesickness, identity, sleep, burnout, substance use, mental health",
+    "main_office": "general questions and finding the right campus office",
+    "financial_aid": "tuition, student loans, grants, scholarships, FAFSA, paying for school, emergency aid",
+    "basic_needs": "food insecurity, food pantry, housing insecurity, emergency funds, groceries",
+    "disability_services": "disability accommodations, chronic illness, ADHD, learning disabilities, testing accommodations, injury, medical leave",
+    "veterans": "military and veteran students, GI Bill benefits, transition from service",
+    "admissions": "applying, enrollment, transfer admission",
+    "dean_of_students": "student advocacy, crises, withdrawal, emergencies, discrimination, bereavement, roommate and conduct problems",
+    "career_services": "internships, jobs, resumes, interviews, career planning, job search",
+    "academic_advising": "courses, majors, academic probation, failing classes, dropping a class, study plans",
+    "campus_police": "emergencies, safety, threats, stalking",
+    "title_ix": "sexual assault, sexual harassment, dating violence, gender discrimination, stalking",
+    "community_facility": "community mental health treatment, counseling, substance use treatment, low cost care off campus",
+    "national_line": ""
+  },
+  "retrieval_mode": "dense",
+  "unclear_threshold": {
+    "dense": 0.35,
+    "bm25": 3.0,
+    "rerank": -9.0
+  }
 }
