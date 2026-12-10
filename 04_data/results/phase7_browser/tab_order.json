@@ -7,6 +7,20 @@
   "ring": true
  },
  {
+  "tag": "A",
+  "role": null,
+  "name": "Call or text 988",
+  "visible": true,
+  "ring": true
+ },
+ {
+  "tag": "A",
+  "role": null,
+  "name": "call 911",
+  "visible": true,
+  "ring": true
+ },
+ {
   "tag": "BUTTON",
   "role": null,
   "name": "Help for Your college",
@@ -72,7 +86,7 @@
  {
   "tag": "MAIN",
   "role": null,
-  "name": "\ud83d\udcac Ari, campus support guide\n\nYou're talking to an AI system",
+  "name": "Hi, I'm Ari.\n\nTell me what's going on: classes, money, peopl",
   "visible": true,
   "ring": true
  },

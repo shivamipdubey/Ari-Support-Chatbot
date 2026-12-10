@@ -57,7 +57,7 @@ No high-severity findings are open.
 
 ## Browser run (December 10, 2026)
 
-`python -m eval.browser_check --axe axe.min.js` drives a visible Chrome window with real clicks and keys. Result: **76/76 checks pass** (`04_data/results/phase7_browser/results.json`, screenshots alongside).
+`python -m eval.browser_check --axe axe.min.js` drives a visible Chrome window with real clicks and keys. Result: **88/88 checks pass** after the redesign (`04_data/results/phase7_browser/results.json`, screenshots alongside).
 
 | Area | Checks |
 | --- | --- |
@@ -70,6 +70,23 @@ No high-severity findings are open.
 | Handoff and counselor | consent checkbox, queue notice, password gate, queue sorted by risk, Take over, counselor message reaches the student, Confirm, Downgrade |
 | Escalation | crisis card 988 first, real Telegram alert delivered with no student words |
 
+Redesign (December 10, 2026), from user feedback that the chat felt clinical and the dashboard crammed:
+- **Student chat:**
+  - an evening palette (ink, iris, lavender mist) with marigold kept only for the 988 band, which is now a tap-to-call link at the top of the sidebar;
+  - Atkinson Hyperlegible Next (Braille Institute), served from the laptop;
+  - a "Hi, I'm Ari." greeting with example prompts, and the onboarding rules in a "Good to know" panel;
+  - chat bubbles with the student on the right;
+  - an automatic notice when a student is escalated: "A counselor has been alerted and can message you right here".
+- **Understanding requests:** requests for a person or for help are understood by meaning (sentence embeddings, no extra model call), not only by fixed phrases. They are still risk-checked by the classifier first.
+- **Counselor dashboard:**
+  - wide layout with tabs: Needs action, In conversation, Closed, Archived, each with a count;
+  - sort and search;
+  - risk shown by a coloured edge and a text pill;
+  - a plain-language reason for each flag;
+  - the conversation beside the actions;
+  - Take over, Confirm, Downgrade, Close, Archive, Restore, and Delete permanently with a confirmation tick;
+  - live updates in both directions.
+
 Fixed during the run:
 1. Sidebar hint contrast.
 2. Card source link contrast.
@@ -79,6 +96,8 @@ Fixed during the run:
 6. Thumbs did not lock after the first click.
 7. Developer "Deploy" toolbar shown to students.
 8. The alert link opened the student page and used "localhost", which a phone cannot reach.
+9. A counselor's reply to an escalated student never appeared until the student typed; student replies never appeared on the dashboard without a reload.
+10. Captions were faded to 4.1:1 contrast; they are now 6.7:1.
 
 ## Gate status
 

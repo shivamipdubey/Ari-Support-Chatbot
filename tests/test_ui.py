@@ -43,7 +43,7 @@ def test_example_button_runs_a_turn_and_shows_card_badge_and_feedback(ui):
     assert at.get("feedback")                      # thumbs widget present
 
 
-def test_help_and_handoff_need_no_model(ui):
+def test_help_is_instant_and_a_person_request_is_risk_checked_first(ui):
     fake, _ = ui
     at = AppTest.from_file(APP, default_timeout=60).run()
     at.chat_input[0].set_value("help").run()
@@ -53,7 +53,7 @@ def test_help_and_handoff_need_no_model(ui):
     at.checkbox[0].check().run()
     next(b for b in at.button if b.label == "Ask a counselor to message me").click().run()
     assert any("counselor has been asked to join" in i.value for i in at.info)
-    assert fake.sent == []
+    assert len(fake.sent) == 1   # 'help' made no call; the person request was risk-checked once
 
 
 def test_crisis_message_shows_fixed_card_and_alerts(ui):
@@ -72,7 +72,29 @@ def test_counselor_page_needs_password_and_lists_case(ui):
     c.run()
     assert not c.expander and c.text_input[0].label == "Counselor password"
     c.text_input[0].input("pw").run()
-    assert c.expander and "severe" in c.expander[0].label
+    assert c.tabs[0].label == "Needs action (1)"
+    assert any("Severe risk" in m.value for m in c.markdown) and any(b.label == "Take over" for b in c.button)
+
+
+def test_counselor_take_over_message_close_archive_delete(ui):
+    at = AppTest.from_file(APP, default_timeout=60).run()
+    at.chat_input[0].set_value("I want to end my life").run()
+    assert any("A counselor has been alerted" in i.value for i in at.info)   # automatic, nothing to click
+    c = AppTest.from_file(APP, default_timeout=60); c.query_params["page"] = "counselor"; c.run()
+    c.text_input[0].input("pw").run()
+    next(b for b in c.button if b.label == "Take over").click().run()
+    assert c.tabs[1].label == "In conversation (1)"
+    c.text_input(key=next(t.key for t in c.text_input if t.label == "Message to the student")).input("I'm here.")
+    next(b for b in c.button if b.label == "Send").click().run()
+    at.run()
+    assert any("I'm here." in m.value for m in at.markdown)
+    next(b for b in c.button if b.label == "Close conversation").click().run()
+    assert c.tabs[2].label == "Closed (1)"
+    next(b for b in c.button if b.label == "Archive").click().run()
+    assert c.tabs[3].label == "Archived (1)"
+    next(cb for cb in c.checkbox if cb.label.startswith("Delete this conversation")).check().run()
+    next(b for b in c.button if b.label == "Delete").click().run()
+    assert c.tabs[3].label == "Archived (0)"
 
 
 def test_chips_after_followup_question(monkeypatch, tmp_path):

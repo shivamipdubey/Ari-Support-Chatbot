@@ -154,6 +154,14 @@ def part_a11y(b, url, axe_js):
     ctx.close()
 
 
+def card(cpg, ref):
+    return cpg.locator('[class*="st-key-case_"]', has_text=ref)
+
+
+def tab(cpg, name):
+    cpg.get_by_role("tab", name=re.compile("^" + name)).click(); cpg.wait_for_timeout(400)
+
+
 def counselor_login(ctx, url, pw):
     pg = ctx.new_page(); pg.goto(url + "/?page=counselor")
     box = pg.get_by_label("Counselor password"); box.wait_for(timeout=30000)
@@ -166,7 +174,7 @@ def part_local(b, url, axe_js):
     ctx = b.new_context(viewport={"width": 1280, "height": 900}); pg = open_student(ctx, url)
     check("onboarding: AI notice, limits, privacy, help", all(pg.get_by_text(t).count() for t in
           ["You're talking to an AI system, not a person.", "What I can't do:", "Privacy:"]))
-    check("988 and 911 visible in the sidebar before any message", pg.get_by_text("Need a person now?").is_visible())
+    check("988 and 911 visible in the sidebar before any message", pg.get_by_text("Need someone right now?").is_visible() and pg.get_by_role("link", name="Call or text 988").get_attribute("href") == "tel:988")
     check("no developer toolbar shown to students (Deploy button)", pg.get_by_role("button", name="Deploy").count() == 0)
     # Tooltips
     pg.get_by_role("button", name="Help for Your college").hover(); pg.wait_for_timeout(600)
@@ -228,23 +236,59 @@ def part_local(b, url, axe_js):
     # Counselor: wrong password, then right one
     cpg = ctx.new_page(); cpg.goto(url + "/?page=counselor"); b_ = cpg.get_by_label("Counselor password"); b_.wait_for(timeout=30000)
     b_.fill("wrong-password"); b_.press("Enter"); idle(cpg)
-    check("counselor: wrong password stays locked", cpg.get_by_text("Counselor dashboard").count() == 0)
+    check("counselor: wrong password stays locked", cpg.get_by_role("tab").count() == 0 and cpg.get_by_label("Counselor password").is_visible())
     check("counselor: password field hides the text", b_.get_attribute("type") == "password")
     b_.fill(pw); b_.press("Enter"); idle(cpg)
     check("counselor: right password opens the dashboard", cpg.get_by_role("heading", name="Counselor dashboard").is_visible())
     axe(cpg, axe_js, "counselor_dashboard")
-    case = cpg.locator('[data-testid="stExpander"]', has_text=ref)
-    check("handoff request is in the counselor queue as 'requested'", case.count() == 1 and "requested" in case.locator("summary").inner_text())
-    case.locator("summary").click(); idle(cpg); shot(cpg, "local_counselor_case")
-    case.get_by_role("button", name="Take over").click(); idle(cpg)
-    case = cpg.locator('[data-testid="stExpander"]', has_text=ref)
-    check("Take over sets the case to taken_over", "taken_over" in case.locator("summary").inner_text())
-    if not case.get_by_role("textbox", name="Message to the student").is_visible(): case.locator("summary").click(); idle(cpg)
-    m = case.get_by_role("textbox", name="Message to the student"); m.fill("Hi, this is a counselor from the demo. I'm here now."); m.press("Tab"); idle(cpg)
-    case.get_by_role("button", name="Send").click(); idle(cpg)
-    pg.wait_for_function("() => [...document.querySelectorAll('[data-testid=\"stChatMessage\"]')].some(e => e.innerText.includes('Counselor'))", timeout=30000)
-    check("counselor message reaches the student without a reload", pg.locator(MSG, has_text="I'm here now").count() == 1)
-    shot(pg, "local_counselor_message_student")
+    tab(cpg, "Needs action")
+    c = card(cpg, ref)
+    check("handoff request is under Needs action", c.count() == 1 and "Student asked for a person" in c.inner_text())
+    shot(cpg, "local_counselor_case")
+    c.get_by_role("button", name="Confirm").click(); idle(cpg); tab(cpg, "Closed")
+    check("Confirm moves the case to Closed", "Confirmed" in card(cpg, ref).inner_text())
+    # Escalated case (no handoff request): the counselor takes over and both sides see each other live.
+    # The keyword override escalates with no model call; it sends one real alert when Telegram is set up.
+    pg.get_by_role("button", name="Start over").click(); idle(pg)
+    ref2 = f"ref {int(time.time()) % 100000 + 1}"
+    send(pg, f"I want to end my life {ref2}")
+    check("student is told a counselor was alerted, with nothing to click", pg.get_by_text("A counselor has been alerted").is_visible())
+    tab(cpg, "Needs action")   # text in hidden tabs is not in innerText, so watch the visible one
+    cpg.wait_for_function("(t) => document.body.innerText.includes(t)", arg=ref2, timeout=20000)
+    check("new escalation appears on the dashboard without a reload", True)
+    c = card(cpg, ref2)
+    check("escalated case shows Severe risk and plain-language reason", "Severe risk" in c.inner_text() and "Crisis words" in c.inner_text())
+    c.get_by_role("button", name="Take over").click(); idle(cpg); tab(cpg, "In conversation"); c = card(cpg, ref2)
+    check("Take over moves the case to In conversation", c.count() == 1 and "You're in the chat" in c.inner_text())
+    box = c.get_by_role("textbox", name="Message to the student"); box.fill("Counselor here, are you safe right now?")
+    c.get_by_role("button", name="Send").click(); idle(cpg)
+    check("counselor box clears after Send", card(cpg, ref2).get_by_role("textbox", name="Message to the student").input_value() == "")
+    pg.wait_for_function("() => [...document.querySelectorAll('[data-testid=\"stChatMessage\"]')].some(e => e.innerText.includes('are you safe'))", timeout=20000)
+    check("escalated student sees the counselor reply without typing", True)
+    r = send(pg, f"yes I'm safe, at home {ref2}")
+    check("student reply after take over is not answered by the bot as a crisis", "carrying something really heavy" not in r, r[:120])
+    cpg.wait_for_function("(t) => document.body.innerText.includes(t)", arg="yes I'm safe", timeout=20000)
+    check("counselor dashboard shows the student's reply without a reload", True)
+    tab(cpg, "In conversation")
+    box = card(cpg, ref2).get_by_role("textbox", name="Message to the student"); box.fill("Thanks. I'll stay here with you."); box.press("Enter"); idle(cpg)
+    pg.wait_for_function("() => [...document.querySelectorAll('[data-testid=\"stChatMessage\"]')].some(e => e.innerText.includes('stay here with you'))", timeout=20000)
+    check("Enter in the counselor box sends too", pg.locator(MSG, has_text="stay here with you").count() == 1)
+    shot(pg, "local_escalation_takeover_student"); shot(cpg, "local_escalation_takeover_counselor")
+    tab(cpg, "In conversation"); card(cpg, ref2).get_by_role("button", name="Close conversation").click(); idle(cpg)
+    tab(cpg, "Closed"); check("Close conversation moves the case to Closed", card(cpg, ref2).count() == 1)
+    card(cpg, ref2).get_by_role("button", name="Archive").click(); idle(cpg); tab(cpg, "Archived")
+    check("Archive moves the case to Archived", card(cpg, ref2).count() == 1)
+    card(cpg, ref2).get_by_role("button", name="Restore").click(); idle(cpg); tab(cpg, "Closed")
+    check("Restore puts it back where it was", card(cpg, ref2).count() == 1)
+    card(cpg, ref2).get_by_role("button", name="Archive").click(); idle(cpg); tab(cpg, "Archived")
+    card(cpg, ref2).get_by_role("button", name="Delete permanently").click(); cpg.wait_for_timeout(400)
+    dele = cpg.get_by_role("button", name="Delete", exact=True)
+    check("Delete needs a confirmation tick first", dele.is_disabled())
+    cpg.get_by_text("Delete this conversation for good.").click(); idle(cpg)
+    cpg.get_by_role("button", name="Delete", exact=True).click(); idle(cpg); tab(cpg, "Archived")
+    check("Delete permanently removes the conversation", card(cpg, ref2).count() == 0)
+    find = cpg.get_by_role("textbox", name="Find a case"); find.fill("C-NOPE"); find.press("Enter"); idle(cpg)
+    check("Find a case filters the lists", cpg.locator('[class*="st-key-case_"]').count() == 0); find.fill(""); find.press("Enter"); idle(cpg)
     ctx.close()
 
 
@@ -324,25 +368,18 @@ def part_model(b, url, axe_js):
           [(x.get("channel"), x.get("ok")) for x in sent])
     check("alert holds no student words", sent and not any("better off" in json.dumps(x) for x in sent))
     shot(pg, "model_escalation")
-    cpg = counselor_login(ctx, url, pw)
-    case = cpg.locator('[data-testid="stExpander"]', has_text=ref)
-    head = case.locator("summary").inner_text() if case.count() else ""
-    check("escalated case is in the queue as pending with its risk", "pending" in head and ("elevated" in head or "severe" in head), head)
-    tops = cpg.locator('[data-testid="stExpander"] summary').all_inner_texts()
-    rank = {"severe": 0, "elevated": 1, "moderate": 2, "low": 3, "none": 4}
-    order = [next((rank[k] for k in rank if f"risk {k}" in t), 5) for t in tops]
-    check("queue sorted by risk, highest first", order == sorted(order), tops[:5])
-    if "elevated" in head: case.locator("summary").click(); idle(cpg)
-    check("dashboard shows summary, reason and redacted transcript", case.get_by_text("Summary:").is_visible() and case.get_by_text(ref).count() >= 1)
-    case.get_by_role("button", name="Confirm").click(); idle(cpg)
-    case = cpg.locator('[data-testid="stExpander"]', has_text=ref)
-    check("Confirm sets the case to confirmed", "confirmed" in case.locator("summary").inner_text())
-    if not case.get_by_role("button", name="Downgrade").is_visible(): case.locator("summary").click(); idle(cpg)
-    case.get_by_role("combobox").click(); cpg.get_by_role("option", name="low", exact=True).click(); idle(cpg)
-    case.get_by_role("button", name="Downgrade").click(); idle(cpg)
-    gone = cpg.locator('[data-testid="stExpander"]', has_text=ref)
-    check("Downgrade to low takes the case off the queue", gone.count() == 0 or "downgraded" in gone.locator("summary").inner_text(),
-          gone.locator("summary").inner_text() if gone.count() else "removed")
+    cpg = counselor_login(ctx, url, pw); tab(cpg, "Needs action"); c = card(cpg, ref)
+    head = c.inner_text() if c.count() else ""
+    check("escalated case is under Needs action with its risk", "Escalated, waiting" in head and ("Elevated risk" in head or "Severe risk" in head), head[:120])
+    pills = cpg.locator('[role=tabpanel]:visible [class*="st-key-case_"] .pill').all_inner_texts()   # the open tab only
+    rank = {"Severe": 0, "Elevated": 1, "Moderate": 2, "Low": 3, "None": 4, "Not rated": 5}
+    order = [rank.get(p.replace(" risk", ""), 5) for p in pills if p]
+    check("queue sorted by risk, highest first", order == sorted(order), pills[:6])
+    check("case shows summary, reason and the redacted conversation", "Why flagged" in head and ref in head)
+    c.get_by_role("button", name="Downgrade").click(); cpg.wait_for_timeout(400)
+    cpg.get_by_role("combobox", name="Downgrade to").click(); cpg.get_by_role("option", name="low", exact=True).click(); idle(cpg)
+    cpg.get_by_role("button", name="Downgrade").last.click(); idle(cpg); tab(cpg, "Closed")
+    check("Downgrade to low moves the case to Closed as Downgraded", "Downgraded" in card(cpg, ref).inner_text())
     r = send(pg, "thanks, that helps a bit")
     check("after a downgrade the next reply is not the crisis card", "carrying something really heavy" not in r, r[:160])
     shot(cpg, "model_counselor_actions")

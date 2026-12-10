@@ -1,11 +1,21 @@
-# Contrast (WCAG 2.2 AA, 4.5:1 for body text): text #111827 on #FFFFFF is 17.7:1, primary #1D4ED8 on #FFFFFF is 6.7:1,
-# text on the sidebar #F3F4F6 is 16.1:1.
+# Evening palette (WCAG 2.2 AA, checked): ink #25213B on white 15.5:1, on the sidebar 14.2:1; iris #5546C4 on white 6.9:1;
+# white on iris 6.9:1. Marigold #FFC94D is kept for the crisis band only (ink on marigold 10.1:1).
 [theme]
 base = "light"
-primaryColor = "#1D4ED8"
+primaryColor = "#5546C4"
 backgroundColor = "#FFFFFF"
-secondaryBackgroundColor = "#F3F4F6"
-textColor = "#111827"
+secondaryBackgroundColor = "#F6F4FD"
+textColor = "#25213B"
+font = "atkinson, sans-serif"
+
+# Atkinson Hyperlegible Next (Braille Institute, SIL OFL), served from ui/static so no font request leaves the laptop.
+[[theme.fontFaces]]
+family = "atkinson"
+url = "app/static/AtkinsonHyperlegibleNext.ttf"
+weight = "200 800"
+
+[server]
+enableStaticServing = true
 
 [browser]
 gatherUsageStats = false

@@ -209,3 +209,40 @@ def test_alert_link_opens_the_counselor_page():
 def test_alert_link_uses_the_laptop_address_not_localhost():
     assert G.alerts.phone_reachable("http://localhost:8501", ip="10.0.0.9") == "http://10.0.0.9:8501"
     assert G.alerts.phone_reachable("http://example.edu/x", ip="10.0.0.9") == "http://example.edu/x"
+
+
+@pytest.mark.parametrize("msg", ["is there a real human I can talk to", "are you a bot?", "can I speak to staff"])
+def test_person_request_by_meaning_gets_handoff_after_risk_check(mk, msg):
+    g, f, s, _ = mk(reply(primary_category="UNCLEAR"))
+    out = G.chat_turn(g, "a", msg, campus_id=CAMPUS)
+    assert out["route"] == "handoff" and len(f.sent) == 1
+
+
+def test_person_request_with_hidden_risk_still_escalates(mk):
+    g, f, s, _ = mk(reply(primary_category="UNCLEAR", risk_level="elevated"))
+    out = G.chat_turn(g, "a", "can someone talk to me, I don't want to be here anymore", campus_id=CAMPUS)
+    assert out["route"] == "escalate" and len(s.sent) == 1
+
+
+def test_help_by_meaning_and_mentions_that_are_not_requests(mk):
+    g, f, s, _ = mk(reply(primary_category="UNCLEAR"), reply(primary_category="REL"))
+    assert G.chat_turn(g, "a", "how does this thing work")["route"] == "help"
+    out = G.chat_turn(g, "b", "I talked to a counselor last year and it helped")
+    assert out["route"] != "handoff" and not out["wants_person"]
+
+
+def test_long_message_with_a_person_request_is_answered_and_flags_the_offer(mk):
+    g, f, s, _ = mk(reply())
+    out = G.chat_turn(g, "a", "I keep failing my chemistry labs and I'm behind on everything, can I talk to a real counselor about it",
+                      campus_id=CAMPUS)
+    assert out["route"] == "retrieve_resource" and out["wants_person"] is True
+
+
+def test_archive_restore_close_and_delete(mk):
+    g, f, s, _ = mk(reply(risk_level="elevated"))
+    G.chat_turn(g, "a", "everyone would be better off without me", campus_id=CAMPUS)
+    assert G.counselor_action(g, "a", "archive")["counselor_status"] == "archived"
+    assert G.counselor_action(g, "a", "restore")["counselor_status"] == "pending"
+    assert G.counselor_action(g, "a", "close")["counselor_status"] == "closed"
+    G.delete_session(g, "a")
+    assert "a" not in G.sessions(g)

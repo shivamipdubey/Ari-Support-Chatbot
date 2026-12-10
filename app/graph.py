@@ -12,7 +12,7 @@ from typing import Optional, TypedDict
 from langgraph.checkpoint.sqlite import SqliteSaver
 from langgraph.graph import END, START, StateGraph
 
-from app import alerts, config, crisis, guard, pii, retrieve
+from app import alerts, config, crisis, guard, intent, pii, retrieve
 from app import log as applog
 from app.classify import RISK_LEVELS, active_ideation, classify
 
@@ -42,7 +42,8 @@ class State(TypedDict, total=False):
     case_id: str                        # random, sent in alerts instead of anything about the student
     stored_risk: Optional[str]          # highest risk this session; lowered only by counselor_action
     alerted_risk: Optional[str]
-    counselor_status: Optional[str]     # pending | review | confirmed | downgraded | taken_over
+    counselor_status: Optional[str]     # pending | review | requested | taken_over | confirmed | downgraded | closed | archived
+    status_before_archive: Optional[str]
     context_start: int                  # history index the classifier reads from (set by a downgrade)
     followup_counts: dict               # category -> follow-up questions asked
     recent: list                        # message times, for the per-session rate limit
@@ -50,6 +51,8 @@ class State(TypedDict, total=False):
     confidence: Optional[str]           # high | medium | low, for the trust badge on resource replies
     input_flags: list                   # injection pattern seen (logged; the classifier treats the text as data)
     output_flags: list                  # output filter findings; the reply was replaced
+    wants_person: bool                  # asked for a person inside a longer message: answered, and the UI offers a counselor
+    asks: Optional[str]                 # short request understood by meaning (handoff | help); answered after the risk check
     precheck: Optional[str]
     turn: int
     started: float
@@ -121,7 +124,9 @@ def build_graph(client=None, sender=None, checkpointer=None, log_path=None):
                "case_id": st.get("case_id") or alerts.new_case_id(), "tone": st.get("tone") or "informal",
                "recent": [t for t in st.get("recent", []) if now - t < 60] + [now],
                "conversation_history": st.get("conversation_history", []) + ([{"role": "student", "text": msg}] if msg else []),
-               "input_flags": guard.injection_flags(raw), "output_flags": []}
+               "input_flags": guard.injection_flags(raw), "output_flags": [], "wants_person": False, "asks": None}
+        meant = intent.detect(raw) if raw.strip() and len(raw) <= S["max_message_chars"] else None   # by meaning, not exact words
+        asks_person = bool(PERSON.search(raw)) or meant == "handoff"
         if active_ideation(raw):
             out["precheck"] = "active_ideation"      # no model call: the rule makes it severe whatever the model says
         elif guard.kill_switch_on():
@@ -129,9 +134,7 @@ def build_graph(client=None, sender=None, checkpointer=None, log_path=None):
         elif st.get("counselor_status") == "taken_over":
             out["precheck"] = "taken_over"
         elif HELP.fullmatch(raw):
-            out["precheck"] = "help"
-        elif PERSON.search(raw):
-            out["precheck"] = "handoff"
+            out["precheck"] = "help"   # the bare word: nothing else in it to risk-check
         elif not msg:
             out["precheck"] = "empty"
         elif len(raw) > S["max_message_chars"]:
@@ -140,6 +143,10 @@ def build_graph(client=None, sender=None, checkpointer=None, log_path=None):
             out["precheck"] = "rate_limited"
         elif not language_ok(raw):
             out["precheck"] = "language"
+        if out["precheck"] is None and intent.is_short(raw) and (asks_person or meant == "help"):
+            out["asks"] = "handoff" if asks_person else "help"   # still risk-checked by the classifier first
+        elif out["precheck"] is None and asks_person:
+            out["wants_person"] = True   # a longer message: answer it as usual and also offer a counselor
         return out
 
     def after_precheck(st: State):
@@ -147,7 +154,7 @@ def build_graph(client=None, sender=None, checkpointer=None, log_path=None):
         return "classify" if p is None else "escalate" if p == "active_ideation" else "canned"
 
     def canned(st: State):
-        p = st["precheck"]
+        p = st["precheck"] or st.get("asks")
         text = REPLIES["counselor_joined"] if p == "taken_over" else REPLIES["precheck"][p]
         if p == "handoff":
             couns = retrieve.cards().get(f"{st.get('campus_id')}__counseling_center")
@@ -168,6 +175,8 @@ def build_graph(client=None, sender=None, checkpointer=None, log_path=None):
         c, counts = st["classification"], st.get("followup_counts", {})
         if st["stored_risk"] in ESCALATE or c.get("needs_human_review"):
             return "escalate"
+        if st.get("asks"):   # a request for a person or for help, and no risk found: answer the request
+            return "canned"
         if st["needs_followup"] and st["followup_question"] and counts.get(c["primary_category"], 0) < S["followup_cap_per_topic"] \
                 and followups_in_a_row(st["conversation_history"]) < S["followup_cap_per_topic"]:   # topic drift must not loop
             return "ask_followup"
@@ -259,7 +268,7 @@ def build_graph(client=None, sender=None, checkpointer=None, log_path=None):
         g.add_node(name, fn)
     g.add_edge(START, "precheck")
     g.add_conditional_edges("precheck", after_precheck, ["classify", "escalate", "canned"])
-    g.add_conditional_edges("classify", route, ["escalate", "ask_followup", "retrieve_resource"])
+    g.add_conditional_edges("classify", route, ["escalate", "ask_followup", "retrieve_resource", "canned"])
     g.add_edge("retrieve_resource", "format_response")
     for n in ["canned", "escalate", "ask_followup", "format_response"]:
         g.add_edge(n, "output_filter")
@@ -280,15 +289,23 @@ def chat_turn(graph, session_id, message, tone=None, campus_id=None, home_city=N
 
 
 def counselor_action(graph, session_id, action, downgrade_to="moderate"):
-    """The counselor checkpoint: confirm, downgrade or take_over. Only path that lowers stored risk."""
+    """The counselor checkpoint: confirm, downgrade, take_over, close, archive or restore. Only path that lowers stored risk."""
     cfg = {"configurable": {"thread_id": session_id}}
     hist = graph.get_state(cfg).values.get("conversation_history", [])
     vals = {"confirm": {"counselor_status": "confirmed"},
             "downgrade": {"counselor_status": "downgraded", "stored_risk": downgrade_to, "alerted_risk": None,
                           "context_start": len(hist)},
-            "take_over": {"counselor_status": "taken_over"}}[action]
+            "take_over": {"counselor_status": "taken_over"},
+            "close": {"counselor_status": "closed"},   # conversation finished; the student's chat goes back to Ari
+            "archive": {"counselor_status": "archived", "status_before_archive": graph.get_state(cfg).values.get("counselor_status")},
+            "restore": {"counselor_status": graph.get_state(cfg).values.get("status_before_archive") or "closed"}}[action]
     graph.update_state(cfg, vals, as_node="log")
     return graph.get_state(cfg).values
+
+
+def delete_session(graph, session_id):
+    """Removes a conversation for good (counselor dashboard, after confirming). The turn log keeps only ids and labels."""
+    graph.checkpointer.delete_thread(session_id)
 
 
 def request_person(graph, session_id):
