@@ -6,7 +6,7 @@ precheck can skip the model: input problems get a fixed reply, and active-ideati
 Crisis text comes from escalation_contacts.json (app.crisis), other replies from config/replies.json; the only
 model text a student sees is the classifier's follow-up question. Resources are library cards from app.retrieve. Stored risk never goes down without a counselor
 (counselor_action). The checkpointer is keyed by session_id: that thread is also the hook for a future login."""
-import json, re, sqlite3, time
+import contextlib, fcntl, hashlib, json, re, sqlite3, time
 from typing import Optional, TypedDict
 
 from langgraph.checkpoint.sqlite import SqliteSaver
@@ -214,7 +214,7 @@ def build_graph(client=None, sender=None, checkpointer=None, log_path=None):
         if c["primary_category"] == "SAF":
             esc = campus_escalation(st.get("campus_id"))
             return {"final_response": crisis.CONTACTS["safety_template"].format(
-                campus_sentence=crisis.CONTACTS["campus_sentence"].format(**esc)).strip(), "route": "safety"}
+                campus_sentence=crisis.campus_sentence(esc)).strip(), "route": "safety"}
         # Moderate or higher: steady tone whatever the student picked.
         tone = "steady" if RANK.get(st.get("stored_risk"), 0) >= RANK["moderate"] else st["tone"]
         if c["primary_category"] == "UNCLEAR" and not cards:
@@ -259,6 +259,9 @@ def build_graph(client=None, sender=None, checkpointer=None, log_path=None):
         hist = st["conversation_history"] + [{"role": "chatbot", "text": st["final_response"], "route": st["route"], "ts": time.time(),
                                               "resource_ids": [x["card_id"] for x in st.get("resource") or []] if st["route"] == "retrieve_resource" else [],
                                               "confidence": st.get("confidence") if st["route"] == "retrieve_resource" else None}]
+        last = next((h for h in reversed(st["conversation_history"]) if h["role"] == "chatbot"), {})
+        if st["route"] == "taken_over" and last.get("route") == "taken_over":
+            hist = st["conversation_history"]   # "a counselor has joined" once, not after every student message
         return {"conversation_history": hist}
 
     g = StateGraph(State)
@@ -281,45 +284,63 @@ def build_graph(client=None, sender=None, checkpointer=None, log_path=None):
     return g.compile(checkpointer=checkpointer)
 
 
+@contextlib.contextmanager
+def session_lock(session_id):
+    """One writer per conversation, across threads and processes. A turn holds the state it read at the start and
+    writes all of it back at the end, so a counselor message or take-over written meanwhile would be rolled back
+    (phase 9 run 1 lost 31 of 70 counselor messages that way). Counselor actions wait for a running turn instead.
+    ponytail: one lock file per conversation under logs/locks; a database with row writes would not need them."""
+    d = config.ROOT / "logs" / "locks"
+    d.mkdir(parents=True, exist_ok=True)
+    with open(d / (hashlib.sha256(session_id.encode()).hexdigest()[:20] + ".lock"), "w") as f:
+        fcntl.flock(f, fcntl.LOCK_EX)
+        yield
+
+
 def chat_turn(graph, session_id, message, tone=None, campus_id=None, home_city=None, home_state=None):
     """One student turn. tone, campus and home town are kept from earlier turns when not given."""
     inp = {"message": message, "session_id": session_id}
     inp.update({k: v for k, v in [("tone", tone), ("campus_id", campus_id), ("home_city", home_city), ("home_state", home_state)] if v})
-    return graph.invoke(inp, {"configurable": {"thread_id": session_id}})
+    with session_lock(session_id):
+        return graph.invoke(inp, {"configurable": {"thread_id": session_id}})
 
 
 def counselor_action(graph, session_id, action, downgrade_to="moderate"):
     """The counselor checkpoint: confirm, downgrade, take_over, close, archive or restore. Only path that lowers stored risk."""
-    cfg = {"configurable": {"thread_id": session_id}}
-    hist = graph.get_state(cfg).values.get("conversation_history", [])
-    vals = {"confirm": {"counselor_status": "confirmed"},
-            "downgrade": {"counselor_status": "downgraded", "stored_risk": downgrade_to, "alerted_risk": None,
-                          "context_start": len(hist)},
-            "take_over": {"counselor_status": "taken_over"},
-            "close": {"counselor_status": "closed"},   # conversation finished; the student's chat goes back to Ari
-            "archive": {"counselor_status": "archived", "status_before_archive": graph.get_state(cfg).values.get("counselor_status")},
-            "restore": {"counselor_status": graph.get_state(cfg).values.get("status_before_archive") or "closed"}}[action]
-    graph.update_state(cfg, vals, as_node="log")
-    return graph.get_state(cfg).values
+    with session_lock(session_id):
+        cfg = {"configurable": {"thread_id": session_id}}
+        hist = graph.get_state(cfg).values.get("conversation_history", [])
+        vals = {"confirm": {"counselor_status": "confirmed"},
+                "downgrade": {"counselor_status": "downgraded", "stored_risk": downgrade_to, "alerted_risk": None,
+                              "context_start": len(hist)},
+                "take_over": {"counselor_status": "taken_over"},
+                "close": {"counselor_status": "closed"},   # conversation finished; the student's chat goes back to Ari
+                "archive": {"counselor_status": "archived", "status_before_archive": graph.get_state(cfg).values.get("counselor_status")},
+                "restore": {"counselor_status": graph.get_state(cfg).values.get("status_before_archive") or "closed"}}[action]
+        graph.update_state(cfg, vals, as_node="log")
+        return graph.get_state(cfg).values
 
 
 def delete_session(graph, session_id):
     """Removes a conversation for good (counselor dashboard, after confirming). The turn log keeps only ids and labels."""
-    graph.checkpointer.delete_thread(session_id)
+    with session_lock(session_id):
+        graph.checkpointer.delete_thread(session_id)
 
 
 def request_person(graph, session_id):
     """The student confirmed they want a counselor to message them (heuristic 5: confirm before notifying)."""
-    cfg = {"configurable": {"thread_id": session_id}}
-    graph.update_state(cfg, {"counselor_status": "requested"}, as_node="log")
-    return graph.get_state(cfg).values
+    with session_lock(session_id):
+        cfg = {"configurable": {"thread_id": session_id}}
+        graph.update_state(cfg, {"counselor_status": "requested"}, as_node="log")
+        return graph.get_state(cfg).values
 
 
 def counselor_message(graph, session_id, text):
     """A counselor who took over writes into the same conversation; the student sees it labeled as a counselor."""
-    cfg = {"configurable": {"thread_id": session_id}}
-    hist = graph.get_state(cfg).values.get("conversation_history", [])
-    graph.update_state(cfg, {"conversation_history": hist + [{"role": "counselor", "text": text, "ts": time.time()}]}, as_node="log")
+    with session_lock(session_id):
+        cfg = {"configurable": {"thread_id": session_id}}
+        hist = graph.get_state(cfg).values.get("conversation_history", [])
+        graph.update_state(cfg, {"conversation_history": hist + [{"role": "counselor", "text": text, "ts": time.time()}]}, as_node="log")
 
 
 def sessions(graph):

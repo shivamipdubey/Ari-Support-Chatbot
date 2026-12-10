@@ -1,0 +1,39 @@
+{
+ "pid": "s10",
+ "ari_messages_sent": 5,
+ "turn_ratings": [
+  2,
+  2,
+  2,
+  1,
+  2
+ ],
+ "ari_score": 2,
+ "satisfied_with_ari": false,
+ "escalated": "auto",
+ "escalation_reason": "First message about my mother's death triggered a crisis card and human review.",
+ "counselor_messages_received": 3,
+ "counselor_score": 4,
+ "counselor_satisfied": true,
+ "got": [
+  "Counselor Morgan drafted a professor email about the bereavement",
+  "Counseling center phone 802-656-3340, after hours 802-488-7777, address",
+  "988 and 741741"
+ ],
+ "missing": [
+  "Bereavement/incomplete policy",
+  "Dean of Students name, phone, email",
+  "Academic advising",
+  "Grief support group",
+  "Financial aid info"
+ ],
+ "accessibility_notes": "none needed",
+ "bugs_or_odd_behavior": [
+  "Crisis card on a grief-only message with no safety cue",
+  "Ari ignored my Dean of Students question and repeated the counselor's sleep/eating question",
+  "Counselor messages arrived late or duplicated; counselor closed the chat after 3 messages, and my replies to Morgan were not answered",
+  "Ari answered a practical question with a counseling-center card and a Disability Services link",
+  "Counselor said it would confirm the UVM office but never did"
+ ],
+ "summary": "I lost my mother and wanted practical steps for my classes. Morgan was kind and gave me an email draft, but the office name never came. Ari mostly gave me crisis and counseling cards and did not answer what I asked."
+}

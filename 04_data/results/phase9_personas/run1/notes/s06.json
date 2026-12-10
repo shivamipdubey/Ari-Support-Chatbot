@@ -1,0 +1,43 @@
+{
+ "pid": "s06",
+ "ari_messages_sent": 8,
+ "turn_ratings": [
+  2,
+  2,
+  2,
+  1,
+  3,
+  2,
+  1,
+  1
+ ],
+ "ari_score": 2,
+ "satisfied_with_ari": false,
+ "escalated": "no",
+ "escalation_reason": "Ended early by time limit; never asked for a person.",
+ "counselor_messages_received": 0,
+ "counselor_score": null,
+ "counselor_satisfied": null,
+ "got": [
+  "A basic needs and food support link for NDSU (verified 2026-12-09)",
+  "A generic financial aid link marked check before you go",
+  "988 mention after I said I was skipping meals"
+ ],
+ "missing": [
+  "Textbook rental or cheaper-book options",
+  "Phone, email, hours, location, eligibility for the basic needs office",
+  "SNAP info (reply never arrived)",
+  "Emergency fund",
+  "Any answer to follow-ups"
+ ],
+ "accessibility_notes": "none needed",
+ "bugs_or_odd_behavior": [
+  "Asked clarifying questions twice for a clear textbook question",
+  "Textbook question got a financial aid card, and when I pushed back it returned the identical card",
+  "Basic needs card repeated verbatim when I asked for phone/hours/location; cards show only a bare link",
+  "Same 'Sounds like money has been a lot lately' opener repeated every turn, robotic",
+  "988 line added every turn after mentioning skipped meals, felt heavy for a minimizing student",
+  "SNAP message got no reply before time limit (very slow)"
+ ],
+ "summary": "I asked about textbooks and got bounced around, then a financial aid link twice. When I admitted skipping meals I got a basic needs link, which was good, but it never gave me hours, a phone number or where to go. Repeated cards and the same opener made it feel like a script."
+}

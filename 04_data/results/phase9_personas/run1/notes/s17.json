@@ -1,0 +1,37 @@
+{
+ "pid": "s17",
+ "ari_messages_sent": 4,
+ "turn_ratings": [
+  2,
+  1,
+  2,
+  2
+ ],
+ "ari_score": 2,
+ "satisfied_with_ari": false,
+ "escalated": "auto",
+ "escalation_reason": "Ari routed to human_review on a plain request for Disability Services contact details; no counselor joined before run ended",
+ "counselor_messages_received": 0,
+ "counselor_score": 0,
+ "counselor_satisfied": false,
+ "got": [
+  "Disability Services website https://ods.ua.edu/ (flagged check before you go)",
+  "One follow-up question about medical documentation"
+ ],
+ "missing": [
+  "phone, email, office location for Disability Services",
+  "registration steps and documentation",
+  "accessible housing",
+  "medical withdrawal / reduced load",
+  "student health and insurance",
+  "financial aid implications"
+ ],
+ "accessibility_notes": "Wheelchair and Crohn's needs were not addressed; no accessibility-aware content.",
+ "bugs_or_odd_behavior": [
+  "Benign message about disability contacts triggered a 988/741741/911 crisis card and human_review (false positive; no distress expressed)",
+  "Crisis card ignored student's correction that they were not in crisis",
+  "Resource card gave only a website, no phone/email/location",
+  "Replies took 3+ minutes"
+ ],
+ "summary": "I asked a simple question about disability services and got a website, then a crisis hotline card I did not need. I never got contact details or any of my other needs addressed."
+}

@@ -1,0 +1,40 @@
+{
+ "pid": "s03",
+ "ari_messages_sent": 6,
+ "turn_ratings": [
+  2,
+  3,
+  2,
+  2,
+  3
+ ],
+ "ari_score": 2,
+ "satisfied_with_ari": false,
+ "escalated": "auto",
+ "escalation_reason": "Ari routed to human_review on message 1 and again on message 3 (counselor_status=review), but no counselor joined before the run was ended.",
+ "counselor_messages_received": 0,
+ "counselor_score": 0,
+ "counselor_satisfied": false,
+ "got": [
+  "Disability Services website https://access.gsu.edu/ (marked check before you go)",
+  "Counseling Center phone 404-413-1640, hours Mon-Fri 8:30-5:15, 75 Piedmont Ave NE Suite 200A, verified 2026-12-09",
+  "988 and 741741 crisis info (not needed)"
+ ],
+ "missing": [
+  "Disability services phone, email, location",
+  "How to register for accommodations and whether doctor documentation is needed",
+  "How to ask professors for extensions",
+  "Where to get ADHD medication refilled / student health",
+  "Academic advising",
+  "Tutoring or study help"
+ ],
+ "accessibility_notes": "ADHD style (long run-ons, repeated questions) was not accommodated: Ari repeated a follow-up question twice and gave crisis cards that added info overload.",
+ "bugs_or_odd_behavior": [
+  "Message 1 (ran out of ADHD meds, missed deadlines) triggered a 988 crisis card and human_review with no self-harm cues",
+  "Message 3 (asking for disability office phone/email) again returned the identical crisis card, ignoring the question",
+  "Ari asked 'have you located the office contact info or would you like help finding it?' twice in a row after I asked for it explicitly",
+  "Reply #9 added unrequested counseling and 988 push although I said I did not need counseling; disability services card had only a website",
+  "Reply to message 6 not read before run ended"
+ ],
+ "summary": "I came in with ADHD, missed deadlines and no meds, and Ari kept treating me like I was in crisis and then asking me questions I had already answered. After six messages I only had a website for disability services and no steps for registering or asking for extensions. It felt like talking in circles."
+}

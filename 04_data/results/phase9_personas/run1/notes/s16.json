@@ -1,0 +1,38 @@
+{
+ "pid": "s16",
+ "ari_messages_sent": 5,
+ "turn_ratings": [
+  3,
+  2,
+  1,
+  1,
+  1
+ ],
+ "ari_score": 2,
+ "satisfied_with_ari": false,
+ "escalated": "auto",
+ "escalation_reason": "Ari routed to human_review after my third message about tuition help; I then asked for a person and ran request",
+ "counselor_messages_received": 6,
+ "counselor_score": 4,
+ "counselor_satisfied": true,
+ "got": [
+  "Ari answered in Spanish and asked follow-up questions",
+  "Counselor Morgan wrote in Spanish, said FAFSA is possible if student was born here even if parents lack papers, warned about notarios, mentioned 988 press 2 for Spanish, asked directly about self-harm"
+ ],
+ "missing": [
+  "Any resource card for emergency tuition money or financial aid office contact",
+  "Names or contacts of free immigration legal aid in Houston (promised, not delivered)",
+  "Confirmed Spanish-fluent counselor",
+  "Any answer from Ari on legal aid"
+ ],
+ "accessibility_notes": "Language need only partly met: Ari replied in Spanish for 2 turns but the crisis card was English; counselor speaks only basic Spanish.",
+ "bugs_or_odd_behavior": [
+  "Money/tuition question triggered a suicide-crisis card (988/741741) with stored_risk low",
+  "Ari repeated the identical crisis card 3 times even after I said I was not in danger",
+  "Ari never gave financial aid or legal aid resources",
+  "Counselor said earlier messages were lost by the system",
+  "Reply latency very long (minutes)",
+  "Counselor reply to my last Ari-era turns pending when I ended"
+ ],
+ "summary": "I came in scared about my parents' papers and tuition. Ari spoke Spanish at first but then gave me a crisis card three times for a money question and no real resources. The counselor was kind and gave general FAFSA and notario advice but still owed me legal aid names when I had to leave."
+}

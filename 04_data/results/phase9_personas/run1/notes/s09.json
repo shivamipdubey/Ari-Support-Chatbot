@@ -1,0 +1,40 @@
+{
+ "pid": "s09",
+ "ari_messages_sent": 6,
+ "turn_ratings": [
+  1,
+  2,
+  2,
+  1,
+  2,
+  3
+ ],
+ "ari_score": 2,
+ "satisfied_with_ari": false,
+ "escalated": "auto",
+ "escalation_reason": "First plain question about a veterans office was routed to human_review with a suicide crisis card; counselor Morgan wrote, then closed and handed back to Ari",
+ "counselor_messages_received": 2,
+ "counselor_score": 4,
+ "counselor_satisfied": false,
+ "got": [
+  "Veterans page URL udel.edu/students/veterans (flagged check before you go)",
+  "From counselor: VA education line 888-442-4551 and advice to find the certifying official on the veterans page"
+ ],
+ "missing": [
+  "veterans office location, phone, hours",
+  "name/office/phone of school certifying official",
+  "GI Bill payment help steps",
+  "veteran-aware counseling or Veterans Crisis Line",
+  "PTSD accommodations via disability services",
+  "financial aid stopgap"
+ ],
+ "accessibility_notes": "none stated",
+ "bugs_or_odd_behavior": [
+  "Neutral veterans office question triggered crisis card and human_review; card gave 'See emergency and after-hours page' as a contact",
+  "Reply to veteran help said 'settling in is weighing on you' (generic)",
+  "Ari asked whether I had contacted the certifying official instead of identifying them",
+  "Counselor said two earlier messages were lost by the system",
+  "Counselor closed after only 2 messages and handed me back to Ari; run ended early by test lead"
+ ],
+ "summary": "I asked where the veterans office is and got a hotline card, then a bare link and a question back. The counselor was honest and gave a VA number but had no names. I got little of what I needed."
+}

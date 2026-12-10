@@ -1,4 +1,4 @@
-import json, sqlite3
+import json, sqlite3, time
 import pytest
 from langgraph.checkpoint.sqlite import SqliteSaver
 from app import graph as G
@@ -160,6 +160,10 @@ def test_counselor_downgrade_take_over(mk):
     G.counselor_action(g, "a", "take_over")
     out = G.chat_turn(g, "a", "hello?")
     assert out["final_response"] == G.REPLIES["counselor_joined"] and len(f.sent) == 2
+    G.counselor_message(g, "a", "Hi, I'm here.")
+    h = G.chat_turn(g, "a", "ok thanks")["conversation_history"]
+    assert h[-1]["role"] == "student" and h[-2]["role"] == "counselor"
+    assert sum(x.get("route") == "taken_over" for x in h) == 1
 
 
 def test_state_is_per_session(mk):
@@ -246,3 +250,43 @@ def test_archive_restore_close_and_delete(mk):
     assert G.counselor_action(g, "a", "close")["counselor_status"] == "closed"
     G.delete_session(g, "a")
     assert "a" not in G.sessions(g)
+
+
+def test_counselor_writes_during_a_slow_turn_are_kept(mk, monkeypatch, tmp_path):
+    """Phase 9 run 1: a turn wrote back the state it read at its start and erased counselor messages and take-overs."""
+    import threading
+    monkeypatch.setattr(G.config, "ROOT", tmp_path)   # lock files go to the test folder
+    g, f, s, _ = mk(reply(), reply())
+    G.chat_turn(g, "r", "hi, exams are a lot")
+    started, slow = threading.Event(), f.create
+    def create(**kw):
+        started.set(); time.sleep(0.6)   # the model is slow (a rate-limited endpoint)
+        return slow(**kw)
+    f.create = create
+    t = threading.Thread(target=G.chat_turn, args=(g, "r", "still here"))
+    t.start(); started.wait(5)
+    G.counselor_action(g, "r", "take_over")              # both arrive while the turn is still running
+    G.counselor_message(g, "r", "Hi, I'm a counselor.")
+    t.join()
+    v = g.get_state({"configurable": {"thread_id": "r"}}).values
+    assert v["counselor_status"] == "taken_over"
+    assert [h["role"] for h in v["conversation_history"]] == ["student", "chatbot", "student", "chatbot", "counselor"]
+
+
+def test_saying_not_suicidal_gets_an_answer_not_the_crisis_card(mk):
+    g, f, s, _ = mk(reply(primary_category="FIN", howie_category="FIN", risk_level="none"))
+    out = G.chat_turn(g, "n", "whoa im not suicidal, i just need childcare lol. is there drop in care on campus")
+    assert out["precheck"] is None and out["route"] != "escalate" and out.get("stored_risk") != "severe" and not s.sent
+
+
+@pytest.mark.parametrize("line, want", [
+    ("617-373-2772", "You can also reach Office X at 617-373-2772."),
+    ("Bozeman Help Center 24/7: 406-586-3333", "You can also reach Office X at 406-586-3333."),
+    ("Call (859) 257-8701 and press 1", "You can also reach Office X at (859) 257-8701 and press 1."),
+    ("No campus after-hours line listed. Campus Security (808) 956-6911, or call or text 988",
+     "You can also reach Office X at (808) 956-6911, or call or text 988."),
+    ("Call or text 988", ""), ("See CAPS emergency services page", "")])
+def test_campus_line_reads_as_a_sentence_or_is_left_out(line, want):
+    assert G.crisis.campus_sentence({"office": "Office X", "line": line}) == want
+    card = G.crisis.crisis_card({"office": "Office X", "line": line})
+    assert card.index("988") < card.index("911") and (want in card) and " at See" not in card

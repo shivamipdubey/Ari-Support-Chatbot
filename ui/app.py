@@ -170,7 +170,8 @@ def welcome(ss):
 def student():
     g = get_graph()
     ss = st.session_state
-    ss.setdefault("sid", uuid.uuid4().hex)
+    # ARI_REPLAY=1 (test screenshots only, never on a served app): ?sid= opens a stored test conversation
+    ss.setdefault("sid", st.query_params.get("sid") if os.environ.get("ARI_REPLAY") == "1" and st.query_params.get("sid") else uuid.uuid4().hex)
     cfg = {"configurable": {"thread_id": ss.sid}}
 
     with st.sidebar:

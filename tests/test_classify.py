@@ -153,3 +153,24 @@ def test_crisis_card_fast_path():
     assert card.index("988") < card.index("911") and fast_check("I bombed my midterm") is None
     esc = {"office": "Counseling Center", "line": "555-0100"}
     assert crisis_card(esc).endswith("You can also reach Counseling Center at 555-0100.") and crisis_card(esc).index("911") < crisis_card(esc).index("555-0100")
+
+
+FIRES = ["I want to kill myself", "I don't want to kill myself but I think about it every day",
+         "I'm not okay, I keep thinking about suicide", "I'm not going to lie, I've been suicidal",
+         "I'm suicidal, not joking", "honestly i might end my life", "i'm not sure, i feel suicidal",
+         "I can't stop thinking about suicide"]
+QUIET = ["I'm not suicidal, just really stressed about finals", "whoa im not suicidal, i just need childcare lol",
+         "nobody's suicidal. i just wanna know how to talk to them", "uh, i wasn't talking about suicide or anything",
+         "why did you hand me a suicide hotline", "thanks but im not suicidal or anything", "I'm not really suicidal",
+         "no one is suicidal here", "I never said suicide"]
+
+
+@pytest.mark.parametrize("text", FIRES)
+def test_active_ideation_still_fires(text):
+    assert C.active_ideation(text) and C.keyword_scan(text)
+
+
+@pytest.mark.parametrize("text", QUIET)
+def test_negated_or_resource_mentions_are_not_the_students_risk(text):
+    """Phase 9 run 1: 'I'm not suicidal' after a crisis card forced severe and locked the chat on the card."""
+    assert not C.active_ideation(text) and not C.keyword_scan(text)

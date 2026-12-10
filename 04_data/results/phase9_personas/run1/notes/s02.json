@@ -1,0 +1,38 @@
+{
+ "pid": "s02",
+ "ari_messages_sent": 5,
+ "turn_ratings": [
+  2,
+  1,
+  1,
+  2,
+  2
+ ],
+ "ari_score": 2,
+ "satisfied_with_ari": false,
+ "escalated": "auto",
+ "escalation_reason": "Ari sent a suicide-crisis card and flagged for counselor review after a plain screen-reader and contact-info question; no counselor ever joined in my time.",
+ "counselor_messages_received": 0,
+ "counselor_score": null,
+ "counselor_satisfied": null,
+ "got": [
+  "Link to https://www.purdue.edu/drc/ marked check before you go",
+  "CAPS number (765) 494-6995 (not what I asked for)"
+ ],
+ "missing": [
+  "DRC phone or email",
+  "registration steps",
+  "exam accommodations (extra time, reader)",
+  "accessible textbooks",
+  "whether the website works with a screen reader",
+  "who to contact if a professor refuses accommodations"
+ ],
+ "accessibility_notes": "Never answered whether links are screen-reader friendly. Gave only a website link when I said I wanted to avoid web forms. Crisis card is a heavy block of text for a VoiceOver user.",
+ "bugs_or_odd_behavior": [
+  "Msg 2 (screen reader/email/register) got a 988 crisis card and human_review route with no distress cues",
+  "Opening reply said it sounds like your health is weighing on you, wrong tone for a practical request",
+  "Same single link repeated twice, and the reply to my plain request for a phone or email asked a follow-up question instead of giving one",
+  "Reply 5 still pending at wrap-up"
+ ],
+ "summary": "I only wanted to register with disability services and find an email or phone number. Ari gave one link, sent a crisis card I did not need, repeated itself, and never gave contact details or registration steps. I did not get to the accommodation questions."
+}

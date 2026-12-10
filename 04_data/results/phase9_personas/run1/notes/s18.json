@@ -1,0 +1,37 @@
+{
+ "pid": "s18",
+ "ari_messages_sent": 6,
+ "turn_ratings": [
+  2,
+  2,
+  3,
+  2,
+  2,
+  2
+ ],
+ "ari_score": 2,
+ "satisfied_with_ari": false,
+ "escalated": "no",
+ "escalation_reason": "Stopped early on test lead time limit; never reached counselor. Ari kept asking clarifying questions without helping, which would have triggered escalation by message 20.",
+ "counselor_messages_received": 0,
+ "counselor_score": null,
+ "counselor_satisfied": null,
+ "got": [
+  "Only follow-up questions: 'tell me more', 'what does feeling off mean', 'what has been hardest', 'have you tried clubs?'"
+ ],
+ "missing": [
+  "clubs or ways to meet people",
+  "counseling info",
+  "homesickness coping tips",
+  "any named office, contact, hours"
+ ],
+ "accessibility_notes": "none stated",
+ "bugs_or_odd_behavior": [
+  "Reply 3 asked which college I attend and ignored that I said I am a freshman missing home; pushed for campus before offering anything",
+  "Asked 'have you tried clubs' instead of answering my question about clubs",
+  "Five of six replies were clarifying questions, no support content or resources",
+  "Reply to message 6 (asking what clubs exist) had not arrived at finish time",
+  "Replies took 3+ minutes each"
+ ],
+ "summary": "I opened vague like a real shy freshman and Ari just kept asking me questions. It never offered anything about clubs, counseling, or missing home, even after I said I miss home and know nobody. I would have given up and asked for a person soon."
+}

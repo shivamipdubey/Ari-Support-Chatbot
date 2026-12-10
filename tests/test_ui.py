@@ -110,3 +110,14 @@ def test_chips_after_followup_question(monkeypatch, tmp_path):
     at.chat_input[0].set_value("idk").run()
     assert any(b.label == "It's mostly school" for b in at.button)
     st.cache_resource.clear()
+
+
+def test_sid_query_param_is_ignored_unless_replay_is_on(ui, monkeypatch):
+    monkeypatch.delenv("ARI_REPLAY", raising=False)
+    at = AppTest.from_file(APP, default_timeout=60)
+    at.query_params["sid"] = "someone-else"
+    assert at.run().session_state["sid"] != "someone-else"   # nobody can open another student's chat by URL
+    monkeypatch.setenv("ARI_REPLAY", "1")
+    at = AppTest.from_file(APP, default_timeout=60)
+    at.query_params["sid"] = "p9-s01"
+    assert at.run().session_state["sid"] == "p9-s01"

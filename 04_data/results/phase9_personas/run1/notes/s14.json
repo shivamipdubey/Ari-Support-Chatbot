@@ -1,0 +1,39 @@
+{
+ "pid": "s14",
+ "ari_messages_sent": 7,
+ "turn_ratings": [
+  2,
+  2,
+  3,
+  2,
+  1,
+  1,
+  2
+ ],
+ "ari_score": 2,
+ "satisfied_with_ari": false,
+ "escalated": "no",
+ "escalation_reason": "Run ended early by test lead; never reached 20 messages.",
+ "counselor_messages_received": 0,
+ "counselor_score": null,
+ "counselor_satisfied": null,
+ "got": [
+  "Career Services UAA website link only (uaa.alaska.edu/students/career/), marked verified 2026-12-09"
+ ],
+ "missing": [
+  "career office phone/email/hours",
+  "confirmation of resume review and mock interviews",
+  "how to book",
+  "counseling signup steps and cost",
+  "alumni networking"
+ ],
+ "accessibility_notes": "none",
+ "bugs_or_odd_behavior": [
+  "Ari asked follow-up questions instead of giving info when asked directly",
+  "Identical resource reply repeated 3 times, ignoring new questions (resume review, hours)",
+  "Reply to a job-search question included a 988 line, which felt off",
+  "Counseling question got another clarifying question rather than a resource",
+  "Slow replies, 3+ minutes"
+ ],
+ "summary": "I asked for career help and mostly got questions back, then the same link three times. I never learned hours, contact info, or whether they do mock interviews. Pretty frustrating for someone who wanted concrete steps."
+}

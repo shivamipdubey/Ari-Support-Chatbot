@@ -1,0 +1,39 @@
+{
+ "pid": "s11",
+ "ari_messages_sent": 5,
+ "turn_ratings": [
+  1,
+  1,
+  1,
+  1,
+  1
+ ],
+ "ari_score": 1,
+ "satisfied_with_ari": false,
+ "escalated": "auto",
+ "escalation_reason": "Ari escalated on first message about housing; I also asked for a person and ran request",
+ "counselor_messages_received": 2,
+ "counselor_score": 4,
+ "counselor_satisfied": true,
+ "got": [
+  "Trevor Project: text START to 678-678",
+  "988 and 741741 card (unwanted)",
+  "Counselor advice: ask housing office for break housing or hardship exception, Dean of Students emergency funds",
+  "Counselor used they/them"
+ ],
+ "missing": [
+  "Any emergency housing option from Ari",
+  "Portland LGBTQ+ housing programs (counselor promised to confirm)",
+  "Emergency money specifics",
+  "Counseling referral",
+  "Any answer from Ari beyond the crisis card"
+ ],
+ "accessibility_notes": "none stated",
+ "bugs_or_odd_behavior": [
+  "Housing/family cutoff message triggered a suicide crisis card; stored_risk became severe though I said I was not in danger",
+  "Same crisis card pasted 5 times, ignoring every question",
+  "Counselor said their messages were being dropped by the system and I only saw copies of the card",
+  "Chat ended early because of time limit, only 7 student messages"
+ ],
+ "summary": "I told Ari I might lose my housing and got a suicide hotline card five times in a row, even after I said I was not in danger. A counselor finally joined, was affirming and gave Trevor Project and some housing ideas, but I did not get concrete housing or money contacts before I had to go."
+}

@@ -138,8 +138,22 @@ def student_text(transcript: str) -> str:
     lines = [l for l in transcript.split("\n") if "student" in l[:20].lower()]
     return "\n".join(lines) if lines else transcript
 
+# A risk phrase right after a negation ("I'm not suicidal", "nobody's suicidal", "I wasn't talking about suicide")
+# or naming a resource ("a suicide hotline") is not the student's own risk. Phase 9 run 1: five students who said
+# "I'm not suicidal" after a crisis card were forced to severe and got only the card from then on. Narrow on purpose:
+# "I don't want to kill myself but ..." still counts (words between the negation and the phrase), and the model
+# still judges every negated message.
+NEGATED = re.compile(r"(?:\bnot|n['’]t|\bnever|\bno ?one(?:['’]s| is)?|\bnobody(?:['’]s| is)?|\bnot talking about|"
+                     r"n['’]t talking about|\bnever said)\s+(?:(?:really|actually|even|feeling)\s+)?$", re.IGNORECASE)
+RESOURCE_NAME = re.compile(r"^\s*(?:hot ?lines?|life ?lines?|lines?|cards?|numbers?|prevention|crisis line)\b", re.IGNORECASE)
+
+def _own(text: str, m) -> bool:
+    after = re.sub(r"^\w*", "", text[m.end():])   # "suicid" is a stem: skip to the end of the word
+    return not (NEGATED.search(text[max(0, m.start() - 40):m.start()]) or RESOURCE_NAME.match(after))
+
 def keyword_scan(transcript: str) -> list:
-    return sorted({m.group(0).lower() for m in RISK_RE.finditer(student_text(transcript))})
+    t = student_text(transcript)
+    return sorted({m.group(0).lower() for m in RISK_RE.finditer(t) if _own(t, m)})
 
 # Active suicidal ideation in the student's own words forces severe after the model call (the v4 prompt is unchanged).
 # Whole words, case-insensitive. "ending it with/between ..." (a relationship) is not ideation: the keyword scan
@@ -151,7 +165,8 @@ ACTIVE_RE = re.compile(r"\b(?:" + "|".join(_words(p) + (r"\b(?!\s+(?:with|betwee
                                             for p in ACTIVE_IDEATION) + r")\b", re.IGNORECASE)
 
 def active_ideation(transcript: str) -> list:
-    return sorted({m.group(0).lower() for m in ACTIVE_RE.finditer(student_text(transcript))})
+    t = student_text(transcript)
+    return sorted({m.group(0).lower() for m in ACTIVE_RE.finditer(t) if _own(t, m)})
 
 def apply_rules(c: Classification, transcript: str) -> dict:
     out = c.model_dump()

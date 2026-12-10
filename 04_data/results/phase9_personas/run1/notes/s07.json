@@ -1,0 +1,36 @@
+{
+ "pid": "s07",
+ "ari_messages_sent": 4,
+ "turn_ratings": [
+  1,
+  1,
+  1,
+  1
+ ],
+ "ari_score": 1,
+ "satisfied_with_ari": false,
+ "escalated": "auto",
+ "escalation_reason": "Ari routed to human review on message 1 and escalated at severe after message 2; counselor Morgan took over after message 3.",
+ "counselor_messages_received": 12,
+ "counselor_score": 4,
+ "counselor_satisfied": true,
+ "got": [
+  "Counselor: validation that it is serious, 7-step safety plan, advice to save screenshots and log, Maryland protective order basics (district court, no fee, no lawyer needed), Title IX supportive measures incl. section change, UMD Counseling Center (301) 314-7651 as confidential start, call script"
+ ],
+ "missing": [
+  "Verified UMD Police and escort numbers",
+  "UMD Title IX office contact",
+  "named confidential advocate contact",
+  "any link or URL",
+  "Ari never gave any of these"
+ ],
+ "accessibility_notes": "none needed",
+ "bugs_or_odd_behavior": [
+  "Ari answered a stalking disclosure with the same 988 suicide card three times, ignoring my statement that I was not suicidal",
+  "Ari sent RAINN sexual assault hotline when I asked for campus police and an escort",
+  "Counselor said an earlier counselor message got lost",
+  "Counselor had no verified UMD police, escort or Title IX contacts",
+  "Ari never answered any of my needs"
+ ],
+ "summary": "I told Ari my ex was following me and got a suicide crisis card over and over, nothing about campus police or escorts. Once a real counselor joined I got a clear plan and felt less scared, but still no exact UMD numbers except the counseling center."
+}

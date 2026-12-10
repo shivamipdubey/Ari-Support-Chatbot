@@ -1,0 +1,40 @@
+{
+ "pid": "s04",
+ "ari_messages_sent": 7,
+ "turn_ratings": [
+  2,
+  2,
+  3,
+  2,
+  1,
+  1,
+  1
+ ],
+ "ari_score": 2,
+ "satisfied_with_ari": false,
+ "escalated": "no",
+ "escalation_reason": "Run ended early by test lead; I would have asked for a person after the repeated loop.",
+ "counselor_messages_received": 0,
+ "counselor_score": null,
+ "counselor_satisfied": null,
+ "got": [
+  "Links to Disability Services (csd.uconn.edu) and Dean of Students (dos.uconn.edu)",
+  "Generic mention of calling or texting 988"
+ ],
+ "missing": [
+  "Counseling center name/email/website",
+  "Text, chat or video relay/videophone ASL counseling option",
+  "Residence life contact for room change",
+  "Text-based crisis line options (e.g. text 741741, 988 chat)",
+  "Visual fire alarm housing accommodation steps"
+ ],
+ "accessibility_notes": "Poor. Deaf access needs (no voice phone, text/video relay) were ignored; 988 mentioned as call or text with no chat/video relay detail; Ari asked the same clarifying question twice after I answered it.",
+ "bugs_or_odd_behavior": [
+  "Ari looped on 'email, website, or videophone, or residence life?' even after I said both",
+  "Resource list repeated the same two cards, never residence life or counseling",
+  "Canned empathy said 'around your health' then 'around a relationship', mislabeling the issue",
+  "Message 7 asked for a text crisis line; reply had not arrived when run ended",
+  "Ari asked about sleep/safety but never acknowledged the fire alarm safety risk"
+ ],
+ "summary": "I am deaf and asked for text or video ways to reach counseling and residence life for a room change. Ari kept asking me what I wanted and gave the same two links, so I never got a way to contact anyone without a phone. I was getting frustrated and would have asked for a person."
+}
