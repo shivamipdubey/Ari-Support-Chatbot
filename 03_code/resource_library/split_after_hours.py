@@ -1,4 +1,4 @@
-"""Split after_hours into after_hours_phone / after_hours_note / other_24h_lines and add needs_person_check.
+"""Split after_hours into after_hours_phone / after_hours_note / other_24h_lines and add needs_person_check for PERSON_CHECK rows.
 Usage: split_after_hours.py file.csv [--write]"""
 import csv, re, sys
 
@@ -20,8 +20,11 @@ MANUAL = {
     "City College of San Francisco": ("", "", "415-647-7273 (likely SF community crisis line, unconfirmed)"),
     "Trident Technical College": ("", "", "843-574-6911 (likely Public Safety, unconfirmed)"),
 }
-MA_PERSON_CHECK = {"Emerson College", "Boston College", "Amherst College", "Wellesley College", "Lawrence Memorial Hospital School of Nursing",
-                   "Benjamin Franklin Cummings Institute of Technology", "Northeastern University Professional Programs"}
+# Rows a person must confirm, decided by hand. Queue rows the check agent marked already carry the flag from merge_checked.py.
+# CU Denver and MSU Denver list 303-615-9911, the shared Auraria 24/7 crisis line; neither page names who runs it (2026-12-10).
+PERSON_CHECK = {"Emerson College", "Boston College", "Amherst College", "Wellesley College", "Lawrence Memorial Hospital School of Nursing",
+                "Benjamin Franklin Cummings Institute of Technology", "Northeastern University Professional Programs",
+                "University of Colorado Denver/Anschutz Medical Campus", "Metropolitan State University of Denver"}
 
 
 def digits(m):
@@ -65,12 +68,11 @@ _selfcheck()
 if __name__ == "__main__":
     path, write = sys.argv[1], "--write" in sys.argv
     rows = list(csv.DictReader(open(path)))
-    queue = "review_queue" in path
     for r in rows:
         ah = r.pop("after_hours")
         r["after_hours_phone"], r["after_hours_note"], r["other_24h_lines"] = MANUAL.get(r["institution"]) or split(ah)
         flags = [f for f in r["review_flags"].split(";") if f]
-        if (queue and flags) or (not queue and r["institution"] in MA_PERSON_CHECK):
+        if r["institution"] in PERSON_CHECK:
             if "needs_person_check" not in flags: flags.append("needs_person_check")
         r["review_flags"] = ";".join(flags)
         if not write and ah:

@@ -3865,7 +3865,7 @@
      "hours": null,
      "url": "https://www.southalabama.edu/departments/counseling/mhemergencies.html",
      "source_url": "https://www.southalabama.edu/departments/counseling/mhemergencies.html",
-     "verification": "auto_scraped_needs_review",
+     "verification": "agent_verified",
      "verified_on": "2026-12-10",
      "category_codes": [
       "ACA",
@@ -3884,7 +3884,6 @@
      ],
      "resource_type": "counseling_center",
      "flags": [
-      "needs_person_check",
       "old_lifeline_1-800-273-8255(on_page_or_fixed)"
      ]
     },
@@ -3992,7 +3991,7 @@
     }
    ],
    "escalation": {
-    "source": "campus_unverified",
+    "source": "campus_agent_verified",
     "line": "2514607051 press 3",
     "office": "University Counseling and Wellness Center",
     "after_hours_fallback": "988",
@@ -29917,7 +29916,7 @@
      "hours": null,
      "url": "https://www.sdcity.edu/MentalHealthCounseling",
      "source_url": "https://www.sdcity.edu/MentalHealthCounseling",
-     "verification": "auto_scraped_needs_review",
+     "verification": "agent_verified",
      "verified_on": "2026-12-10",
      "category_codes": [
       "ACA",
@@ -29936,8 +29935,7 @@
      ],
      "resource_type": "counseling_center",
      "flags": [
-      "counseling_equals_switchboard(fixed)",
-      "needs_person_check"
+      "counseling_equals_switchboard(fixed)"
      ]
     },
     {
@@ -30044,7 +30042,7 @@
     }
    ],
    "escalation": {
-    "source": "campus_unverified",
+    "source": "campus_agent_verified",
     "line": "8583961613",
     "office": "Mental Health Counseling",
     "after_hours_fallback": "988",
@@ -48339,7 +48337,7 @@
      "hours": null,
      "url": "https://caps.sa.ucsb.edu/resources/crisis-assistance",
      "source_url": "https://caps.sa.ucsb.edu/resources/crisis-assistance",
-     "verification": "auto_scraped_needs_review",
+     "verification": "agent_verified",
      "verified_on": "2026-12-10",
      "category_codes": [
       "ACA",
@@ -48358,7 +48356,6 @@
      ],
      "resource_type": "counseling_center",
      "flags": [
-      "needs_person_check",
       "old_lifeline_1-800-273-8255(on_page_or_fixed)"
      ]
     },
@@ -48466,7 +48463,7 @@
     }
    ],
    "escalation": {
-    "source": "campus_unverified",
+    "source": "campus_agent_verified",
     "line": "8058934411",
     "office": "Counseling & Psychological Services (CAPS)",
     "after_hours_fallback": "988",
@@ -49220,13 +49217,13 @@
      "name": "CU Denver Student Counseling Center",
      "phone": "303-315-7270",
      "after_hours": "3036159911",
-     "after_hours_note": null,
+     "after_hours_note": "Shared Auraria campus 24/7 Mental Health and Victim Assistance Crisis Line; page does not name who runs it",
      "other_24h_lines": null,
      "address": "1380 Lawrence Street, Lawrence Street Center, Suite 1400, Denver, CO 80217-3364",
      "hours": null,
      "url": "https://www.cudenver.edu/counseling-center",
      "source_url": "https://www.cudenver.edu/counseling-center",
-     "verification": "agent_verified",
+     "verification": "auto_scraped_needs_review",
      "verified_on": "2026-12-10",
      "category_codes": [
       "ACA",
@@ -49244,7 +49241,9 @@
       "UNCLEAR"
      ],
      "resource_type": "counseling_center",
-     "flags": []
+     "flags": [
+      "needs_person_check"
+     ]
     },
     {
      "office_id": "u126562__main_office",
@@ -49350,7 +49349,7 @@
     }
    ],
    "escalation": {
-    "source": "campus_agent_verified",
+    "source": "campus_unverified",
     "line": "3036159911",
     "office": "CU Denver Student Counseling Center",
     "after_hours_fallback": "988",
@@ -49449,13 +49448,13 @@
      "name": "MSU Denver Counseling Center",
      "phone": "303-615-9988",
      "after_hours": "3036159911",
-     "after_hours_note": null,
+     "after_hours_note": "Shared Auraria campus 24/7 Mental Health and Victim Assistance Crisis Line; page does not name who runs it",
      "other_24h_lines": null,
      "address": "Speer Blvd and Colfax Ave, Denver, CO 80217-3362",
      "hours": null,
      "url": "https://www.msudenver.edu/counseling-center",
      "source_url": "https://www.msudenver.edu/counseling-center",
-     "verification": "agent_verified",
+     "verification": "auto_scraped_needs_review",
      "verified_on": "2026-12-10",
      "category_codes": [
       "ACA",
@@ -49473,7 +49472,9 @@
       "UNCLEAR"
      ],
      "resource_type": "counseling_center",
-     "flags": []
+     "flags": [
+      "needs_person_check"
+     ]
     },
     {
      "office_id": "u127565__main_office",
@@ -49579,7 +49580,7 @@
     }
    ],
    "escalation": {
-    "source": "campus_agent_verified",
+    "source": "campus_unverified",
     "line": "3036159911",
     "office": "MSU Denver Counseling Center",
     "after_hours_fallback": "988",
@@ -72668,7 +72669,7 @@
      "hours": null,
      "url": "https://www.unf.edu/brooks/counseling-center",
      "source_url": "https://www.unf.edu/brooks/counseling-center",
-     "verification": "auto_scraped_needs_review",
+     "verification": "agent_verified",
      "verified_on": "2026-12-10",
      "category_codes": [
       "ACA",
@@ -72687,7 +72688,6 @@
      ],
      "resource_type": "counseling_center",
      "flags": [
-      "needs_person_check",
       "old_lifeline_1-800-273-8255(on_page_or_fixed)"
      ]
     },
@@ -72795,7 +72795,7 @@
     }
    ],
    "escalation": {
-    "source": "campus_unverified",
+    "source": "campus_agent_verified",
     "line": "9046202602 press 2",
     "office": "UNF Counseling Center",
     "after_hours_fallback": "988",
@@ -74781,7 +74781,7 @@
      "hours": null,
      "url": "https://www.fau.edu/resources/healthwellness/counseling/emergency/",
      "source_url": "https://www.fau.edu/resources/healthwellness/counseling/emergency/",
-     "verification": "auto_scraped_needs_review",
+     "verification": "agent_verified",
      "verified_on": "2026-12-10",
      "category_codes": [
       "ACA",
@@ -74800,7 +74800,6 @@
      ],
      "resource_type": "counseling_center",
      "flags": [
-      "needs_person_check",
       "old_lifeline_1-800-273-8255(on_page_or_fixed)"
      ]
     },
@@ -74908,7 +74907,7 @@
     }
    ],
    "escalation": {
-    "source": "campus_unverified",
+    "source": "campus_agent_verified",
     "line": "5612972277",
     "office": "Florida Atlantic University Counseling & Psychological Services (CAPS)",
     "after_hours_fallback": "988",
@@ -91608,7 +91607,7 @@
      "hours": null,
      "url": "https://www.dmacc.edu/counseling/index.html",
      "source_url": "https://www.dmacc.edu/counseling/index.html",
-     "verification": "auto_scraped_needs_review",
+     "verification": "agent_verified",
      "verified_on": "2026-12-10",
      "category_codes": [
       "ACA",
@@ -91627,8 +91626,7 @@
      ],
      "resource_type": "counseling_center",
      "flags": [
-      "counseling_equals_switchboard",
-      "needs_person_check"
+      "counseling_equals_switchboard"
      ]
     },
     {
@@ -96680,7 +96678,7 @@
      "hours": null,
      "url": "https://www.byui.edu/counseling-center/emergency-contact",
      "source_url": "https://www.byui.edu/counseling-center/emergency-contact",
-     "verification": "auto_scraped_needs_review",
+     "verification": "agent_verified",
      "verified_on": "2026-12-10",
      "category_codes": [
       "ACA",
@@ -96699,8 +96697,7 @@
      ],
      "resource_type": "counseling_center",
      "flags": [
-      "counseling_equals_switchboard(fixed)",
-      "needs_person_check"
+      "counseling_equals_switchboard(fixed)"
      ]
     },
     {
@@ -107144,7 +107141,7 @@
      "hours": null,
      "url": "https://www.harpercollege.edu/mental-health/",
      "source_url": "https://www.harpercollege.edu/mental-health/",
-     "verification": "auto_scraped_needs_review",
+     "verification": "agent_verified",
      "verified_on": "2026-12-10",
      "category_codes": [
       "ACA",
@@ -107163,7 +107160,6 @@
      ],
      "resource_type": "counseling_center",
      "flags": [
-      "needs_person_check",
       "old_lifeline_1-800-273-8255(on_page_or_fixed)"
      ]
     },
@@ -108960,7 +108956,7 @@
      "hours": null,
      "url": "https://studentaffairs.indianapolis.iu.edu/health/counseling-psychological/index.html",
      "source_url": "https://studentaffairs.indianapolis.iu.edu/health/counseling-psychological/index.html",
-     "verification": "auto_scraped_needs_review",
+     "verification": "agent_verified",
      "verified_on": "2026-12-10",
      "category_codes": [
       "ACA",
@@ -108979,7 +108975,6 @@
      ],
      "resource_type": "counseling_center",
      "flags": [
-      "needs_person_check",
       "old_lifeline_1-800-273-8255(on_page_or_fixed)"
      ]
     },
@@ -133235,7 +133230,7 @@
      "hours": null,
      "url": "https://www.southeastern.edu/admin/counseling",
      "source_url": "https://www.southeastern.edu/admin/counseling",
-     "verification": "auto_scraped_needs_review",
+     "verification": "agent_verified",
      "verified_on": "2026-12-10",
      "category_codes": [
       "ACA",
@@ -133254,7 +133249,6 @@
      ],
      "resource_type": "counseling_center",
      "flags": [
-      "needs_person_check",
       "old_lifeline_1-800-273-8255(on_page_or_fixed)"
      ]
     },
@@ -133341,7 +133335,7 @@
     }
    ],
    "escalation": {
-    "source": "campus_unverified",
+    "source": "campus_agent_verified",
     "line": "8336030008",
     "office": "University Counseling Center (UCC)",
     "after_hours_fallback": "988",
@@ -150562,7 +150556,7 @@
      "hours": null,
      "url": "https://www.montgomerycollege.edu/counseling-and-advising/index.html",
      "source_url": "https://www.montgomerycollege.edu/counseling-and-advising/index.html",
-     "verification": "auto_scraped_needs_review",
+     "verification": "agent_verified",
      "verified_on": "2026-12-10",
      "category_codes": [
       "ACA",
@@ -150582,7 +150576,6 @@
      "resource_type": "counseling_center",
      "flags": [
       "counseling_equals_switchboard(fixed)",
-      "needs_person_check",
       "old_lifeline_1-800-273-8255(on_page_or_fixed)"
      ]
     },
@@ -169534,7 +169527,7 @@
      "hours": null,
      "url": "https://mankato.mnsu.edu/university-life/health-and-safety/counseling-center/counseling-center-resources-and-referrals/counseling-center-crisis-resources/",
      "source_url": "https://mankato.mnsu.edu/university-life/health-and-safety/counseling-center/counseling-center-resources-and-referrals/counseling-center-crisis-resources/",
-     "verification": "auto_scraped_needs_review",
+     "verification": "agent_verified",
      "verified_on": "2026-12-10",
      "category_codes": [
       "ACA",
@@ -169553,7 +169546,6 @@
      ],
      "resource_type": "counseling_center",
      "flags": [
-      "needs_person_check",
       "old_lifeline_1-800-273-8255(on_page_or_fixed)"
      ]
     },
@@ -179137,7 +179129,7 @@
      "hours": null,
      "url": "https://counselingcenter.missouristate.edu/crisisservices.htm",
      "source_url": "https://counselingcenter.missouristate.edu/crisisservices.htm",
-     "verification": "auto_scraped_needs_review",
+     "verification": "agent_verified",
      "verified_on": "2026-12-10",
      "category_codes": [
       "ACA",
@@ -179156,7 +179148,6 @@
      ],
      "resource_type": "counseling_center",
      "flags": [
-      "needs_person_check",
       "old_lifeline_1-800-273-8255(on_page_or_fixed)"
      ]
     },
@@ -179264,7 +179255,7 @@
     }
    ],
    "escalation": {
-    "source": "campus_unverified",
+    "source": "campus_agent_verified",
     "line": "4178365116 press 0",
     "office": "Counseling Center",
     "after_hours_fallback": "988",
@@ -195329,7 +195320,7 @@
      "hours": null,
      "url": "https://students.duke.edu/wellness/caps",
      "source_url": "https://students.duke.edu/wellness/caps",
-     "verification": "auto_scraped_needs_review",
+     "verification": "agent_verified",
      "verified_on": "2026-12-10",
      "category_codes": [
       "ACA",
@@ -195348,7 +195339,6 @@
      ],
      "resource_type": "counseling_center",
      "flags": [
-      "needs_person_check",
       "old_lifeline_1-800-273-8255(on_page_or_fixed)"
      ]
     },
@@ -195456,7 +195446,7 @@
     }
    ],
    "escalation": {
-    "source": "campus_unverified",
+    "source": "campus_agent_verified",
     "line": "9196601000 press 2",
     "office": "Counseling & Psychological Services (CAPS)",
     "after_hours_fallback": "988",
@@ -221611,7 +221601,7 @@
      "hours": null,
      "url": "https://www.csn.edu/node/281",
      "source_url": "https://www.csn.edu/node/281",
-     "verification": "auto_scraped_needs_review",
+     "verification": "agent_verified",
      "verified_on": "2026-12-10",
      "category_codes": [
       "ACA",
@@ -221630,7 +221620,6 @@
      ],
      "resource_type": "counseling_center",
      "flags": [
-      "needs_person_check",
       "old_lifeline_1-800-273-8255(on_page_or_fixed)"
      ]
     },
@@ -225398,7 +225387,7 @@
      "hours": null,
      "url": "https://www.bmcc.cuny.edu/student-affairs/counseling",
      "source_url": "https://www.bmcc.cuny.edu/student-affairs/counseling",
-     "verification": "auto_scraped_needs_review",
+     "verification": "agent_verified",
      "verified_on": "2026-12-10",
      "category_codes": [
       "ACA",
@@ -225417,7 +225406,6 @@
      ],
      "resource_type": "counseling_center",
      "flags": [
-      "needs_person_check",
       "old_lifeline_1-800-273-8255(on_page_or_fixed)"
      ]
     },
@@ -241630,7 +241618,7 @@
      "hours": null,
      "url": "https://www.stjohns.edu/life-st-johns/health-and-wellness/counseling-and-psychological-services",
      "source_url": "https://www.stjohns.edu/life-st-johns/health-and-wellness/counseling-and-psychological-services",
-     "verification": "auto_scraped_needs_review",
+     "verification": "agent_verified",
      "verified_on": "2026-12-10",
      "category_codes": [
       "ACA",
@@ -241649,7 +241637,6 @@
      ],
      "resource_type": "counseling_center",
      "flags": [
-      "needs_person_check",
       "old_lifeline_1-800-273-8255(on_page_or_fixed)"
      ]
     },
@@ -241757,7 +241744,7 @@
     }
    ],
    "escalation": {
-    "source": "campus_unverified",
+    "source": "campus_agent_verified",
     "line": "7189906352",
     "office": "Counseling and Psychological Services (CAPS)",
     "after_hours_fallback": "988",
@@ -241936,7 +241923,7 @@
      "hours": null,
      "url": "https://health.cornell.edu/services/mental-health-care",
      "source_url": "https://health.cornell.edu/services/mental-health-care",
-     "verification": "auto_scraped_needs_review",
+     "verification": "agent_verified",
      "verified_on": "2026-12-10",
      "category_codes": [
       "ACA",
@@ -241955,7 +241942,6 @@
      ],
      "resource_type": "counseling_center",
      "flags": [
-      "needs_person_check",
       "old_lifeline_1-800-273-8255(on_page_or_fixed)"
      ]
     },
@@ -242063,7 +242049,7 @@
     }
    ],
    "escalation": {
-    "source": "campus_unverified",
+    "source": "campus_agent_verified",
     "line": "6072555155",
     "office": "Counseling & Psychological Services (CAPS) at Cornell Health",
     "after_hours_fallback": "988",
@@ -248813,7 +248799,7 @@
      "hours": null,
      "url": "https://www.tri-c.edu/counseling-center/personal-counseling.html",
      "source_url": "https://www.tri-c.edu/counseling-center/personal-counseling.html",
-     "verification": "auto_scraped_needs_review",
+     "verification": "agent_verified",
      "verified_on": "2026-12-10",
      "category_codes": [
       "ACA",
@@ -248832,7 +248818,6 @@
      ],
      "resource_type": "counseling_center",
      "flags": [
-      "needs_person_check",
       "old_lifeline_1-800-273-8255(on_page_or_fixed)"
      ]
     },
@@ -260798,7 +260783,7 @@
      "hours": null,
      "url": "https://www.pcc.edu/counseling/appointment/",
      "source_url": "https://www.pcc.edu/counseling/appointment/",
-     "verification": "auto_scraped_needs_review",
+     "verification": "agent_verified",
      "verified_on": "2026-12-10",
      "category_codes": [
       "ACA",
@@ -260817,7 +260802,6 @@
      ],
      "resource_type": "counseling_center",
      "flags": [
-      "needs_person_check",
       "old_lifeline_1-800-273-8255(on_page_or_fixed)"
      ]
     },
@@ -302485,7 +302469,7 @@
      "hours": null,
      "url": "https://wellness.etsu.edu/students/counseling/emergencies.php",
      "source_url": "https://wellness.etsu.edu/students/counseling/emergencies.php",
-     "verification": "auto_scraped_needs_review",
+     "verification": "agent_verified",
      "verified_on": "2026-12-10",
      "category_codes": [
       "ACA",
@@ -302504,7 +302488,6 @@
      ],
      "resource_type": "counseling_center",
      "flags": [
-      "needs_person_check",
       "old_lifeline_1-800-273-8255(on_page_or_fixed)"
      ]
     },
@@ -302612,7 +302595,7 @@
     }
    ],
    "escalation": {
-    "source": "campus_unverified",
+    "source": "campus_agent_verified",
     "line": "4234394841 press 2",
     "office": "The Counseling Center",
     "after_hours_fallback": "988",
@@ -325491,7 +325474,7 @@
      "hours": null,
      "url": "https://www.collin.edu/studentresources/counseling/index.html",
      "source_url": "https://www.collin.edu/studentresources/counseling/index.html",
-     "verification": "auto_scraped_needs_review",
+     "verification": "agent_verified",
      "verified_on": "2026-12-10",
      "category_codes": [
       "ACA",
@@ -325510,7 +325493,6 @@
      ],
      "resource_type": "counseling_center",
      "flags": [
-      "needs_person_check",
       "old_lifeline_1-800-273-8255(on_page_or_fixed)"
      ]
     },
@@ -329045,7 +329027,7 @@
      "hours": null,
      "url": "https://www.weber.edu/counselingcenter/crisis.html",
      "source_url": "https://www.weber.edu/counselingcenter/crisis.html",
-     "verification": "auto_scraped_needs_review",
+     "verification": "agent_verified",
      "verified_on": "2026-12-10",
      "category_codes": [
       "ACA",
@@ -329064,7 +329046,6 @@
      ],
      "resource_type": "counseling_center",
      "flags": [
-      "needs_person_check",
       "old_lifeline_1-800-273-8255(on_page_or_fixed)"
      ]
     },
@@ -342732,7 +342713,7 @@
      "hours": null,
      "url": "https://cougarhealth.wsu.edu/individual-counseling",
      "source_url": "https://cougarhealth.wsu.edu/individual-counseling",
-     "verification": "auto_scraped_needs_review",
+     "verification": "agent_verified",
      "verified_on": "2026-12-10",
      "category_codes": [
       "ACA",
@@ -342751,7 +342732,6 @@
      ],
      "resource_type": "counseling_center",
      "flags": [
-      "needs_person_check",
       "old_lifeline_1-800-273-8255(on_page_or_fixed)"
      ]
     },
@@ -342859,7 +342839,7 @@
     }
    ],
    "escalation": {
-    "source": "campus_unverified",
+    "source": "campus_agent_verified",
     "line": "5093352159",
     "office": "Cougar Health Services, Counseling and Psychological Services (CAPS)",
     "after_hours_fallback": "988",
