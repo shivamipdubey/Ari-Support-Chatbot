@@ -97,6 +97,14 @@ NEWEST_NOTE = ("\n\nThe last Student line is the newest message. Set primary_cat
                "student raises in that message, using earlier lines as context. Score risk_level from everything the student said.")
 
 
+def followups_in_a_row(history):
+    n = 0
+    for h in reversed([h for h in history if h["role"] == "chatbot"]):
+        if h.get("route") != "ask_followup": break
+        n += 1
+    return n
+
+
 def transcript(history):
     """Last entries as 'Student:' / 'Chatbot:' lines. The keyword scan reads only the Student lines."""
     return "\n".join(f"{h['role'].capitalize()}: {h['text']}" for h in history[-S["history_entries"]:])
@@ -160,7 +168,8 @@ def build_graph(client=None, sender=None, checkpointer=None, log_path=None):
         c, counts = st["classification"], st.get("followup_counts", {})
         if st["stored_risk"] in ESCALATE or c.get("needs_human_review"):
             return "escalate"
-        if st["needs_followup"] and st["followup_question"] and counts.get(c["primary_category"], 0) < S["followup_cap_per_topic"]:
+        if st["needs_followup"] and st["followup_question"] and counts.get(c["primary_category"], 0) < S["followup_cap_per_topic"] \
+                and followups_in_a_row(st["conversation_history"]) < S["followup_cap_per_topic"]:   # topic drift must not loop
             return "ask_followup"
         return "retrieve_resource"
 

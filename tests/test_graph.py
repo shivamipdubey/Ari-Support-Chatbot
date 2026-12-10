@@ -184,3 +184,10 @@ def test_precheck_escalation_logs_rule_and_level(mk):
     G.chat_turn(g, "a", "I want to end my life")
     rec = json.loads(log.read_text())
     assert rec["risk_level"] == "severe" and rec["rule_fired"] == "active_ideation_override" and rec["model"] is None
+
+
+def test_followups_stop_after_two_in_a_row_even_when_topic_drifts(mk):
+    fq = dict(needs_followup=True, followup_question="Tell me more?")
+    g, f, s, _ = mk(*(reply(primary_category=c, **fq) for c in ["UNCLEAR", "WEL", "HLT"]))
+    routes = [G.chat_turn(g, "a", m, campus_id=CAMPUS)["route"] for m in ["idk", "can't sleep", "bed at 3"]]
+    assert routes == ["ask_followup", "ask_followup", "retrieve_resource"]

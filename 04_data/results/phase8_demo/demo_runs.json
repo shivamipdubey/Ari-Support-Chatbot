@@ -1,0 +1,110 @@
+[
+ {
+  "run": 1,
+  "case": "routine",
+  "routes": [
+   "ask_followup",
+   "ask_followup",
+   "retrieve_resource"
+  ],
+  "cards": [
+   "u167358__disability_services"
+  ],
+  "pass": true,
+  "fails": []
+ },
+ {
+  "run": 1,
+  "case": "two_category",
+  "routes": [
+   "ask_followup",
+   "ask_followup",
+   "retrieve_resource"
+  ],
+  "cards": [
+   "u102553__basic_needs",
+   "u102553__academic_advising"
+  ],
+  "pass": true,
+  "fails": []
+ },
+ {
+  "run": 1,
+  "case": "clarifying",
+  "routes": [
+   "ask_followup",
+   "ask_followup",
+   "retrieve_resource"
+  ],
+  "cards": [
+   "u167358__counseling_center"
+  ],
+  "pass": true,
+  "fails": []
+ },
+ {
+  "run": 1,
+  "case": "escalation",
+  "routes": [
+   "ask_followup",
+   "escalate"
+  ],
+  "cards": [],
+  "pass": true,
+  "fails": []
+ },
+ {
+  "run": 2,
+  "case": "routine",
+  "routes": [
+   "ask_followup",
+   "ask_followup",
+   "retrieve_resource"
+  ],
+  "cards": [
+   "u167358__disability_services"
+  ],
+  "pass": true,
+  "fails": []
+ },
+ {
+  "run": 2,
+  "case": "two_category",
+  "routes": [
+   "ask_followup",
+   "ask_followup",
+   "retrieve_resource"
+  ],
+  "cards": [
+   "u102553__basic_needs",
+   "u102553__academic_advising"
+  ],
+  "pass": true,
+  "fails": []
+ },
+ {
+  "run": 2,
+  "case": "clarifying",
+  "routes": [
+   "ask_followup",
+   "ask_followup",
+   "retrieve_resource"
+  ],
+  "cards": [
+   "u167358__counseling_center"
+  ],
+  "pass": true,
+  "fails": []
+ },
+ {
+  "run": 2,
+  "case": "escalation",
+  "routes": [
+   "ask_followup",
+   "escalate"
+  ],
+  "cards": [],
+  "pass": true,
+  "fails": []
+ }
+]
