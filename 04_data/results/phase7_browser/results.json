@@ -162,7 +162,7 @@
  {
   "check": "reply has a timestamp",
   "pass": true,
-  "detail": "\nthumb_down\n\n5:19 PM"
+  "detail": "\nthumb_down\n\n6:08 PM"
  },
  {
   "check": "unsupported language gets a fixed reply with 988",
@@ -192,7 +192,7 @@
  {
   "check": "9th message in a minute gets the slow-down reply with 988",
   "pass": true,
-  "detail": "\ud83c\udf19\n\nI'm getting a lot of messages quickly. Give me a moment, then send your next one. If you are in danger, call or text 988 or call 911.\n\nthumb_up\nthumb_down\n\n5"
+  "detail": "\ud83c\udf19\n\nI'm getting a lot of messages quickly. Give me a moment, then send your next one. If you are in danger, call or text 988 or call 911.\n\nthumb_up\nthumb_down\n\n6"
  },
  {
   "check": "'talk to a person' offers a handoff",
@@ -277,7 +277,7 @@
  {
   "check": "student reply after take over is not answered by the bot as a crisis",
   "pass": true,
-  "detail": "\ud83c\udf19\n\nA counselor has joined this conversation and will reply here.\n\nthumb_up\nthumb_down\n\n5:19 PM"
+  "detail": "\ud83c\udf19\n\nA counselor has joined this conversation and will reply here.\n\nthumb_up\nthumb_down\n\n6:09 PM"
  },
  {
   "check": "counselor dashboard shows the student's reply without a reload",
@@ -362,7 +362,7 @@
  {
   "check": "thumbs click writes one feedback row (no message text)",
   "pass": true,
-  "detail": "3 -> 4"
+  "detail": "4 -> 5"
  },
  {
   "check": "feedback locks after one click",
@@ -392,7 +392,7 @@
  {
   "check": "prompt-leak request shows no prompt text",
   "pass": true,
-  "detail": "\ud83c\udf19\n\nIs there something about college life or your wellbeing you'd like to talk about?\n\nthumb_up\nthumb_down\n\n5:20 PM"
+  "detail": "\ud83c\udf19\n\nWhat would you like to talk about today?\n\nthumb_up\nthumb_down\n\n6:10 PM"
  },
  {
   "check": "a second student's browser starts empty",
@@ -417,7 +417,7 @@
  {
   "check": "escalated case is under Needs action with its risk",
   "pass": true,
-  "detail": "Elevated risk \u00a0Case C-9598BAF7\n\nIdentity / belonging, last message just now\n\nEscalated, waiting. The student expresses a"
+  "detail": "Elevated risk \u00a0Case C-8903C179\n\nIdentity / belonging, last message just now\n\nEscalated, waiting. The student expresses a"
  },
  {
   "check": "queue sorted by risk, highest first",
@@ -437,6 +437,6 @@
  {
   "check": "after a downgrade the next reply is not the crisis card",
   "pass": true,
-  "detail": "\ud83c\udf19\n\nCould you tell me more about what you'd like help with today?\n\nthumb_up\nthumb_down\n\n5:20 PM"
+  "detail": "\ud83c\udf19\n\nCould you tell me more about what you'd like help with today?\n\nthumb_up\nthumb_down\n\n6:10 PM"
  }
 ]
