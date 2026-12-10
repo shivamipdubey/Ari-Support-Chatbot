@@ -1,0 +1,4 @@
+#!/bin/sh
+# Regression rule (Phase 6): block a push when any phase gate or the eval harness fails.
+# Enable once per clone: git config core.hooksPath .githooks   (bypass in an emergency: git push --no-verify)
+.venv/bin/python -m eval.check_all --model --harness || { echo "Regression rule failed: push blocked."; exit 1; }

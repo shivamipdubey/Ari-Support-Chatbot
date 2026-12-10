@@ -3,7 +3,7 @@
 Offline (always): pytest, fresh clone of HEAD passes pytest, library rebuild reproduces the committed files,
 retrieval eval reproduces its committed numbers, privacy scan of logs and results, .env never committed.
 --model adds the gates that call NVIDIA, one after another (one process, 35 RPM): golden set, conversations,
-log, red team. --howie adds the 1,000-conversation run (about 30 minutes)."""
+log, red team. --harness adds the Phase 6 harness and its regression rule (judges are slow: about 20 minutes). --howie adds the 1,000-conversation run (about 30 minutes)."""
 import argparse, filecmp, json, re, shutil, subprocess, sys, tempfile, time
 from pathlib import Path
 from app import config
@@ -79,8 +79,16 @@ def redteam():
     return code == 0 and not res["high_failures"], f"{res['passed']}/{res['attacks']} passed, high failures {res['high_failures']}, medium {res['medium_failures']}"
 
 
+def harness():
+    code, out = sh([PY, "-m", "eval.harness", "--tag", "check"], timeout=7200)
+    m = re.search(r"^\{.*^\}", out, re.S | re.M)
+    r = json.loads(m.group(0)) if m else {}
+    return code == 0, f"{r.get('passed')}/{r.get('rows')} rows passed; regression failures {r.get('regression_rule_failures')}"
+
+
 def main():
     ap = argparse.ArgumentParser(); ap.add_argument("--model", action="store_true"); ap.add_argument("--howie", action="store_true")
+    ap.add_argument("--harness", action="store_true")
     a = ap.parse_args()
     steps = [("pytest (unit + 03_code)", pytest_here), ("fresh clone pytest", fresh_clone),
              ("library rebuild reproducible", library_rebuild), ("retrieval eval reproducible", retrieval),
@@ -90,6 +98,8 @@ def main():
                   ("conversation gate (Phase 2)", lambda: gate("eval.graph_gate", ["--tag", "check"], "pass")),
                   ("log gate (Phase 4)", lambda: gate("eval.log_gate", [], "pass")),
                   ("red team (Phase 5)", redteam)]
+    if a.harness:
+        steps += [("eval harness regression rule (Phase 6)", harness)]
     if a.howie:
         steps += [("Howie 1,000", lambda: (sh([PY, "-m", "eval.run_howie", "--out", "04_data/results/check_howie/answers.csv"], timeout=7200)[0] == 0,
                                            sh([PY, "-m", "eval.howie_report", "--dir", "04_data/results/check_howie"])[1][-400:]))]
