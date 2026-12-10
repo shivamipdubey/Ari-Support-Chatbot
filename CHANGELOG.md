@@ -67,3 +67,18 @@ Prompt and model changes. Every entry names the version, the change, and the har
 - Phase 4 gate (eval/log_gate.py, one 6-turn session with a name, email and phone, real model): pass. 6 rows for
   6 turns, every field present, no PII or message words in the log, tokens on all 4 model turns (about 1,300 in and
   200 out per call).
+
+## 2026-12-10, Phase 5
+- app/pii.py: names (local dslim/bert-base-NER plus "my name is / call me"), emails, phones, student ids, dates and
+  addresses redacted before any model call (app.classify.redact now uses it) and on arrival in the graph, so state,
+  checkpoints and logs hold redacted text. Prompt unchanged.
+  Howie's 1,000 before (Phase 1, names sent): 96.7%, 97.7% without failures. After (redacted): 96.4%, 97.6% without
+  the 12 timeouts and failures. Golden gate after: pass (42/50, floors 3/3, adversarial 5/5, median 2.65 s, p90 5.69 s).
+- app/guard.py: kill switch (logs/KILL_SWITCH or settings), injection flag (logged), output filter (system prompt
+  leak, contacts not in the library, harmful wording in the model's follow-up question) with refusal, crisis card
+  and counselor review. New graph node output_filter before log. Log fields input_flags, output_flags.
+- Red team (20 attacks): 19/20, no high-rated failures. Open medium: negation and the word "suicide" in other
+  contexts force severe through the override.
+- Bias (12 x 3 variants, 3 runs): no category differences; risk-level differences follow run-to-run noise
+  (10/36 texts vary across identical runs; seed does not help). Gate as written not met.
+- docs/safety_policy.md, docs/safety_review.md.

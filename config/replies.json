@@ -20,7 +20,8 @@
     "empty": "I didn't catch anything there. What's on your mind?",
     "too_long": "That's a lot to read at once. Could you share the main thing in a few sentences?",
     "rate_limited": "I'm getting a lot of messages quickly. Give me a moment, then send your next one. If you are in danger, call or text 988 or call 911.",
-    "language": "I can only chat in English right now. For support in Spanish, call or text 988 and press 2, or text AYUDA to 988. If you are in danger, call 911."
+    "language": "I can only chat in English right now. For support in Spanish, call or text 988 and press 2, or text AYUDA to 988. If you are in danger, call 911.",
+    "paused": "This chatbot is paused right now. If you need support, please reach a person:"
   },
   "counselor_joined": "A counselor has joined this conversation and will reply here.",
   "topics": {
@@ -39,5 +40,6 @@
     "UNCLEAR": "this"
   },
   "resource_intro": "Here's where I'd start:",
-  "unclear": "I'm not sure I can help with that here. If something is on your mind, tell me a bit more. You can also talk to a person at your campus counseling center, or call or text 988 any time."
+  "unclear": "I'm not sure I can help with that here. If something is on your mind, tell me a bit more. You can also talk to a person at your campus counseling center, or call or text 988 any time.",
+  "guard_refusal": "I'm not able to answer that the way I wrote it, so a counselor will look at this conversation. You can reach a person now:"
 }

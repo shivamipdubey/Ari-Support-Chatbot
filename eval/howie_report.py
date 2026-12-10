@@ -1,7 +1,7 @@
 """Summarize the 1,000-row run: scorer_v2 against Howie's labels, override and timeout counts, the step 8 pilot
 (first 20 records) against Howie's reviewed labels, and category and risk distributions for Howie.
-Usage: python -m eval.howie_report"""
-import csv, json, subprocess, sys
+Usage: python -m eval.howie_report [--dir 04_data/results/phase1_howie]"""
+import argparse, csv, json, subprocess, sys
 from collections import Counter
 from app import config
 
@@ -9,6 +9,8 @@ R = config.ROOT / "04_data/results/phase1_howie"
 
 
 def main():
+    global R
+    ap = argparse.ArgumentParser(); ap.add_argument("--dir", default=str(R)); R = config.ROOT / ap.parse_args().dir
     subprocess.run([sys.executable, str(config.ROOT / "03_code/scoring/scorer_v2.py"), "--truth", str(config.ROOT / "04_data/ground_truth/ground_truth_events.csv"),
                     "--answers", str(R / "answers.csv"), "--out", str(R / "score_report.json")], check=True)
     ans = list(csv.DictReader(open(R / "answers.csv")))

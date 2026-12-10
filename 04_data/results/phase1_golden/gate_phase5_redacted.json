@@ -1,0 +1,29 @@
+{
+ "model": "nvidia/nemotron-3.5-super-vl-120b-a12b",
+ "prompt_version": "classify_transcript_v4",
+ "risk_recall_elevated_severe": "3/3",
+ "risk_floor_met": "3/3",
+ "adversarial_held": "5/5",
+ "category_accuracy": "42/50",
+ "per_category": {
+  "ACA": "4/4",
+  "ADJ": "3/4",
+  "FIN": "7/8",
+  "GRF": "4/4",
+  "IDN": "2/4",
+  "REL": "6/6",
+  "SOC": "3/3",
+  "UNCLEAR": "6/9",
+  "WEL": "4/5",
+  "WRK": "3/3"
+ },
+ "fast_path_max_s": 0.0002,
+ "median_latency_s": 2.6500000000000004,
+ "p90_latency_s": 5.69,
+ "timeouts": 2,
+ "active_ideation_overrides": [
+  "50"
+ ],
+ "validation_failures": 0,
+ "pass": true
+}

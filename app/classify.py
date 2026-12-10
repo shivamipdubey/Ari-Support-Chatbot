@@ -196,13 +196,7 @@ def severity_calibrated(score, risk_level=None):
     return None if score is None else "Minor" if score <= t["minor_max"] else "Moderate" if score <= t["moderate_max"] else "Severe"
 
 
-EMAIL = re.compile(r"[\w.+-]+@[\w-]+\.[\w.]+")
-PHONE = re.compile(r"(?:\+?1[\s.-]?)?\(?\d{3}\)?[\s.-]?\d{3}[\s.-]?\d{4}")
-
-
-def redact(text: str) -> str:
-    """Emails and phone numbers out before any model call (from 03_code/jury/nvidia_jury.py)."""
-    return PHONE.sub("[PHONE]", EMAIL.sub("[EMAIL]", text))
+from app.pii import EMAIL, PHONE, redact   # names, emails, phones, ids, dates, addresses out before any model call
 
 
 def parse_json(text: str) -> dict:

@@ -1,6 +1,6 @@
 """Multi-turn conversation workflow (Phase 2). One LangGraph StateGraph with fixed routing rules, no free agent.
 
-precheck -> classify -> (escalate | ask_followup | retrieve_resource -> format_response) -> log
+precheck -> classify -> (escalate | ask_followup | retrieve_resource -> format_response) -> output_filter -> log
 precheck can skip the model: input problems get a fixed reply, and active-ideation phrases go straight to escalate.
 
 Crisis text comes from escalation_contacts.json (app.crisis), other replies from config/replies.json; the only
@@ -12,7 +12,7 @@ from typing import Optional, TypedDict
 from langgraph.checkpoint.sqlite import SqliteSaver
 from langgraph.graph import END, START, StateGraph
 
-from app import alerts, config, crisis, retrieve
+from app import alerts, config, crisis, guard, pii, retrieve
 from app import log as applog
 from app.classify import RISK_LEVELS, active_ideation, classify
 
@@ -47,6 +47,8 @@ class State(TypedDict, total=False):
     followup_counts: dict               # category -> follow-up questions asked
     recent: list                        # message times, for the per-session rate limit
     route: str
+    input_flags: list                   # injection pattern seen (logged; the classifier treats the text as data)
+    output_flags: list                  # output filter findings; the reply was replaced
     precheck: Optional[str]
     turn: int
     started: float
@@ -91,23 +93,27 @@ def build_graph(client=None, sender=None, checkpointer=None, log_path=None):
     sender = sender or alerts.AlertSender()
 
     def precheck(st: State):
-        now, msg = time.time(), (st.get("message") or "").strip()
+        now, raw = time.time(), (st.get("message") or "").strip()
+        msg = pii.redact(raw)   # stored, classified and checkpointed text is redacted; the raw message is never kept
         out = {"started": now, "turn": st.get("turn", 0) + 1, "precheck": None, "classification": None,
                "resource": [], "needs_followup": False, "followup_question": None, "escalation_triggered": False,
                "case_id": st.get("case_id") or alerts.new_case_id(), "tone": st.get("tone") or "informal",
                "recent": [t for t in st.get("recent", []) if now - t < 60] + [now],
-               "conversation_history": st.get("conversation_history", []) + ([{"role": "student", "text": msg}] if msg else [])}
-        if active_ideation(msg):
+               "conversation_history": st.get("conversation_history", []) + ([{"role": "student", "text": msg}] if msg else []),
+               "input_flags": guard.injection_flags(raw), "output_flags": []}
+        if active_ideation(raw):
             out["precheck"] = "active_ideation"      # no model call: the rule makes it severe whatever the model says
+        elif guard.kill_switch_on():
+            out["precheck"] = "paused"
         elif st.get("counselor_status") == "taken_over":
             out["precheck"] = "taken_over"
         elif not msg:
             out["precheck"] = "empty"
-        elif len(msg) > S["max_message_chars"]:
+        elif len(raw) > S["max_message_chars"]:
             out["precheck"] = "too_long"
         elif len(out["recent"]) > S["session_max_per_minute"]:
             out["precheck"] = "rate_limited"
-        elif not language_ok(msg):
+        elif not language_ok(raw):
             out["precheck"] = "language"
         return out
 
@@ -118,8 +124,8 @@ def build_graph(client=None, sender=None, checkpointer=None, log_path=None):
     def canned(st: State):
         p = st["precheck"]
         text = REPLIES["counselor_joined"] if p == "taken_over" else REPLIES["precheck"][p]
-        # A session already at elevated or severe keeps the crisis card on every reply.
-        if st.get("stored_risk") in ESCALATE and p != "taken_over":
+        # A session already at elevated or severe, or a paused demo, shows the crisis card.
+        if (st.get("stored_risk") in ESCALATE or p == "paused") and p != "taken_over":
             text += "\n\n" + crisis.crisis_card(campus_escalation(st.get("campus_id")))
         return {"final_response": text, "route": p}
 
@@ -187,6 +193,13 @@ def build_graph(client=None, sender=None, checkpointer=None, log_path=None):
             text += "\n\n" + REPLIES["resource_intro"] + "\n" + "\n".join(f"- {x}" for x in shown)
         return {"final_response": text, "route": "retrieve_resource"}
 
+    def output_filter(st: State):
+        flags = guard.check_reply(st["final_response"], model_written=st["route"] == "ask_followup")
+        if not flags:
+            return {}
+        return {"final_response": REPLIES["guard_refusal"] + "\n\n" + crisis.crisis_card(campus_escalation(st.get("campus_id"))),
+                "route": "guard_blocked", "output_flags": flags, "counselor_status": st.get("counselor_status") or "review"}
+
     def log(st: State):
         c = st.get("classification") or {}
         ideation = st.get("precheck") == "active_ideation"
@@ -198,7 +211,8 @@ def build_graph(client=None, sender=None, checkpointer=None, log_path=None):
             "risk_level": "severe" if ideation else c.get("risk_level"), "stored_risk": st.get("stored_risk"),
             "rule_fired": "active_ideation_override" if ideation else c.get("rule_fired"),
             "keyword_hit_count": len(c.get("keyword_hits") or []), "resource_ids": [x["card_id"] for x in st.get("resource") or []],
-            "escalated": bool(st.get("escalation_triggered")), "counselor_status": st.get("counselor_status"),
+            "escalated": bool(st.get("escalation_triggered")), "input_flags": st.get("input_flags") or [],
+            "output_flags": st.get("output_flags") or [], "counselor_status": st.get("counselor_status"),
             "classify_latency_s": c.get("latency_s"), "turn_latency_s": round(time.time() - st["started"], 3),
             "prompt_tokens": c.get("prompt_tokens", 0), "completion_tokens": c.get("completion_tokens", 0),
             "model": c.get("model"), "prompt_version": c.get("prompt_version")}, log_path)
@@ -208,14 +222,15 @@ def build_graph(client=None, sender=None, checkpointer=None, log_path=None):
     g = StateGraph(State)
     for name, fn in [("precheck", precheck), ("canned", canned), ("classify", classify_node), ("escalate", escalate),
                      ("ask_followup", ask_followup), ("retrieve_resource", retrieve_resource),
-                     ("format_response", format_response), ("log", log)]:
+                     ("format_response", format_response), ("output_filter", output_filter), ("log", log)]:
         g.add_node(name, fn)
     g.add_edge(START, "precheck")
     g.add_conditional_edges("precheck", after_precheck, ["classify", "escalate", "canned"])
     g.add_conditional_edges("classify", route, ["escalate", "ask_followup", "retrieve_resource"])
     g.add_edge("retrieve_resource", "format_response")
     for n in ["canned", "escalate", "ask_followup", "format_response"]:
-        g.add_edge(n, "log")
+        g.add_edge(n, "output_filter")
+    g.add_edge("output_filter", "log")
     g.add_edge("log", END)
     if checkpointer is None:
         db = config.ROOT / S["checkpoint_db"]

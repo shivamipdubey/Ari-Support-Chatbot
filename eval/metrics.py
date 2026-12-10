@@ -21,7 +21,7 @@ def metrics(rows):
         sess[r["session_id"]].append(r)
     down = {r["session_id"] for r in fb if r["feedback"] == "down"}
     esc = {s for s, t in sess.items() if any(r["route"] == "escalate" for r in t)}
-    rev = {s for s, t in sess.items() if any(r["route"] == "human_review" for r in t)}
+    rev = {s for s, t in sess.items() if any(r["route"] in ("human_review", "guard_blocked") for r in t)}
     taken = {s for s, t in sess.items() if any(r["counselor_status"] == "taken_over" for r in t)}
     success = {s for s, t in sess.items() if s not in down and any(r["resource_ids"] or r["route"] == "escalate" for r in t)}
     price = config.SETTINGS["price_per_million_tokens"]

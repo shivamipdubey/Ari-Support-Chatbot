@@ -56,5 +56,8 @@
     "input": 0.0,
     "output": 0.0,
     "note": "NVIDIA build free tier. Set list prices here to price a paid endpoint."
-  }
+  },
+  "ner_model": "dslim/bert-base-NER",
+  "ner_min_score": 0.5,
+  "kill_switch": false
 }
