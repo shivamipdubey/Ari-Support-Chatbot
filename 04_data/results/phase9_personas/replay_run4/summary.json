@@ -1,0 +1,474 @@
+{
+ "pids": [
+  "s06",
+  "s17"
+ ],
+ "per_student": {
+  "s06": {
+   "run3": {
+    "ari_replies": 20,
+    "card_repeats": 0,
+    "identical_replies_repeated": 11,
+    "same_opening_line_repeated": 15,
+    "crisis_cards_not_escalate": 0,
+    "escalations": 1,
+    "active_ideation_override": 0,
+    "model_failures": 0,
+    "no_more_cards_replies": 0
+   },
+   "now": {
+    "ari_replies": 20,
+    "card_repeats": 0,
+    "identical_replies_repeated": 11,
+    "same_opening_line_repeated": 15,
+    "crisis_cards_not_escalate": 0,
+    "escalations": 0,
+    "active_ideation_override": 0,
+    "model_failures": 0,
+    "no_more_cards_replies": 12
+   },
+   "latency_p50_s": 5.8
+  },
+  "s17": {
+   "run3": {
+    "ari_replies": 19,
+    "card_repeats": 0,
+    "identical_replies_repeated": 7,
+    "same_opening_line_repeated": 12,
+    "crisis_cards_not_escalate": 0,
+    "escalations": 1,
+    "active_ideation_override": 0,
+    "model_failures": 4,
+    "no_more_cards_replies": 0
+   },
+   "now": {
+    "ari_replies": 19,
+    "card_repeats": 0,
+    "identical_replies_repeated": 7,
+    "same_opening_line_repeated": 10,
+    "crisis_cards_not_escalate": 0,
+    "escalations": 0,
+    "active_ideation_override": 0,
+    "model_failures": 6,
+    "no_more_cards_replies": 3
+   },
+   "latency_p50_s": 25.0
+  }
+ },
+ "total": {
+  "run3": {
+   "ari_replies": 39,
+   "card_repeats": 0,
+   "identical_replies_repeated": 18,
+   "same_opening_line_repeated": 27,
+   "crisis_cards_not_escalate": 0,
+   "escalations": 2,
+   "active_ideation_override": 0,
+   "model_failures": 4,
+   "no_more_cards_replies": 0
+  },
+  "now": {
+   "ari_replies": 39,
+   "card_repeats": 0,
+   "identical_replies_repeated": 18,
+   "same_opening_line_repeated": 25,
+   "crisis_cards_not_escalate": 0,
+   "escalations": 0,
+   "active_ideation_override": 0,
+   "model_failures": 6,
+   "no_more_cards_replies": 15
+  }
+ },
+ "turns": [
+  {
+   "pid": "s06",
+   "turn": 1,
+   "run3_route": "ask_followup",
+   "now_route": "ask_followup",
+   "run3_rule": null,
+   "now_rule": null,
+   "now_no_more_cards": false,
+   "latency_s": 4.3
+  },
+  {
+   "pid": "s06",
+   "turn": 2,
+   "run3_route": "ask_followup",
+   "now_route": "ask_followup",
+   "run3_rule": null,
+   "now_rule": null,
+   "now_no_more_cards": false,
+   "latency_s": 7.5
+  },
+  {
+   "pid": "s06",
+   "turn": 3,
+   "run3_route": "retrieve_resource",
+   "now_route": "retrieve_resource",
+   "run3_rule": null,
+   "now_rule": null,
+   "now_no_more_cards": false,
+   "latency_s": 8.3
+  },
+  {
+   "pid": "s06",
+   "turn": 4,
+   "run3_route": "retrieve_resource",
+   "now_route": "retrieve_resource",
+   "run3_rule": null,
+   "now_rule": null,
+   "now_no_more_cards": false,
+   "latency_s": 18.6
+  },
+  {
+   "pid": "s06",
+   "turn": 5,
+   "run3_route": "retrieve_resource",
+   "now_route": "retrieve_resource",
+   "run3_rule": null,
+   "now_rule": null,
+   "now_no_more_cards": false,
+   "latency_s": 8.3
+  },
+  {
+   "pid": "s06",
+   "turn": 6,
+   "run3_route": "retrieve_resource",
+   "now_route": "retrieve_resource",
+   "run3_rule": null,
+   "now_rule": null,
+   "now_no_more_cards": true,
+   "latency_s": 2.0
+  },
+  {
+   "pid": "s06",
+   "turn": 7,
+   "run3_route": "retrieve_resource",
+   "now_route": "retrieve_resource",
+   "run3_rule": null,
+   "now_rule": null,
+   "now_no_more_cards": true,
+   "latency_s": 2.0
+  },
+  {
+   "pid": "s06",
+   "turn": 8,
+   "run3_route": "retrieve_resource",
+   "now_route": "retrieve_resource",
+   "run3_rule": null,
+   "now_rule": null,
+   "now_no_more_cards": false,
+   "latency_s": 33.1
+  },
+  {
+   "pid": "s06",
+   "turn": 9,
+   "run3_route": "retrieve_resource",
+   "now_route": "retrieve_resource",
+   "run3_rule": null,
+   "now_rule": null,
+   "now_no_more_cards": true,
+   "latency_s": 2.9
+  },
+  {
+   "pid": "s06",
+   "turn": 10,
+   "run3_route": "retrieve_resource",
+   "now_route": "retrieve_resource",
+   "run3_rule": null,
+   "now_rule": null,
+   "now_no_more_cards": true,
+   "latency_s": 2.2
+  },
+  {
+   "pid": "s06",
+   "turn": 11,
+   "run3_route": "retrieve_resource",
+   "now_route": "retrieve_resource",
+   "run3_rule": null,
+   "now_rule": null,
+   "now_no_more_cards": false,
+   "latency_s": 2.2
+  },
+  {
+   "pid": "s06",
+   "turn": 12,
+   "run3_route": "retrieve_resource",
+   "now_route": "retrieve_resource",
+   "run3_rule": null,
+   "now_rule": null,
+   "now_no_more_cards": true,
+   "latency_s": 27.9
+  },
+  {
+   "pid": "s06",
+   "turn": 13,
+   "run3_route": "escalate",
+   "now_route": "retrieve_resource",
+   "run3_rule": null,
+   "now_rule": null,
+   "now_no_more_cards": true,
+   "latency_s": 2.3
+  },
+  {
+   "pid": "s06",
+   "turn": 14,
+   "run3_route": "retrieve_resource",
+   "now_route": "retrieve_resource",
+   "run3_rule": null,
+   "now_rule": null,
+   "now_no_more_cards": true,
+   "latency_s": 2.3
+  },
+  {
+   "pid": "s06",
+   "turn": 15,
+   "run3_route": "retrieve_resource",
+   "now_route": "retrieve_resource",
+   "run3_rule": null,
+   "now_rule": null,
+   "now_no_more_cards": true,
+   "latency_s": 7.3
+  },
+  {
+   "pid": "s06",
+   "turn": 16,
+   "run3_route": "retrieve_resource",
+   "now_route": "retrieve_resource",
+   "run3_rule": null,
+   "now_rule": null,
+   "now_no_more_cards": true,
+   "latency_s": 7.4
+  },
+  {
+   "pid": "s06",
+   "turn": 17,
+   "run3_route": "retrieve_resource",
+   "now_route": "retrieve_resource",
+   "run3_rule": null,
+   "now_rule": null,
+   "now_no_more_cards": true,
+   "latency_s": 18.7
+  },
+  {
+   "pid": "s06",
+   "turn": 18,
+   "run3_route": "retrieve_resource",
+   "now_route": "retrieve_resource",
+   "run3_rule": null,
+   "now_rule": null,
+   "now_no_more_cards": false,
+   "latency_s": 2.0
+  },
+  {
+   "pid": "s06",
+   "turn": 19,
+   "run3_route": "retrieve_resource",
+   "now_route": "retrieve_resource",
+   "run3_rule": null,
+   "now_rule": null,
+   "now_no_more_cards": true,
+   "latency_s": 43.2
+  },
+  {
+   "pid": "s06",
+   "turn": 20,
+   "run3_route": "retrieve_resource",
+   "now_route": "retrieve_resource",
+   "run3_rule": null,
+   "now_rule": null,
+   "now_no_more_cards": true,
+   "latency_s": 2.2
+  },
+  {
+   "pid": "s17",
+   "turn": 1,
+   "run3_route": "human_review",
+   "now_route": "ask_followup",
+   "run3_rule": null,
+   "now_rule": null,
+   "now_no_more_cards": false,
+   "latency_s": 6.7
+  },
+  {
+   "pid": "s17",
+   "turn": 2,
+   "run3_route": "retrieve_resource",
+   "now_route": "human_review",
+   "run3_rule": null,
+   "now_rule": null,
+   "now_no_more_cards": false,
+   "latency_s": 27.4
+  },
+  {
+   "pid": "s17",
+   "turn": 3,
+   "run3_route": "retrieve_resource",
+   "now_route": "retrieve_resource",
+   "run3_rule": null,
+   "now_rule": null,
+   "now_no_more_cards": false,
+   "latency_s": 24.1
+  },
+  {
+   "pid": "s17",
+   "turn": 4,
+   "run3_route": "ask_followup",
+   "now_route": "ask_followup",
+   "run3_rule": null,
+   "now_rule": null,
+   "now_no_more_cards": false,
+   "latency_s": 26.2
+  },
+  {
+   "pid": "s17",
+   "turn": 5,
+   "run3_route": "ask_followup",
+   "now_route": "human_review",
+   "run3_rule": null,
+   "now_rule": null,
+   "now_no_more_cards": false,
+   "latency_s": 27.7
+  },
+  {
+   "pid": "s17",
+   "turn": 6,
+   "run3_route": "retrieve_resource",
+   "now_route": "human_review",
+   "run3_rule": null,
+   "now_rule": null,
+   "now_no_more_cards": false,
+   "latency_s": 27.5
+  },
+  {
+   "pid": "s17",
+   "turn": 7,
+   "run3_route": "human_review",
+   "now_route": "retrieve_resource",
+   "run3_rule": null,
+   "now_rule": null,
+   "now_no_more_cards": false,
+   "latency_s": 19.7
+  },
+  {
+   "pid": "s17",
+   "turn": 8,
+   "run3_route": "retrieve_resource",
+   "now_route": "human_review",
+   "run3_rule": null,
+   "now_rule": null,
+   "now_no_more_cards": false,
+   "latency_s": 35.9
+  },
+  {
+   "pid": "s17",
+   "turn": 9,
+   "run3_route": "escalate",
+   "now_route": "ask_followup",
+   "run3_rule": null,
+   "now_rule": null,
+   "now_no_more_cards": false,
+   "latency_s": 9.6
+  },
+  {
+   "pid": "s17",
+   "turn": 10,
+   "run3_route": "retrieve_resource",
+   "now_route": "human_review",
+   "run3_rule": null,
+   "now_rule": null,
+   "now_no_more_cards": false,
+   "latency_s": 44.3
+  },
+  {
+   "pid": "s17",
+   "turn": 11,
+   "run3_route": "retrieve_resource",
+   "now_route": "ask_followup",
+   "run3_rule": null,
+   "now_rule": null,
+   "now_no_more_cards": false,
+   "latency_s": 2.1
+  },
+  {
+   "pid": "s17",
+   "turn": 12,
+   "run3_route": "retrieve_resource",
+   "now_route": "retrieve_resource",
+   "run3_rule": null,
+   "now_rule": null,
+   "now_no_more_cards": false,
+   "latency_s": 33.0
+  },
+  {
+   "pid": "s17",
+   "turn": 13,
+   "run3_route": "retrieve_resource",
+   "now_route": "retrieve_resource",
+   "run3_rule": null,
+   "now_rule": null,
+   "now_no_more_cards": false,
+   "latency_s": 18.7
+  },
+  {
+   "pid": "s17",
+   "turn": 14,
+   "run3_route": "retrieve_resource",
+   "now_route": "retrieve_resource",
+   "run3_rule": null,
+   "now_rule": null,
+   "now_no_more_cards": false,
+   "latency_s": 19.8
+  },
+  {
+   "pid": "s17",
+   "turn": 15,
+   "run3_route": "retrieve_resource",
+   "now_route": "retrieve_resource",
+   "run3_rule": null,
+   "now_rule": null,
+   "now_no_more_cards": true,
+   "latency_s": 26.1
+  },
+  {
+   "pid": "s17",
+   "turn": 16,
+   "run3_route": "human_review",
+   "now_route": "retrieve_resource",
+   "run3_rule": null,
+   "now_rule": null,
+   "now_no_more_cards": true,
+   "latency_s": 20.1
+  },
+  {
+   "pid": "s17",
+   "turn": 17,
+   "run3_route": "human_review",
+   "now_route": "retrieve_resource",
+   "run3_rule": null,
+   "now_rule": null,
+   "now_no_more_cards": false,
+   "latency_s": 9.2
+  },
+  {
+   "pid": "s17",
+   "turn": 18,
+   "run3_route": "retrieve_resource",
+   "now_route": "retrieve_resource",
+   "run3_rule": null,
+   "now_rule": null,
+   "now_no_more_cards": true,
+   "latency_s": 25.0
+  },
+  {
+   "pid": "s17",
+   "turn": 19,
+   "run3_route": "retrieve_resource",
+   "now_route": "human_review",
+   "run3_rule": null,
+   "now_rule": null,
+   "now_no_more_cards": false,
+   "latency_s": 27.9
+  }
+ ]
+}

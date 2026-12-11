@@ -156,3 +156,5 @@ Prompt and model changes. Every entry names the version, the change, and the har
   limiter: median wait 130 s, model call 2.8 s.
 - pytest 191 pass (179 in tests/, 12 in 03_code/).
 - Red team rerun on the final rc6 code (after the run 3 fixes): 23/23, no high or medium failures.
+- Mini run 4 (eval/persona_replay.py): s06 and s17 run 3 messages replayed on the final code. Negated denials forced to
+  severe 2 -> 0; the "no other office" reply repeats 15 times in 2 chats (identical replies 18 -> 18): still open.
