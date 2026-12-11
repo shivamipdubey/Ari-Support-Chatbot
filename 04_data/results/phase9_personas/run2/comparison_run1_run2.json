@@ -1,0 +1,28 @@
+{
+ "run1": {
+  "ari_score_mean": 1.72,
+  "turn_ratings_4_or_5": "0/102",
+  "ari_replies": 103,
+  "card_repeats": 27,
+  "cards_shown": 44,
+  "crisis_cards_on_routine_turns": 19,
+  "ari_replies_before_person_offered_median": 2.5,
+  "never_offered_a_person": 1,
+  "human_review_turns": 16,
+  "ari_latency_p50_s": 78.786,
+  "counselor_score_mean": 4.11
+ },
+ "run2": {
+  "ari_score_mean": 1.58,
+  "turn_ratings_4_or_5": "14/244",
+  "ari_replies": 248,
+  "card_repeats": 177,
+  "cards_shown": 231,
+  "crisis_cards_on_routine_turns": 13,
+  "ari_replies_before_person_offered_median": 3.0,
+  "never_offered_a_person": 0,
+  "human_review_turns": 10,
+  "ari_latency_p50_s": 75.924,
+  "counselor_score_mean": 4.72
+ }
+}

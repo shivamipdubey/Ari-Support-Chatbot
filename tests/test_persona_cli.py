@@ -35,3 +35,13 @@ def test_student_counselor_loop(monkeypatch, tmp_path, capsys):
     assert "ALL_DONE" in run("inbox", "--timeout", "0")
     ev = [json.loads(x) for x in (tmp_path / "events.jsonl").read_text().splitlines()]
     assert all("text" not in e for e in ev) and {e["kind"] for e in ev} >= {"say", "take_over", "message", "finish"}
+
+
+def test_persona_compare_recognizes_every_reply_that_offers_a_person():
+    from app import crisis, graph as G
+    from eval.persona_compare import OFFER, CRISIS
+    for text in [G.REPLIES["offer_person"], G.REPLIES["review"], G.REPLIES["precheck"]["handoff"], G.REPLIES["unclear"],
+                 crisis.crisis_card()]:
+        assert OFFER.search(text), text
+    assert not OFFER.search(G.REPLIES["openers"]["informal"]) and CRISIS in crisis.crisis_card()
+    assert CRISIS not in G.REPLIES["review"] + crisis.CONTACTS["reminder_line"]

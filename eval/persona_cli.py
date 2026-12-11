@@ -15,7 +15,7 @@ from langgraph.checkpoint.sqlite import SqliteSaver
 
 from app import alerts, config, graph as G
 
-RUN = os.environ.get("PERSONA_RUN", "run2")   # each run keeps its own folder and its own conversations
+RUN = os.environ.get("PERSONA_RUN", "run3")   # each run keeps its own folder and its own conversations
 OUT = config.ROOT / "04_data/results/phase9_personas" / RUN
 PERSONAS = json.loads((config.ROOT / "eval/personas_v1.json").read_text())
 BY_PID = {p["pid"]: p for p in PERSONAS["personas"]}
