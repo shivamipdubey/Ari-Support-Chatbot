@@ -248,6 +248,8 @@ def build_graph(client=None, sender=None, checkpointer=None, log_path=None):
         offer = st.get("wants_person")   # follow-ups unanswered, or every matching card already shown
         if c["primary_category"] == "UNCLEAR" and not cards and not offer:
             parts = [REPLIES["unclear"]]
+        elif offer and not cards:   # run 3: the opener plus the offer, again and again, read as a loop
+            parts = [REPLIES["no_more_cards"]]
         else:
             parts = [REPLIES["openers"][tone].format(topic=REPLIES["topics"][c["primary_category"]])]
             if offer or (not cards and (st.get("campus_id") or st.get("home_city"))):

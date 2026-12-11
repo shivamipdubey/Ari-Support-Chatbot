@@ -368,7 +368,8 @@ def test_a_card_is_never_shown_twice_in_a_session_then_a_person_is_offered(mk):
         assert not set(ids) & set(seen), ids
         seen += ids; outs.append(out)
     last = outs[-1]
-    assert last["resource"] == [] and G.REPLIES["offer_person"] in last["final_response"] and last["wants_person"] is True
+    assert last["resource"] == [] and last["final_response"] == G.REPLIES["no_more_cards"] and last["wants_person"] is True
+    assert "Sounds like" not in last["final_response"]   # run 3: no repeated opener once the cards are used up
 
 
 def test_person_offered_after_the_second_unanswered_followup_even_with_a_help_reply_between(mk):
@@ -386,7 +387,7 @@ def test_unclear_with_no_card_after_two_followups_offers_a_person(mk):
     g, f, s, _ = mk(*[reply(**fq)] * 3)
     outs = [G.chat_turn(g, "a", "idk", campus_id=CAMPUS) for _ in range(3)]
     assert [o["route"] for o in outs] == ["ask_followup", "ask_followup", "retrieve_resource"]
-    assert G.REPLIES["offer_person"] in outs[-1]["final_response"] and outs[-1]["wants_person"] is True
+    assert outs[-1]["final_response"] == G.REPLIES["no_more_cards"] and outs[-1]["wants_person"] is True
 
 
 NDVH, RAINN, FAULT = "1-800-799-7233", "800-656-4673", "What happened is not your fault"

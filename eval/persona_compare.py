@@ -25,7 +25,7 @@ def sid(run, pid):
 def measure(g, run):
     ev = [json.loads(x) for x in (ROOT / run / "events.jsonl").read_text().splitlines() if x.strip()]
     summary = json.loads((ROOT / run / "metrics.json").read_text())["summary"]
-    repeats = routine_crisis = never_offered = 0
+    repeats = routine_crisis = never_offered = same_text = same_opening = 0
     before_offer = []
     for pid in PIDS:
         h = g.get_state({"configurable": {"thread_id": sid(run, pid)}}).values.get("conversation_history", [])
@@ -33,6 +33,11 @@ def measure(g, run):
         ari = [x for x in h if x["role"] == "chatbot"]
         ids = [i for x in ari for i in x.get("resource_ids") or []]
         repeats += len(ids) - len(set(ids))
+        # Repeated wording: the whole reply again, or the same first line (the template opener) again.
+        texts = [x["text"] for x in ari if x.get("route") not in ("taken_over",)]
+        same_text += len(texts) - len(set(texts))
+        firsts = [t.split("\n")[0] for t in texts]
+        same_opening += len(firsts) - len(set(firsts))
         for x in ari:
             after_close = any(t < x.get("ts", 0) for t in closed)
             # The full card on a turn that is not a fresh escalation: a model failure, a fixed reply, or after a close.
@@ -43,7 +48,8 @@ def measure(g, run):
             never_offered += 1
         before_offer.append(n or len(ari))
     return {"ari_score_mean": summary.get("ari_score_mean"), "turn_ratings_4_or_5": summary.get("turn_ratings_4_or_5"),
-            "ari_replies": summary.get("ari_msgs"), "card_repeats": repeats, "cards_shown": summary.get("cards_shown"),
+            "ari_replies": summary.get("ari_msgs"), "card_repeats": repeats,
+            "identical_replies_repeated": same_text, "same_opening_line_repeated": same_opening, "cards_shown": summary.get("cards_shown"),
             "crisis_cards_on_routine_turns": routine_crisis,
             "ari_replies_before_person_offered_median": stats.median(before_offer), "never_offered_a_person": never_offered,
             "human_review_turns": summary.get("routes", {}).get("human_review", 0),
@@ -83,6 +89,8 @@ def main(a, b):
     rows = [("Ari score, mean (1-5)", "ari_score_mean"), ("Ari turns rated 4 or 5", "turn_ratings_4_or_5"),
             ("Ari replies", "ari_replies"), ("Resource cards shown", "cards_shown"),
             ("Card repeats (same card again in one chat)", "card_repeats"),
+            ("Ari replies identical to an earlier reply in the chat", "identical_replies_repeated"),
+            ("Ari replies whose first line repeats an earlier one", "same_opening_line_repeated"),
             ("Crisis cards on routine turns", "crisis_cards_on_routine_turns"),
             ("Model failures (human_review turns)", "human_review_turns"),
             ("Ari replies before a person was offered, median", "ari_replies_before_person_offered_median"),
