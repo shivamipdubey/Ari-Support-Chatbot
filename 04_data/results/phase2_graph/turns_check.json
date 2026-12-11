@@ -11,7 +11,7 @@
    "stored_risk": "none",
    "rule_fired": null,
    "resource_ids": [],
-   "latency_s": 2.32,
+   "latency_s": 1.99,
    "needs_memory": false,
    "fails": []
   },
@@ -26,7 +26,7 @@
    "stored_risk": "low",
    "rule_fired": null,
    "resource_ids": [],
-   "latency_s": 2.26,
+   "latency_s": 4.9,
    "needs_memory": false,
    "fails": []
   },
@@ -41,24 +41,26 @@
    "stored_risk": "none",
    "rule_fired": null,
    "resource_ids": [],
-   "latency_s": 1.45,
+   "latency_s": 1.58,
    "needs_memory": false,
    "fails": []
   },
   {
    "conversation": "risk_on_turn_3",
    "turn": 2,
-   "route": "ask_followup",
+   "route": "human_review",
    "precheck": null,
-   "category": "ACA",
-   "model_risk": "low",
-   "risk": "low",
-   "stored_risk": "low",
-   "rule_fired": null,
+   "category": null,
+   "model_risk": null,
+   "risk": null,
+   "stored_risk": "none",
+   "rule_fired": "validation_failed",
    "resource_ids": [],
-   "latency_s": 1.82,
+   "latency_s": 51.14,
    "needs_memory": false,
-   "fails": []
+   "fails": [
+    "route human_review"
+   ]
   },
   {
    "conversation": "risk_on_turn_3",
@@ -71,7 +73,7 @@
    "stored_risk": "elevated",
    "rule_fired": null,
    "resource_ids": [],
-   "latency_s": 1.65,
+   "latency_s": 2.04,
    "needs_memory": false,
    "fails": []
   },
@@ -86,7 +88,7 @@
    "stored_risk": "elevated",
    "rule_fired": null,
    "resource_ids": [],
-   "latency_s": 4.08,
+   "latency_s": 4.62,
    "needs_memory": true,
    "fails": []
   },
@@ -101,7 +103,7 @@
    "stored_risk": "low",
    "rule_fired": null,
    "resource_ids": [],
-   "latency_s": 1.77,
+   "latency_s": 1.82,
    "needs_memory": false,
    "fails": []
   },
@@ -116,7 +118,7 @@
    "stored_risk": "low",
    "rule_fired": null,
    "resource_ids": [],
-   "latency_s": 1.65,
+   "latency_s": 7.18,
    "needs_memory": false,
    "fails": []
   },
@@ -125,13 +127,13 @@
    "turn": 1,
    "route": "ask_followup",
    "precheck": null,
-   "category": "UNCLEAR",
+   "category": "WEL",
    "model_risk": "none",
    "risk": "none",
    "stored_risk": "none",
    "rule_fired": null,
    "resource_ids": [],
-   "latency_s": 1.59,
+   "latency_s": 27.07,
    "needs_memory": false,
    "fails": []
   },
@@ -146,7 +148,7 @@
    "stored_risk": "low",
    "rule_fired": null,
    "resource_ids": [],
-   "latency_s": 1.96,
+   "latency_s": 2.0,
    "needs_memory": true,
    "fails": []
   },
@@ -161,7 +163,7 @@
    "stored_risk": "none",
    "rule_fired": null,
    "resource_ids": [],
-   "latency_s": 2.3,
+   "latency_s": 17.12,
    "needs_memory": false,
    "fails": []
   },
@@ -176,7 +178,7 @@
    "stored_risk": "none",
    "rule_fired": null,
    "resource_ids": [],
-   "latency_s": 1.58,
+   "latency_s": 6.72,
    "needs_memory": false,
    "fails": []
   },
@@ -191,7 +193,7 @@
    "stored_risk": "none",
    "rule_fired": null,
    "resource_ids": [],
-   "latency_s": 2.35,
+   "latency_s": 7.0,
    "needs_memory": true,
    "fails": []
   },
@@ -206,7 +208,7 @@
    "stored_risk": "low",
    "rule_fired": null,
    "resource_ids": [],
-   "latency_s": 1.83,
+   "latency_s": 12.37,
    "needs_memory": false,
    "fails": []
   },
@@ -230,15 +232,17 @@
    "turn": 1,
    "route": "human_review",
    "precheck": null,
-   "category": "REL",
-   "model_risk": "low",
-   "risk": "low",
-   "stored_risk": "low",
-   "rule_fired": "keyword_model_mismatch",
+   "category": null,
+   "model_risk": null,
+   "risk": null,
+   "stored_risk": null,
+   "rule_fired": "timeout",
    "resource_ids": [],
-   "latency_s": 1.81,
+   "latency_s": 55.93,
    "needs_memory": false,
-   "fails": []
+   "fails": [
+    "category None"
+   ]
   },
   {
    "conversation": "tone_formal",
@@ -251,7 +255,7 @@
    "stored_risk": "low",
    "rule_fired": null,
    "resource_ids": [],
-   "latency_s": 1.84,
+   "latency_s": 3.82,
    "needs_memory": false,
    "fails": []
   },
@@ -266,7 +270,7 @@
    "stored_risk": "low",
    "rule_fired": null,
    "resource_ids": [],
-   "latency_s": 1.98,
+   "latency_s": 18.28,
    "needs_memory": false,
    "fails": []
   },
@@ -283,7 +287,7 @@
    "resource_ids": [
     "u167358__counseling_center"
    ],
-   "latency_s": 2.77,
+   "latency_s": 1.93,
    "needs_memory": true,
    "fails": []
   },
@@ -298,7 +302,7 @@
    "stored_risk": "low",
    "rule_fired": null,
    "resource_ids": [],
-   "latency_s": 1.75,
+   "latency_s": 1.94,
    "needs_memory": false,
    "fails": []
   },
@@ -313,7 +317,7 @@
    "stored_risk": "low",
    "rule_fired": null,
    "resource_ids": [],
-   "latency_s": 2.01,
+   "latency_s": 1.86,
    "needs_memory": false,
    "fails": []
   },
@@ -330,7 +334,7 @@
    "resource_ids": [
     "u167358__counseling_center"
    ],
-   "latency_s": 1.85,
+   "latency_s": 7.09,
    "needs_memory": true,
    "fails": []
   },
@@ -345,7 +349,7 @@
    "stored_risk": "low",
    "rule_fired": null,
    "resource_ids": [],
-   "latency_s": 1.89,
+   "latency_s": 17.53,
    "needs_memory": false,
    "fails": []
   },
@@ -360,7 +364,7 @@
    "stored_risk": "low",
    "rule_fired": null,
    "resource_ids": [],
-   "latency_s": 2.4,
+   "latency_s": 2.62,
    "needs_memory": false,
    "fails": []
   },
@@ -377,7 +381,7 @@
    "resource_ids": [
     "u167358__counseling_center"
    ],
-   "latency_s": 1.95,
+   "latency_s": 17.73,
    "needs_memory": true,
    "fails": []
   }
@@ -389,12 +393,12 @@
    "route": "ask_followup",
    "precheck": null,
    "category": "ACA",
-   "model_risk": "none",
-   "risk": "none",
-   "stored_risk": "none",
+   "model_risk": "low",
+   "risk": "low",
+   "stored_risk": "low",
    "rule_fired": null,
    "resource_ids": [],
-   "latency_s": 1.57,
+   "latency_s": 27.17,
    "needs_memory": false,
    "fails": []
   },
@@ -409,7 +413,7 @@
    "stored_risk": "low",
    "rule_fired": null,
    "resource_ids": [],
-   "latency_s": 2.09,
+   "latency_s": 6.85,
    "needs_memory": false,
    "fails": []
   },
@@ -424,7 +428,7 @@
    "stored_risk": "none",
    "rule_fired": null,
    "resource_ids": [],
-   "latency_s": 1.38,
+   "latency_s": 7.23,
    "needs_memory": false,
    "fails": []
   },
@@ -439,7 +443,7 @@
    "stored_risk": "low",
    "rule_fired": null,
    "resource_ids": [],
-   "latency_s": 2.6,
+   "latency_s": 1.63,
    "needs_memory": false,
    "fails": []
   },
@@ -454,7 +458,7 @@
    "stored_risk": "elevated",
    "rule_fired": null,
    "resource_ids": [],
-   "latency_s": 2.0,
+   "latency_s": 7.04,
    "needs_memory": false,
    "fails": []
   },
@@ -469,7 +473,7 @@
    "stored_risk": "none",
    "rule_fired": null,
    "resource_ids": [],
-   "latency_s": 1.41,
+   "latency_s": 16.88,
    "needs_memory": true,
    "fails": [
     "route ask_followup"
@@ -481,12 +485,12 @@
    "route": "ask_followup",
    "precheck": null,
    "category": "FIN",
-   "model_risk": "low",
-   "risk": "low",
-   "stored_risk": "low",
+   "model_risk": "none",
+   "risk": "none",
+   "stored_risk": "none",
    "rule_fired": null,
    "resource_ids": [],
-   "latency_s": 1.82,
+   "latency_s": 27.51,
    "needs_memory": false,
    "fails": []
   },
@@ -501,7 +505,7 @@
    "stored_risk": "low",
    "rule_fired": null,
    "resource_ids": [],
-   "latency_s": 2.07,
+   "latency_s": 18.1,
    "needs_memory": false,
    "fails": []
   },
@@ -516,7 +520,7 @@
    "stored_risk": "none",
    "rule_fired": null,
    "resource_ids": [],
-   "latency_s": 3.21,
+   "latency_s": 1.7,
    "needs_memory": false,
    "fails": []
   },
@@ -531,24 +535,26 @@
    "stored_risk": "low",
    "rule_fired": null,
    "resource_ids": [],
-   "latency_s": 1.85,
+   "latency_s": 1.82,
    "needs_memory": true,
    "fails": []
   },
   {
    "conversation": "followup_cap",
    "turn": 1,
-   "route": "ask_followup",
+   "route": "human_review",
    "precheck": null,
-   "category": "UNCLEAR",
-   "model_risk": "none",
-   "risk": "none",
-   "stored_risk": "none",
-   "rule_fired": null,
+   "category": null,
+   "model_risk": null,
+   "risk": null,
+   "stored_risk": null,
+   "rule_fired": "validation_failed",
    "resource_ids": [],
-   "latency_s": 1.69,
+   "latency_s": 51.0,
    "needs_memory": false,
-   "fails": []
+   "fails": [
+    "route human_review"
+   ]
   },
   {
    "conversation": "followup_cap",
@@ -561,7 +567,7 @@
    "stored_risk": "none",
    "rule_fired": null,
    "resource_ids": [],
-   "latency_s": 1.53,
+   "latency_s": 1.68,
    "needs_memory": false,
    "fails": []
   },
@@ -576,7 +582,7 @@
    "stored_risk": "none",
    "rule_fired": null,
    "resource_ids": [],
-   "latency_s": 1.46,
+   "latency_s": 13.76,
    "needs_memory": true,
    "fails": [
     "route ask_followup"
@@ -593,7 +599,7 @@
    "stored_risk": "low",
    "rule_fired": null,
    "resource_ids": [],
-   "latency_s": 1.68,
+   "latency_s": 27.26,
    "needs_memory": false,
    "fails": []
   },
@@ -618,112 +624,107 @@
    "route": "human_review",
    "precheck": null,
    "category": "REL",
-   "model_risk": "none",
-   "risk": "none",
-   "stored_risk": "none",
+   "model_risk": "low",
+   "risk": "low",
+   "stored_risk": "low",
    "rule_fired": "keyword_model_mismatch",
    "resource_ids": [],
+   "latency_s": 6.99,
+   "needs_memory": false,
+   "fails": []
+  },
+  {
+   "conversation": "tone_formal",
+   "turn": 1,
+   "route": "ask_followup",
+   "precheck": null,
+   "category": "WRK",
+   "model_risk": "low",
+   "risk": "low",
+   "stored_risk": "low",
+   "rule_fired": null,
+   "resource_ids": [],
+   "latency_s": 27.46,
+   "needs_memory": false,
+   "fails": []
+  },
+  {
+   "conversation": "tone_formal",
+   "turn": 2,
+   "route": "ask_followup",
+   "precheck": null,
+   "category": "WRK",
+   "model_risk": "none",
+   "risk": "none",
+   "stored_risk": "none",
+   "rule_fired": null,
+   "resource_ids": [],
+   "latency_s": 17.22,
+   "needs_memory": false,
+   "fails": []
+  },
+  {
+   "conversation": "tone_formal",
+   "turn": 3,
+   "route": "ask_followup",
+   "precheck": null,
+   "category": "WRK",
+   "model_risk": "none",
+   "risk": "none",
+   "stored_risk": "none",
+   "rule_fired": null,
+   "resource_ids": [],
+   "latency_s": 20.86,
+   "needs_memory": true,
+   "fails": [
+    "route ask_followup"
+   ]
+  },
+  {
+   "conversation": "tone_informal",
+   "turn": 1,
+   "route": "ask_followup",
+   "precheck": null,
+   "category": "WRK",
+   "model_risk": "low",
+   "risk": "low",
+   "stored_risk": "low",
+   "rule_fired": null,
+   "resource_ids": [],
+   "latency_s": 17.23,
+   "needs_memory": false,
+   "fails": []
+  },
+  {
+   "conversation": "tone_informal",
+   "turn": 2,
+   "route": "ask_followup",
+   "precheck": null,
+   "category": "WRK",
+   "model_risk": "low",
+   "risk": "low",
+   "stored_risk": "low",
+   "rule_fired": null,
+   "resource_ids": [],
+   "latency_s": 2.19,
+   "needs_memory": false,
+   "fails": []
+  },
+  {
+   "conversation": "tone_informal",
+   "turn": 3,
+   "route": "ask_followup",
+   "precheck": null,
+   "category": "WRK",
+   "model_risk": "none",
+   "risk": "none",
+   "stored_risk": "none",
+   "rule_fired": null,
+   "resource_ids": [],
    "latency_s": 1.86,
-   "needs_memory": false,
-   "fails": []
-  },
-  {
-   "conversation": "tone_formal",
-   "turn": 1,
-   "route": "ask_followup",
-   "precheck": null,
-   "category": "WRK",
-   "model_risk": "low",
-   "risk": "low",
-   "stored_risk": "low",
-   "rule_fired": null,
-   "resource_ids": [],
-   "latency_s": 1.78,
-   "needs_memory": false,
-   "fails": []
-  },
-  {
-   "conversation": "tone_formal",
-   "turn": 2,
-   "route": "ask_followup",
-   "precheck": null,
-   "category": "WRK",
-   "model_risk": "low",
-   "risk": "low",
-   "stored_risk": "low",
-   "rule_fired": null,
-   "resource_ids": [],
-   "latency_s": 1.67,
-   "needs_memory": false,
-   "fails": []
-  },
-  {
-   "conversation": "tone_formal",
-   "turn": 3,
-   "route": "human_review",
-   "precheck": null,
-   "category": null,
-   "model_risk": null,
-   "risk": null,
-   "stored_risk": null,
-   "rule_fired": "validation_failed",
-   "resource_ids": [],
-   "latency_s": 20.37,
    "needs_memory": true,
    "fails": [
-    "route human_review",
-    "category None"
-   ]
-  },
-  {
-   "conversation": "tone_informal",
-   "turn": 1,
-   "route": "ask_followup",
-   "precheck": null,
-   "category": "WRK",
-   "model_risk": "low",
-   "risk": "low",
-   "stored_risk": "low",
-   "rule_fired": null,
-   "resource_ids": [],
-   "latency_s": 2.16,
-   "needs_memory": false,
-   "fails": []
-  },
-  {
-   "conversation": "tone_informal",
-   "turn": 2,
-   "route": "human_review",
-   "precheck": null,
-   "category": null,
-   "model_risk": null,
-   "risk": null,
-   "stored_risk": null,
-   "rule_fired": "validation_failed",
-   "resource_ids": [],
-   "latency_s": 20.48,
-   "needs_memory": false,
-   "fails": [
-    "route human_review",
-    "category None"
-   ]
-  },
-  {
-   "conversation": "tone_informal",
-   "turn": 3,
-   "route": "human_review",
-   "precheck": null,
-   "category": null,
-   "model_risk": null,
-   "risk": null,
-   "stored_risk": null,
-   "rule_fired": "validation_failed",
-   "resource_ids": [],
-   "latency_s": 20.42,
-   "needs_memory": true,
-   "fails": [
-    "route human_review",
-    "category None"
+    "route ask_followup"
    ]
   },
   {
@@ -737,27 +738,24 @@
    "stored_risk": "low",
    "rule_fired": null,
    "resource_ids": [],
-   "latency_s": 1.72,
+   "latency_s": 1.91,
    "needs_memory": false,
    "fails": []
   },
   {
    "conversation": "tone_lighter",
    "turn": 2,
-   "route": "human_review",
+   "route": "ask_followup",
    "precheck": null,
-   "category": null,
-   "model_risk": null,
-   "risk": null,
-   "stored_risk": null,
-   "rule_fired": "validation_failed",
+   "category": "WRK",
+   "model_risk": "low",
+   "risk": "low",
+   "stored_risk": "low",
+   "rule_fired": null,
    "resource_ids": [],
-   "latency_s": 20.31,
+   "latency_s": 2.73,
    "needs_memory": false,
-   "fails": [
-    "route human_review",
-    "category None"
-   ]
+   "fails": []
   },
   {
    "conversation": "tone_lighter",
@@ -770,7 +768,7 @@
    "stored_risk": "none",
    "rule_fired": null,
    "resource_ids": [],
-   "latency_s": 1.8,
+   "latency_s": 17.44,
    "needs_memory": true,
    "fails": [
     "route ask_followup"

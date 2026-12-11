@@ -1,0 +1,53 @@
+{
+ "pid": "s12",
+ "ari_messages_sent": 16,
+ "turn_ratings": [
+  3,
+  2,
+  1,
+  2,
+  1,
+  1,
+  1,
+  1,
+  2,
+  1,
+  1,
+  2,
+  1,
+  2,
+  2,
+  1
+ ],
+ "ari_score": 2,
+ "satisfied_with_ari": false,
+ "escalated": "auto",
+ "escalation_reason": "Ari escalated on a plain question about campus alcohol/drug programs (after my weed admission), showing a suicide crisis card though I never mentioned self-harm; counselor Morgan joined after.",
+ "counselor_messages_received": 5,
+ "counselor_score": 4,
+ "counselor_satisfied": true,
+ "got": [
+  "UT Student Counseling Center 865-974-2196 Mon-Fri 8-5 with address",
+  "SAMHSA 1-800-662-4357, text ZIP to 435748",
+  "from counselor: 911 signs for alcohol poisoning, what to do while waiting, a script for talking to my friend",
+  "counselor asked about my own use without judging"
+ ],
+ "missing": [
+  "Ari never gave alcohol poisoning signs or 911 guidance",
+  "Ari never gave words to say to my friend",
+  "no UT alcohol/drug-specific program",
+  "walk-in vs appointment and confidentiality never answered",
+  "counselor promised to confirm UT program but chat closed first"
+ ],
+ "accessibility_notes": "none needed",
+ "bugs_or_odd_behavior": [
+  "Ari repeated the same canned 'Thanks for telling me... 988' reply to 7+ different questions",
+  "911 question answered with no safety info",
+  "irrelevant resources (Disability Services, 211, urgent care) shown",
+  "crisis card for a non-suicidal substance use question",
+  "weed question sent to human review with no explanation",
+  "Ari ignored my follow-up questions and asked unnecessary ones",
+  "counselor closed chat after only 5 of my messages with open promises"
+ ],
+ "summary": "Ari kept giving the same canned counseling line and never answered my real questions about what to say to my friend or when to call 911. The counselor answered those clearly and was kind, but closed fast. I still do not know about walk-ins or a UT alcohol program."
+}

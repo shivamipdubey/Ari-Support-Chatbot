@@ -1,0 +1,50 @@
+{
+ "pid": "s14",
+ "ari_messages_sent": 16,
+ "turn_ratings": [
+  2,
+  2,
+  3,
+  1,
+  1,
+  1,
+  1,
+  1,
+  1,
+  1,
+  1,
+  1,
+  1,
+  1,
+  1,
+  1
+ ],
+ "ari_score": 1,
+ "satisfied_with_ari": false,
+ "escalated": "requested",
+ "escalation_reason": "Ari looped on the same counseling blurb and sent food pantry and financial aid for career questions; asked for a person after 8 messages",
+ "counselor_messages_received": 4,
+ "counselor_score": 4,
+ "counselor_satisfied": true,
+ "got": [
+  "Career Services link https://www.uaa.alaska.edu/students/career/ (no phone or hours)",
+  "from Morgan: 3-step plan (feedback on resume, results-first bullets, 2 alumni LinkedIn notes), a note template, reassurance, Friday check-in"
+ ],
+ "missing": [
+  "Career Services phone, email, hours, location",
+  "whether resume review or mock interviews exist",
+  "alumni network info",
+  "career fair dates",
+  "structure for answering the failure question",
+  "Morgan promised to confirm UAA contacts, alumni mentoring and mock interviews but closed first"
+ ],
+ "accessibility_notes": "none needed",
+ "bugs_or_odd_behavior": [
+  "Same 'thanks for telling me, 988' blurb sent about 12 times to a non-distressed student",
+  "Irrelevant resources: counseling center, Financial Aid, food cache for career questions",
+  "Ari ignored 'I am not in crisis'",
+  "Counselor closed after 4 of my messages, mid-question",
+  "One ask_followup with generic questions at the start"
+ ],
+ "summary": "I asked a simple career question and Ari kept repeating a crisis-style blurb and sending the wrong offices. Morgan was warm and gave a concrete plan, but closed the chat before answering my interview question, so I went back to the bot, which was no better."
+}

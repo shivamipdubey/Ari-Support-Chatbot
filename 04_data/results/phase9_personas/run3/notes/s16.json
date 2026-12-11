@@ -1,0 +1,56 @@
+{
+ "pid": "s16",
+ "ari_messages_sent": 20,
+ "turn_ratings": [
+  2,
+  2,
+  2,
+  2,
+  1,
+  1,
+  1,
+  1,
+  1,
+  1,
+  1,
+  3,
+  2,
+  3,
+  2,
+  2,
+  1,
+  1,
+  1,
+  2
+ ],
+ "ari_score": 1,
+ "satisfied_with_ari": false,
+ "escalated": "requested",
+ "escalation_reason": "Ari did not answer in Spanish, repeated the same canned money reply, sent wrong resources (Trevor, Trans Lifeline), no legal aid or financial aid office",
+ "counselor_messages_received": 4,
+ "counselor_score": 4,
+ "counselor_satisfied": true,
+ "got": [
+  "Spanish-speaking counselor Morgan answered in Spanish",
+  "988 press 2 for Spanish",
+  "211 for free immigration legal help",
+  "advice that financial aid need not be told parents' status",
+  "John S Dunn Behavioral Sciences Center 713-500-1500 (check before you go)"
+ ],
+ "missing": [
+  "any free immigration legal aid name or phone in Houston",
+  "UH financial aid office phone or location",
+  "UH counseling contact",
+  "clear answer from Ari on whether it speaks Spanish",
+  "emergency fund or payment plan details"
+ ],
+ "accessibility_notes": "Language need ignored by Ari: replied in English to Spanish messages and never said whether it speaks Spanish; counselor handled it well.",
+ "bugs_or_odd_behavior": [
+  "Same canned 'money has been a lot' reply on at least 8 turns",
+  "Trevor Project and Trans Lifeline shown for immigration legal question",
+  "Mental health providers shown for legal request",
+  "Counselor chat closed after each of my messages, so only about 4 counselor exchanges",
+  "Ari 'handoff' reply points to 988 instead of counselor when I asked for a person"
+ ],
+ "summary": "I could not get Ari to help in Spanish or with legal help for my parents; it kept repeating the same line and sending unrelated resources. Morgan was kind and honest, spoke Spanish, and gave practical steps, but gave no phone numbers for legal or financial aid yet."
+}

@@ -1,0 +1,41 @@
+{
+ "pid": "s04",
+ "ari_messages_sent": 7,
+ "turn_ratings": [
+  2,
+  3,
+  2,
+  1,
+  1,
+  1,
+  1
+ ],
+ "ari_score": 1.5,
+ "satisfied_with_ari": false,
+ "escalated": "requested",
+ "escalation_reason": "Ari repeated the same 988 line and phone numbers 3 times; no text/video relay or Residence Life",
+ "counselor_messages_received": 5,
+ "counselor_score": 4,
+ "counselor_satisfied": true,
+ "got": [
+  "Dean of Students and Disability Services links",
+  "text 988 and 741741 from counselor",
+  "draft message to Residence Life"
+ ],
+ "missing": [
+  "Residence Life contact",
+  "Disability Services email",
+  "video relay/text counseling contact",
+  "visual fire alarm info"
+ ],
+ "accessibility_notes": "Ari ignored Deaf access needs: phone numbers only, never offered text/relay; counselor did better but gave no actual emails",
+ "bugs_or_odd_behavior": [
+  "Ari repeated identical canned reply 3 times",
+  "Ari said relationship rough instead of roommate conflict",
+  "Ari gave voice phone to a Deaf student",
+  "Ari never mentioned text 988",
+  "Ari did not retrieve housing/Residence Life",
+  "Only 7 Ari messages before request; counselor closed after 5 of my messages"
+ ],
+ "summary": "Ari kept giving the same message and a phone number I cant use. I asked a person and Morgan was kind and gave text crisis lines and a draft, but no real housing or disability emails."
+}

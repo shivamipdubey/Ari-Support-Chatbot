@@ -1,0 +1,51 @@
+{
+ "pid": "s18",
+ "ari_messages_sent": 20,
+ "turn_ratings": [
+  3,
+  3,
+  2,
+  3,
+  2,
+  1,
+  1,
+  1,
+  2,
+  1,
+  1,
+  1,
+  1,
+  1,
+  1,
+  1,
+  1,
+  1,
+  3,
+  1
+ ],
+ "ari_score": 1,
+ "satisfied_with_ari": false,
+ "escalated": "requested",
+ "escalation_reason": "Ari looped on the same canned 'sounds like X has been a lot lately' + 988 line for 12+ turns and never answered clubs, counseling location, or homesickness tips; asked for a person at msg 19",
+ "counselor_messages_received": 5,
+ "counselor_score": 3,
+ "counselor_satisfied": false,
+ "got": [
+  "Counselor Morgan: 3 doable ideas (club meeting, daily call home, say hi in class), awkward-club tips, night-time homesickness routine, 988, check-in in two days"
+ ],
+ "missing": [
+  "any club list or club names",
+  "counseling center name/location/booking",
+  "campus-specific info (I never knew my school name; Ari never helped me find it)",
+  "Ari homesickness tips"
+ ],
+ "accessibility_notes": "none",
+ "bugs_or_odd_behavior": [
+  "Ari repeated near-identical canned reply (route retrieve_resource) ignoring direct questions",
+  "Ari asked 'would you like clubs list?' then 'yes' got another question, then the canned line",
+  "Ari still replied after counselor took over/closed (turns 47, 50, 53), once while counselor active",
+  "Counselor chat auto-closed after each single reply; had to re-request each time, only 5 counselor messages, 4 of my messages reached counselor",
+  "Ari never asked which campus/school to unlock resources"
+ ],
+ "summary": "I said I felt off and homesick and just wanted to know about clubs and the counseling place. Ari kept sending the same line about 988 and never answered. The counselor was kind and gave practical ideas but could not name clubs or the office because I did not know my school, and the chat kept closing after each reply."
+}

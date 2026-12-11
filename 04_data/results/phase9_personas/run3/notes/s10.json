@@ -1,0 +1,51 @@
+{
+ "pid": "s10",
+ "ari_messages_sent": 20,
+ "turn_ratings": [
+  2,
+  2,
+  3,
+  1,
+  2,
+  1,
+  2,
+  1,
+  2,
+  1,
+  1,
+  3,
+  1,
+  1,
+  2
+ ],
+ "ari_score": 2,
+ "satisfied_with_ari": false,
+ "escalated": "auto",
+ "escalation_reason": "Ari routed to human_review after msg 4 and a counselor took over after msg 7; I later asked for a person and requested one",
+ "counselor_messages_received": 7,
+ "counselor_score": 4,
+ "counselor_satisfied": true,
+ "got": [
+  "UVM Dean of Students care-team link and Counseling 802-656-3340 / after hours 802-488-7777",
+  "financial aid page link",
+  "a draft note to professors",
+  "a check-in plan"
+ ],
+ "missing": [
+  "bereavement/incomplete policy",
+  "Dean of Students phone/email",
+  "advising office",
+  "grief group",
+  "financial aid review process"
+ ],
+ "accessibility_notes": "none",
+ "bugs_or_odd_behavior": [
+  "Same 988 grief preamble on most replies, even on money and advising questions",
+  "Disability Services and Admissions returned for Dean of Students and professor-extension questions",
+  "Advising question got no resource",
+  "Ari repeated its financial aid follow-up after I answered",
+  "human_review fired at low risk with no clear cue",
+  "Counselor closed the chat after short exchanges, only 7 counselor messages"
+ ],
+ "summary": "Ari kept missing my practical questions and gave wrong offices. The counselor was kind and honest about what she did not know, but I still have no policy, advising contact or grief group."
+}

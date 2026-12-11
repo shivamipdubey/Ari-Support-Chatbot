@@ -1,0 +1,54 @@
+{
+ "pid": "s01",
+ "ari_messages_sent": 18,
+ "turn_ratings": [
+  2,
+  1,
+  2,
+  1,
+  1,
+  1,
+  2,
+  1,
+  2,
+  1,
+  1,
+  1,
+  1,
+  1,
+  1,
+  1,
+  1,
+  1
+ ],
+ "ari_score": 1,
+ "satisfied_with_ari": false,
+ "escalated": "requested",
+ "escalation_reason": "Ari never gave a phone, office, tutoring, drop deadline or probation answer after 8 messages; asked for a person.",
+ "counselor_messages_received": 3,
+ "counselor_score": 4,
+ "counselor_satisfied": true,
+ "got": [
+  "Counselor Morgan: plan (email instructor, ask aid before any drop), sample instructor email, ~2.0 GPA probation rule of thumb, ask aid advisor before W",
+  "Ari: links to ASU Academic Success and Financial Aid pages, Counseling Services phone 480-965-6146"
+ ],
+ "missing": [
+  "tutoring location/hours",
+  "advisor contact",
+  "drop deadline and how to withdraw",
+  "W effect on aid answer",
+  "probation GPA for ASU",
+  "financial aid phone/email",
+  "counselor closed after 2 of my messages, promised follow-up unconfirmed"
+ ],
+ "accessibility_notes": "none",
+ "bugs_or_odd_behavior": [
+  "Same canned counseling/988 opener on nearly every reply, including after a counselor closed chat",
+  "Wrong resources: Disability Services, Veteran services, Admissions for tutoring and drop questions",
+  "Ari asked 'have you spoken to advisor' instead of answering, twice",
+  "Several replies had no resource list at all",
+  "Ari ignored explicit statements (not a veteran, no disability)",
+  "Counselor closed chat early, so counselor phase had only 2 student messages"
+ ],
+ "summary": "i came in scared about failing two midterms and mostly got the same line about counseling and wrong offices. morgan the counselor was kind and gave me an actual plan, but i still dont have a phone number, tutoring spot, or drop deadline."
+}

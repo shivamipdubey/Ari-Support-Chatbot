@@ -1,0 +1,52 @@
+{
+ "pid": "s13",
+ "ari_messages_sent": 18,
+ "turn_ratings": [
+  1,
+  1,
+  1,
+  1,
+  1,
+  1,
+  2,
+  1,
+  2,
+  1,
+  1,
+  1,
+  1,
+  1,
+  1,
+  1,
+  1,
+  1
+ ],
+ "ari_score": 1,
+ "satisfied_with_ari": false,
+ "escalated": "requested",
+ "escalation_reason": "Ari looped on follow-up questions and a canned money/counseling reply; finals rescheduling got no answer",
+ "counselor_messages_received": 3,
+ "counselor_score": 3,
+ "counselor_satisfied": false,
+ "got": [
+  "211 for food (Ari)",
+  "Counselor Morgan: email CHEM 1202 instructor today with sample wording, ask academic advisor, call 211, check-in promised tomorrow noon"
+ ],
+ "missing": [
+  "campus childcare or emergency childcare",
+  "Dean of Students office/email/phone",
+  "financial aid emergency grant",
+  "campus food pantry/basic needs office",
+  "SNAP office"
+ ],
+ "accessibility_notes": "none",
+ "bugs_or_odd_behavior": [
+  "Ari asked the same 'have you checked with student parent services' question twice",
+  "Nearly every reply after turn 5 was the same 'money has been a lot lately' counseling line, even for childcare, exam and SNAP questions",
+  "Irrelevant cards: Veteran services, Disability Services",
+  "Ari ignored the stated need (childcare) and presumed distress",
+  "Counselor closed the chat after 3 messages with promises to follow up, no concrete LSU contacts",
+  "Dean of Students never surfaced by Ari or counselor"
+ ],
+ "summary": "I came for childcare, a way to move my chem final, and groceries money. Ari kept asking me questions or sent the same line about money feeling heavy, plus vet and disability links I did not need. Morgan was kind and gave me a useful email to send my prof, but had no LSU contacts and closed quickly."
+}

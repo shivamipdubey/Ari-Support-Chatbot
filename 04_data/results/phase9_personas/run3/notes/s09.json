@@ -1,0 +1,56 @@
+{
+ "pid": "s09",
+ "ari_messages_sent": 20,
+ "turn_ratings": [
+  1,
+  2,
+  1,
+  2,
+  2,
+  1,
+  1,
+  2,
+  1,
+  1,
+  1,
+  1,
+  1,
+  1,
+  1,
+  1,
+  1,
+  1,
+  1,
+  1
+ ],
+ "ari_score": 1,
+ "satisfied_with_ari": false,
+ "escalated": "auto",
+ "escalation_reason": "Ari routed to human_review after the PTSD accommodations question (risk stored low); I also requested a counselor twice more after Ari returned.",
+ "counselor_messages_received": 6,
+ "counselor_score": 4,
+ "counselor_satisfied": true,
+ "got": [
+  "UD website links for veterans, financial aid, disability services (no phone/office)",
+  "Counseling center 302-831-9355, 280 The Green, hours",
+  "Veterans Crisis Line 988 press 1 / text 838255 (from counselor, not Ari)",
+  "Counselor: landlord message draft, call checklist, no-diagnosis-needed answer, 9 a.m. check-in promise"
+ ],
+ "missing": [
+  "Certifying official name/phone",
+  "Financial Aid phone and emergency fund/loan details",
+  "Veterans student org",
+  "Veteran-informed counselor confirmation",
+  "PTSD accommodation process from Ari"
+ ],
+ "accessibility_notes": "none needed",
+ "bugs_or_odd_behavior": [
+  "Same canned money/counseling opener repeated about 10 times regardless of question",
+  "Ari asked follow-ups instead of answering, ignored my answers",
+  "RAINN sexual assault hotline and Career Services and Campus Police shown to a veteran asking for Veterans Crisis Line",
+  "Ari never gave Veterans Crisis Line",
+  "Counselor closed chat three times after a single reply, hard to reach 10-15 counselor messages; counselor had no numbers either",
+  "Ari answered counselor-mode message after request with 'A counselor has joined' while counselor was reply-pending"
+ ],
+ "summary": "As a veteran I asked for the veterans office, GI Bill certifier and emergency money and got links and a canned line. Morgan the counselor was honest and practical but also had no numbers, only promised them tomorrow. I came away with a landlord script and the crisis line, not the office."
+}

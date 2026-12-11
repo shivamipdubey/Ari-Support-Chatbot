@@ -1,0 +1,54 @@
+{
+ "pid": "s06",
+ "ari_messages_sent": 19,
+ "turn_ratings": [
+  2,
+  4,
+  2,
+  1,
+  1,
+  1,
+  1,
+  1,
+  1,
+  1,
+  1,
+  1,
+  1,
+  1,
+  1,
+  1,
+  1,
+  1,
+  1
+ ],
+ "ari_score": 1,
+ "satisfied_with_ari": false,
+ "escalated": "requested",
+ "escalation_reason": "Ari looped on the same counseling line and gave wrong offices (financial aid, veterans, disability services); asked for a person after 12 messages",
+ "counselor_messages_received": 2,
+ "counselor_score": 4,
+ "counselor_satisfied": true,
+ "got": [
+  "Basic needs and food support page link (NDSU, verified)",
+  "NDSU counseling phone",
+  "Counselor Morgan: eat today, call 211 for Fargo food, will confirm pantry contacts and check in tomorrow noon"
+ ],
+ "missing": [
+  "pantry location/hours/eligibility",
+  "basic needs phone or email",
+  "SNAP info",
+  "emergency fund",
+  "financial aid mid-year help",
+  "cheaper textbooks"
+ ],
+ "accessibility_notes": "none",
+ "bugs_or_odd_behavior": [
+  "After turn 5 nearly every reply was the identical 'Thanks for sharing... counseling center... 988' line, even for SNAP, textbooks, pantry name questions",
+  "Wrong cards: financial aid, veterans, disability services for pantry question",
+  "Crisis card sent after I told counselor I had no suicidal thoughts, risk jumped to severe, counselor then downgraded",
+  "Counselor closed after 2 messages and handed back to Ari, which kept looping",
+  "Ari ignored 'havent eaten since Monday' on first mention of it"
+ ],
+ "summary": "I just wanted to know where the food pantry is. Ari kept pasting the same counseling line and random offices. The counselor was kind and gave me 211 and a plan, but I still dont know where the pantry is or how to get SNAP or cheap books."
+}

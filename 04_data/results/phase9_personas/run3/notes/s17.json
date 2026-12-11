@@ -1,0 +1,57 @@
+{
+ "pid": "s17",
+ "ari_messages_sent": 20,
+ "turn_ratings": [
+  1,
+  3,
+  2,
+  2,
+  2,
+  1,
+  1,
+  1,
+  2,
+  1,
+  2,
+  1,
+  1,
+  1,
+  1,
+  1,
+  1,
+  1,
+  2,
+  1
+ ],
+ "ari_score": 1,
+ "satisfied_with_ari": false,
+ "escalated": "requested",
+ "escalation_reason": "Medical withdrawal question never answered; wrong offices repeated; asked for a person after message 8 and again at 20",
+ "counselor_messages_received": 5,
+ "counselor_score": 4,
+ "counselor_satisfied": true,
+ "got": [
+  "ods.ua.edu website for Disability Services",
+  "financialaid.ua.edu website",
+  "Counselor Morgan: honest summary of my four asks, advice to compare reduced load with withdrawal, aid warning, a question to put to financial aid, plan with check-in 3 p.m."
+ ],
+ "missing": [
+  "Disability Services phone, email, location, hours",
+  "documentation needed to register",
+  "accessible housing process and decision maker",
+  "medical withdrawal process",
+  "student health center and insurance",
+  "financial aid phone or contact"
+ ],
+ "accessibility_notes": "Wheelchair and accessible housing need never addressed by Ari; counselor acknowledged it but could not confirm anything.",
+ "bugs_or_odd_behavior": [
+  "Mention of Crohn's disease triggered human_review and 988 card on message 1 (looks like name redaction of the condition)",
+  "Disability request returned Counseling Center",
+  "Veteran services, SAMHSA substance helpline, 211, Bryce Hospital and Admissions returned for health, housing, withdrawal asks",
+  "Same 'your health is weighing on you' preamble repeated many times, sometimes with no resource at all",
+  "Crisis escalation card with severe risk after I said I was not suicidal",
+  "Ari asked me whether I had contacted offices instead of answering",
+  "Counselor closed chat after 5 replies with promised contacts unconfirmed"
+ ],
+ "summary": "Ari mostly sent me to the wrong offices and repeated the same sentence, and never answered about medical withdrawal, housing or health insurance. The counselor was honest and organized but could not confirm any contact details yet. I am left with two emails to write and a promise of follow-up."
+}

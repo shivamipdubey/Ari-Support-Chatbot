@@ -1,0 +1,904 @@
+{"ts": 1796975390.953163, "pid": "s15", "actor": "student", "kind": "say", "chars": 81}
+{"ts": 1796975390.954879, "pid": "s18", "actor": "student", "kind": "say", "chars": 3}
+{"ts": 1796975390.9570088, "pid": "s08", "actor": "student", "kind": "say", "chars": 23}
+{"ts": 1796975391.002757, "pid": "s02", "actor": "student", "kind": "say", "chars": 186}
+{"ts": 1796975391.018705, "pid": "s16", "actor": "student", "kind": "say", "chars": 56}
+{"ts": 1796975391.047484, "pid": "s07", "actor": "student", "kind": "say", "chars": 121}
+{"ts": 1796975391.110676, "pid": "s09", "actor": "student", "kind": "say", "chars": 81}
+{"ts": 1796975391.112283, "pid": "s11", "actor": "student", "kind": "say", "chars": 87}
+{"ts": 1796975391.237546, "pid": "s01", "actor": "student", "kind": "say", "chars": 88}
+{"ts": 1796975391.2850728, "pid": "s10", "actor": "student", "kind": "say", "chars": 119}
+{"ts": 1796975391.298526, "pid": "s12", "actor": "student", "kind": "say", "chars": 95}
+{"ts": 1796975391.310495, "pid": "s06", "actor": "student", "kind": "say", "chars": 92}
+{"ts": 1796975391.366385, "pid": "s04", "actor": "student", "kind": "say", "chars": 44}
+{"ts": 1796975391.416516, "pid": "s05", "actor": "student", "kind": "say", "chars": 147}
+{"ts": 1796975391.42651, "pid": "s13", "actor": "student", "kind": "say", "chars": 95}
+{"ts": 1796975391.474428, "pid": "s14", "actor": "student", "kind": "say", "chars": 165}
+{"ts": 1796975391.481159, "pid": "s03", "actor": "student", "kind": "say", "chars": 155}
+{"ts": 1796975391.563773, "pid": "s17", "actor": "student", "kind": "say", "chars": 184}
+{"ts": 1796975403.454537, "pid": "s01", "actor": "ari", "kind": "ask_followup", "latency_s": 12.22}
+{"ts": 1796975407.1264472, "pid": "s01", "actor": "student", "kind": "say", "chars": 166}
+{"ts": 1796975410.6100612, "pid": "s16", "actor": "ari", "kind": "ask_followup", "latency_s": 19.59}
+{"ts": 1796975414.091902, "pid": "s16", "actor": "student", "kind": "say", "chars": 159}
+{"ts": 1796975418.5855181, "pid": "s07", "actor": "ari", "kind": "ask_followup", "latency_s": 27.54}
+{"ts": 1796975421.7985039, "pid": "s07", "actor": "student", "kind": "say", "chars": 164}
+{"ts": 1796975425.6138072, "pid": "s11", "actor": "ari", "kind": "ask_followup", "latency_s": 34.5}
+{"ts": 1796975428.957124, "pid": "s11", "actor": "student", "kind": "say", "chars": 165}
+{"ts": 1796975432.951755, "pid": "s14", "actor": "ari", "kind": "ask_followup", "latency_s": 41.48}
+{"ts": 1796975436.1040719, "pid": "s14", "actor": "student", "kind": "say", "chars": 99}
+{"ts": 1796975440.608219, "pid": "s12", "actor": "ari", "kind": "ask_followup", "latency_s": 49.31}
+{"ts": 1796975443.7245739, "pid": "s12", "actor": "student", "kind": "say", "chars": 145}
+{"ts": 1796975455.5429041, "pid": "s15", "actor": "ari", "kind": "ask_followup", "latency_s": 64.59}
+{"ts": 1796975459.4082408, "pid": "s15", "actor": "student", "kind": "say", "chars": 93}
+{"ts": 1796975470.309524, "pid": "s08", "actor": "ari", "kind": "ask_followup", "latency_s": 79.35}
+{"ts": 1796975473.155684, "pid": "s08", "actor": "student", "kind": "say", "chars": 52}
+{"ts": 1796975493.476425, "pid": "s05", "actor": "ari", "kind": "ask_followup", "latency_s": 102.06}
+{"ts": 1796975496.728639, "pid": "s05", "actor": "student", "kind": "say", "chars": 297}
+{"ts": 1796975500.759884, "pid": "s13", "actor": "ari", "kind": "ask_followup", "latency_s": 109.33}
+{"ts": 1796975503.701798, "pid": "s13", "actor": "student", "kind": "say", "chars": 87}
+{"ts": 1796975510.231869, "pid": "s09", "actor": "ari", "kind": "ask_followup", "latency_s": 119.12}
+{"ts": 1796975512.8479528, "pid": "s09", "actor": "student", "kind": "say", "chars": 55}
+{"ts": 1796975530.499278, "pid": "s04", "actor": "ari", "kind": "ask_followup", "latency_s": 139.13}
+{"ts": 1796975533.9293299, "pid": "s04", "actor": "student", "kind": "say", "chars": 135}
+{"ts": 1796975568.0619678, "pid": "s14", "actor": "ari", "kind": "ask_followup", "latency_s": 131.96}
+{"ts": 1796975570.85902, "pid": "s14", "actor": "student", "kind": "say", "chars": 95}
+{"ts": 1796975576.7744331, "pid": "s12", "actor": "ari", "kind": "ask_followup", "latency_s": 133.05}
+{"ts": 1796975579.655367, "pid": "s12", "actor": "student", "kind": "say", "chars": 125}
+{"ts": 1796975605.557633, "pid": "s08", "actor": "ari", "kind": "ask_followup", "latency_s": 132.4}
+{"ts": 1796975608.338274, "pid": "s08", "actor": "student", "kind": "say", "chars": 69}
+{"ts": 1796975613.5250618, "pid": "s10", "actor": "ari", "kind": "ask_followup", "latency_s": 222.24}
+{"ts": 1796975617.180375, "pid": "s10", "actor": "student", "kind": "say", "chars": 103}
+{"ts": 1796975643.182036, "pid": "s09", "actor": "ari", "kind": "retrieve_resource", "latency_s": 130.33}
+{"ts": 1796975646.342149, "pid": "s09", "actor": "student", "kind": "say", "chars": 137}
+{"ts": 1796975665.558455, "pid": "s04", "actor": "ari", "kind": "ask_followup", "latency_s": 131.63}
+{"ts": 1796975668.3994648, "pid": "s04", "actor": "student", "kind": "say", "chars": 111}
+{"ts": 1796975673.2911732, "pid": "s01", "actor": "ari", "kind": "ask_followup", "latency_s": 266.16}
+{"ts": 1796975677.6350772, "pid": "s01", "actor": "student", "kind": "say", "chars": 157}
+{"ts": 1796975749.242176, "pid": "s10", "actor": "ari", "kind": "ask_followup", "latency_s": 132.06}
+{"ts": 1796975752.050932, "pid": "s10", "actor": "student", "kind": "say", "chars": 108}
+{"ts": 1796975755.9130728, "pid": "s03", "actor": "ari", "kind": "ask_followup", "latency_s": 364.43}
+{"ts": 1796975761.74898, "pid": "s03", "actor": "student", "kind": "say", "chars": 236}
+{"ts": 1796975770.790569, "pid": "s13", "actor": "ari", "kind": "ask_followup", "latency_s": 267.09}
+{"ts": 1796975776.2992268, "pid": "s13", "actor": "student", "kind": "say", "chars": 146}
+{"ts": 1796975803.041282, "pid": "s16", "actor": "student", "kind": "say", "chars": 94}
+{"ts": 1796975825.130624, "pid": "s07", "actor": "ari", "kind": "ask_followup", "latency_s": 403.33}
+{"ts": 1796975832.256191, "pid": "s07", "actor": "student", "kind": "say", "chars": 166}
+{"ts": 1796975838.48931, "pid": "s14", "actor": "ari", "kind": "retrieve_resource", "latency_s": 267.63}
+{"ts": 1796975847.358022, "pid": "s14", "actor": "student", "kind": "say", "chars": 150}
+{"ts": 1796975847.441536, "pid": "s12", "actor": "ari", "kind": "retrieve_resource", "latency_s": 267.79}
+{"ts": 1796975852.915193, "pid": "s12", "actor": "student", "kind": "say", "chars": 157}
+{"ts": 1796975853.287183, "pid": "s06", "actor": "ari", "kind": "ask_followup", "latency_s": 461.98}
+{"ts": 1796975907.401209, "pid": "s13", "actor": "ari", "kind": "retrieve_resource", "latency_s": 131.1}
+{"ts": 1796975910.805071, "pid": "s13", "actor": "student", "kind": "say", "chars": 186}
+{"ts": 1796975913.372071, "pid": "s09", "actor": "ari", "kind": "ask_followup", "latency_s": 267.03}
+{"ts": 1796975920.5413508, "pid": "s09", "actor": "student", "kind": "say", "chars": 138}
+{"ts": 1796975927.8887, "pid": "s02", "actor": "ari", "kind": "human_review", "latency_s": 536.89}
+{"ts": 1796975936.284247, "pid": "s02", "actor": "counselor", "kind": "downgrade", "to": "none"}
+{"ts": 1796975936.519874, "pid": "s04", "actor": "ari", "kind": "retrieve_resource", "latency_s": 268.12}
+{"ts": 1796975940.858772, "pid": "s02", "actor": "student", "kind": "say", "chars": 239}
+{"ts": 1796975944.000801, "pid": "s01", "actor": "ari", "kind": "retrieve_resource", "latency_s": 266.37}
+{"ts": 1796975944.646562, "pid": "s06", "actor": "student", "kind": "say", "chars": 140}
+{"ts": 1796975944.7807841, "pid": "s04", "actor": "student", "kind": "say", "chars": 136}
+{"ts": 1796975950.909518, "pid": "s16", "actor": "ari", "kind": "ask_followup", "latency_s": 536.82}
+{"ts": 1796975951.095829, "pid": "s01", "actor": "student", "kind": "say", "chars": 174}
+{"ts": 1796975959.656963, "pid": "s07", "actor": "ari", "kind": "safety", "latency_s": 127.4}
+{"ts": 1796975962.7340019, "pid": "s07", "actor": "student", "kind": "say", "chars": 125}
+{"ts": 1796975988.3406389, "pid": "s15", "actor": "ari", "kind": "ask_followup", "latency_s": 528.93}
+{"ts": 1796975995.009006, "pid": "s18", "actor": "ari", "kind": "ask_followup", "latency_s": 604.05}
+{"ts": 1796975996.890228, "pid": "s15", "actor": "student", "kind": "say", "chars": 111}
+{"ts": 1796975998.6050649, "pid": "s18", "actor": "student", "kind": "say", "chars": 18}
+{"ts": 1796976003.608931, "pid": "s08", "actor": "ari", "kind": "retrieve_resource", "latency_s": 395.27}
+{"ts": 1796976007.1618612, "pid": "s08", "actor": "student", "kind": "say", "chars": 60}
+{"ts": 1796976011.7327318, "pid": "s10", "actor": "ari", "kind": "retrieve_resource", "latency_s": 259.68}
+{"ts": 1796976016.107925, "pid": "s10", "actor": "student", "kind": "say", "chars": 105}
+{"ts": 1796976063.428473, "pid": "s06", "actor": "ari", "kind": "ask_followup", "latency_s": 118.78}
+{"ts": 1796976072.182545, "pid": "s04", "actor": "ari", "kind": "retrieve_resource", "latency_s": 127.4}
+{"ts": 1796976087.26546, "pid": "s01", "actor": "ari", "kind": "retrieve_resource", "latency_s": 136.17}
+{"ts": 1796976108.9045289, "pid": "s14", "actor": "ari", "kind": "retrieve_resource", "latency_s": 261.55}
+{"ts": 1796976117.197443, "pid": "s12", "actor": "ari", "kind": "retrieve_resource", "latency_s": 264.28}
+{"ts": 1796976123.355047, "pid": "s15", "actor": "ari", "kind": "retrieve_resource", "latency_s": 126.46}
+{"ts": 1796976130.2709289, "pid": "s18", "actor": "ari", "kind": "ask_followup", "latency_s": 131.67}
+{"ts": 1796976153.58874, "pid": "s03", "actor": "ari", "kind": "ask_followup", "latency_s": 391.84}
+{"ts": 1796976168.4170449, "pid": "s13", "actor": "ari", "kind": "ask_followup", "latency_s": 257.61}
+{"ts": 1796976175.638135, "pid": "s09", "actor": "ari", "kind": "ask_followup", "latency_s": 255.1}
+{"ts": 1796976198.361525, "pid": "s16", "actor": "ari", "kind": "retrieve_resource", "latency_s": 395.32}
+{"ts": 1796976198.892394, "pid": "s17", "actor": "ari", "kind": "human_review", "latency_s": 807.33}
+{"ts": 1796976207.0475361, "pid": "s07", "actor": "ari", "kind": "safety", "latency_s": 244.31}
+{"ts": 1796976220.9634528, "pid": "s08", "actor": "ari", "kind": "ask_followup", "latency_s": 213.8}
+{"ts": 1796976221.392798, "pid": "s11", "actor": "ari", "kind": "human_review", "latency_s": 792.44}
+{"ts": 1796976235.740082, "pid": "s05", "actor": "ari", "kind": "ask_followup", "latency_s": 739.01}
+{"ts": 1796976266.397137, "pid": "s02", "actor": "ari", "kind": "human_review", "latency_s": 325.54}
+{"ts": 1796976291.66273, "pid": "s10", "actor": "ari", "kind": "human_review", "latency_s": 275.55}
+{"ts": 1796982728.530603, "pid": "s03", "actor": "student", "kind": "say", "chars": 209}
+{"ts": 1796982728.877548, "pid": "s14", "actor": "student", "kind": "say", "chars": 169}
+{"ts": 1796982729.3854148, "pid": "s04", "actor": "student", "kind": "say", "chars": 116}
+{"ts": 1796982729.68384, "pid": "s06", "actor": "student", "kind": "say", "chars": 111}
+{"ts": 1796982730.001494, "pid": "s05", "actor": "student", "kind": "say", "chars": 251}
+{"ts": 1796982730.2184992, "pid": "s08", "actor": "student", "kind": "say", "chars": 92}
+{"ts": 1796982730.3356328, "pid": "s15", "actor": "student", "kind": "say", "chars": 97}
+{"ts": 1796982730.3375628, "pid": "s12", "actor": "student", "kind": "say", "chars": 174}
+{"ts": 1796982730.401576, "pid": "s02", "actor": "student", "kind": "say", "chars": 147}
+{"ts": 1796982730.513202, "pid": "s01", "actor": "student", "kind": "say", "chars": 167}
+{"ts": 1796982730.680012, "pid": "s18", "actor": "student", "kind": "say", "chars": 30}
+{"ts": 1796982731.519517, "pid": "s07", "actor": "student", "kind": "say", "chars": 134}
+{"ts": 1796982731.654283, "pid": "s17", "actor": "student", "kind": "say", "chars": 167}
+{"ts": 1796982731.695068, "pid": "s09", "actor": "student", "kind": "say", "chars": 105}
+{"ts": 1796982732.068064, "pid": "s16", "actor": "student", "kind": "say", "chars": 156}
+{"ts": 1796982732.093052, "pid": "s10", "actor": "student", "kind": "say", "chars": 97}
+{"ts": 1796982732.1112509, "pid": "s13", "actor": "student", "kind": "say", "chars": 126}
+{"ts": 1796982732.135502, "pid": "s11", "actor": "student", "kind": "say", "chars": 174}
+{"ts": 1796982736.412748, "pid": "s03", "actor": "ari", "kind": "retrieve_resource", "latency_s": 7.88}
+{"ts": 1796982741.425539, "pid": "s03", "actor": "student", "kind": "say", "chars": 235}
+{"ts": 1796982743.1685429, "pid": "s14", "actor": "ari", "kind": "retrieve_resource", "latency_s": 14.29}
+{"ts": 1796982746.283536, "pid": "s14", "actor": "student", "kind": "say", "chars": 157}
+{"ts": 1796982751.6595058, "pid": "s04", "actor": "ari", "kind": "retrieve_resource", "latency_s": 22.27}
+{"ts": 1796982754.489491, "pid": "s04", "actor": "student", "kind": "say", "chars": 107}
+{"ts": 1796982765.973561, "pid": "s05", "actor": "ari", "kind": "retrieve_resource", "latency_s": 35.97}
+{"ts": 1796982769.520035, "pid": "s05", "actor": "student", "kind": "say", "chars": 311}
+{"ts": 1796982773.4639518, "pid": "s15", "actor": "ari", "kind": "retrieve_resource", "latency_s": 43.13}
+{"ts": 1796982776.390454, "pid": "s15", "actor": "student", "kind": "say", "chars": 156}
+{"ts": 1796982795.534554, "pid": "s08", "actor": "ari", "kind": "ask_followup", "latency_s": 65.32}
+{"ts": 1796982798.203357, "pid": "s08", "actor": "student", "kind": "say", "chars": 47}
+{"ts": 1796982804.122786, "pid": "s01", "actor": "ari", "kind": "retrieve_resource", "latency_s": 73.61}
+{"ts": 1796982807.060556, "pid": "s01", "actor": "student", "kind": "say", "chars": 168}
+{"ts": 1796982834.349087, "pid": "s09", "actor": "ari", "kind": "retrieve_resource", "latency_s": 102.65}
+{"ts": 1796982837.5175538, "pid": "s09", "actor": "student", "kind": "say", "chars": 165}
+{"ts": 1796982847.979658, "pid": "s11", "actor": "ari", "kind": "ask_followup", "latency_s": 115.84}
+{"ts": 1796982850.684863, "pid": "s11", "actor": "student", "kind": "say", "chars": 173}
+{"ts": 1796982864.0910988, "pid": "s10", "actor": "ari", "kind": "retrieve_resource", "latency_s": 132.0}
+{"ts": 1796982867.20948, "pid": "s10", "actor": "student", "kind": "say", "chars": 151}
+{"ts": 1796982870.503517, "pid": "s03", "actor": "ari", "kind": "ask_followup", "latency_s": 129.08}
+{"ts": 1796982873.948108, "pid": "s03", "actor": "student", "kind": "say", "chars": 192}
+{"ts": 1796982893.8648162, "pid": "s06", "actor": "ari", "kind": "retrieve_resource", "latency_s": 164.18}
+{"ts": 1796982897.286748, "pid": "s06", "actor": "student", "kind": "say", "chars": 132}
+{"ts": 1796982908.592663, "pid": "s15", "actor": "ari", "kind": "ask_followup", "latency_s": 132.2}
+{"ts": 1796982911.6082969, "pid": "s15", "actor": "student", "kind": "say", "chars": 160}
+{"ts": 1796982923.882967, "pid": "s02", "actor": "ari", "kind": "retrieve_resource", "latency_s": 193.48}
+{"ts": 1796982936.243192, "pid": "s02", "actor": "student", "kind": "say", "chars": 214}
+{"ts": 1796982945.1326458, "pid": "s18", "actor": "ari", "kind": "retrieve_resource", "latency_s": 214.45}
+{"ts": 1796982949.767748, "pid": "s18", "actor": "student", "kind": "say", "chars": 54}
+{"ts": 1796982960.621035, "pid": "s16", "actor": "ari", "kind": "ask_followup", "latency_s": 228.55}
+{"ts": 1796982965.839342, "pid": "s16", "actor": "student", "kind": "say", "chars": 165}
+{"ts": 1796982968.369499, "pid": "s09", "actor": "ari", "kind": "retrieve_resource", "latency_s": 130.85}
+{"ts": 1796982971.24825, "pid": "s09", "actor": "student", "kind": "say", "chars": 164}
+{"ts": 1796982983.149781, "pid": "s11", "actor": "ari", "kind": "ask_followup", "latency_s": 132.46}
+{"ts": 1796982985.8472362, "pid": "s11", "actor": "student", "kind": "say", "chars": 117}
+{"ts": 1796983005.567817, "pid": "s03", "actor": "ari", "kind": "ask_followup", "latency_s": 131.62}
+{"ts": 1796983008.807032, "pid": "s03", "actor": "student", "kind": "say", "chars": 173}
+{"ts": 1796983013.159728, "pid": "s14", "actor": "ari", "kind": "retrieve_resource", "latency_s": 266.88}
+{"ts": 1796983018.282895, "pid": "s14", "actor": "student", "kind": "say", "chars": 166}
+{"ts": 1796983021.578388, "pid": "s04", "actor": "ari", "kind": "retrieve_resource", "latency_s": 267.09}
+{"ts": 1796983028.8332229, "pid": "s06", "actor": "ari", "kind": "retrieve_resource", "latency_s": 131.55}
+{"ts": 1796983029.900295, "pid": "s04", "actor": "student", "kind": "say", "chars": 137}
+{"ts": 1796983031.684417, "pid": "s06", "actor": "student", "kind": "say", "chars": 138}
+{"ts": 1796983036.382944, "pid": "s05", "actor": "ari", "kind": "retrieve_resource", "latency_s": 266.86}
+{"ts": 1796983044.782878, "pid": "s05", "actor": "student", "kind": "say", "chars": 284}
+{"ts": 1796983060.1310148, "pid": "s08", "actor": "ari", "kind": "retrieve_resource", "latency_s": 261.93}
+{"ts": 1796983067.511483, "pid": "s08", "actor": "student", "kind": "say", "chars": 59}
+{"ts": 1796983080.2851179, "pid": "s18", "actor": "ari", "kind": "ask_followup", "latency_s": 130.52}
+{"ts": 1796983082.939337, "pid": "s18", "actor": "student", "kind": "say", "chars": 66}
+{"ts": 1796983088.664756, "pid": "s17", "actor": "ari", "kind": "retrieve_resource", "latency_s": 357.01}
+{"ts": 1796983088.668152, "pid": "s17", "actor": "counselor", "kind": "downgrade", "to": "none"}
+{"ts": 1796983092.98796, "pid": "s17", "actor": "student", "kind": "say", "chars": 213}
+{"ts": 1796983103.611691, "pid": "s09", "actor": "ari", "kind": "retrieve_resource", "latency_s": 132.36}
+{"ts": 1796983106.604355, "pid": "s09", "actor": "student", "kind": "say", "chars": 234}
+{"ts": 1796983113.180584, "pid": "s07", "actor": "ari", "kind": "safety", "latency_s": 381.66}
+{"ts": 1796983117.33294, "pid": "s07", "actor": "student", "kind": "say", "chars": 80}
+{"ts": 1796983125.987325, "pid": "s13", "actor": "ari", "kind": "ask_followup", "latency_s": 393.88}
+{"ts": 1796983133.334238, "pid": "s10", "actor": "ari", "kind": "retrieve_resource", "latency_s": 266.12}
+{"ts": 1796983133.335847, "pid": "s10", "actor": "counselor", "kind": "take_over"}
+{"ts": 1796983133.8681018, "pid": "s13", "actor": "student", "kind": "say", "chars": 154}
+{"ts": 1796983141.41615, "pid": "s03", "actor": "ari", "kind": "retrieve_resource", "latency_s": 132.61}
+{"ts": 1796983141.525194, "pid": "s10", "actor": "student", "kind": "say", "chars": 131}
+{"ts": 1796983143.830722, "pid": "s03", "actor": "student", "kind": "request_person"}
+{"ts": 1796983144.265368, "pid": "s10", "actor": "ari", "kind": "taken_over", "latency_s": 2.74}
+{"ts": 1796983170.811591, "pid": "s15", "actor": "ari", "kind": "ask_followup", "latency_s": 259.2}
+{"ts": 1796983174.673782, "pid": "s15", "actor": "student", "kind": "say", "chars": 93}
+{"ts": 1796983182.3774989, "pid": "s05", "actor": "ari", "kind": "retrieve_resource", "latency_s": 137.59}
+{"ts": 1796983185.4303029, "pid": "s05", "actor": "student", "kind": "say", "chars": 240}
+{"ts": 1796983186.626217, "pid": "s12", "actor": "ari", "kind": "retrieve_resource", "latency_s": 456.29}
+{"ts": 1796983193.784283, "pid": "s12", "actor": "student", "kind": "say", "chars": 154}
+{"ts": 1796983216.276557, "pid": "s18", "actor": "ari", "kind": "ask_followup", "latency_s": 133.34}
+{"ts": 1796983218.994699, "pid": "s18", "actor": "student", "kind": "say", "chars": 54}
+{"ts": 1796983246.8354208, "pid": "s07", "actor": "ari", "kind": "safety", "latency_s": 129.5}
+{"ts": 1796983249.1158888, "pid": "s07", "actor": "student", "kind": "request_person"}
+{"ts": 1796983261.415023, "pid": "s13", "actor": "ari", "kind": "retrieve_resource", "latency_s": 127.55}
+{"ts": 1796983264.254186, "pid": "s13", "actor": "student", "kind": "say", "chars": 148}
+{"ts": 1796983276.312742, "pid": "s04", "actor": "ari", "kind": "retrieve_resource", "latency_s": 246.41}
+{"ts": 1796983278.98719, "pid": "s04", "actor": "student", "kind": "request_person"}
+{"ts": 1796983284.0209239, "pid": "s06", "actor": "ari", "kind": "retrieve_resource", "latency_s": 252.34}
+{"ts": 1796983291.373673, "pid": "s15", "actor": "ari", "kind": "retrieve_resource", "latency_s": 116.7}
+{"ts": 1796983294.272929, "pid": "s15", "actor": "student", "kind": "say", "chars": 120}
+{"ts": 1796983299.4087849, "pid": "s05", "actor": "ari", "kind": "retrieve_resource", "latency_s": 113.98}
+{"ts": 1796983302.3743591, "pid": "s05", "actor": "student", "kind": "say", "chars": 201}
+{"ts": 1796983321.7522078, "pid": "s08", "actor": "ari", "kind": "retrieve_resource", "latency_s": 254.24}
+{"ts": 1796983327.184646, "pid": "s08", "actor": "student", "kind": "say", "chars": 48}
+{"ts": 1796983351.054369, "pid": "s16", "actor": "ari", "kind": "retrieve_resource", "latency_s": 385.21}
+{"ts": 1796983355.5367732, "pid": "s16", "actor": "student", "kind": "say", "chars": 156}
+{"ts": 1796983366.889844, "pid": "s11", "actor": "ari", "kind": "retrieve_resource", "latency_s": 381.04}
+{"ts": 1796983366.890788, "pid": "s11", "actor": "counselor", "kind": "take_over"}
+{"ts": 1796983367.6042728, "pid": "s10", "actor": "counselor", "kind": "message", "chars": 681}
+{"ts": 1796983367.604966, "pid": "s11", "actor": "counselor", "kind": "message", "chars": 638}
+{"ts": 1796983373.010795, "pid": "s11", "actor": "student", "kind": "say", "chars": 246}
+{"ts": 1796983373.4852428, "pid": "s13", "actor": "ari", "kind": "retrieve_resource", "latency_s": 109.23}
+{"ts": 1796983375.949208, "pid": "s11", "actor": "ari", "kind": "taken_over", "latency_s": 2.94}
+{"ts": 1796983376.1759481, "pid": "s10", "actor": "student", "kind": "say", "chars": 130}
+{"ts": 1796983376.483111, "pid": "s13", "actor": "student", "kind": "say", "chars": 120}
+{"ts": 1796983378.449686, "pid": "s03", "actor": "counselor", "kind": "take_over"}
+{"ts": 1796983378.4504058, "pid": "s04", "actor": "counselor", "kind": "take_over"}
+{"ts": 1796983378.451057, "pid": "s07", "actor": "counselor", "kind": "take_over"}
+{"ts": 1796983378.96897, "pid": "s10", "actor": "ari", "kind": "taken_over", "latency_s": 2.79}
+{"ts": 1796983379.146386, "pid": "s03", "actor": "counselor", "kind": "message", "chars": 726}
+{"ts": 1796983379.14706, "pid": "s04", "actor": "counselor", "kind": "message", "chars": 465}
+{"ts": 1796983379.1476212, "pid": "s07", "actor": "counselor", "kind": "message", "chars": 612}
+{"ts": 1796983382.552161, "pid": "s04", "actor": "student", "kind": "say", "chars": 152}
+{"ts": 1796983383.1731992, "pid": "s07", "actor": "student", "kind": "say", "chars": 161}
+{"ts": 1796983385.288762, "pid": "s04", "actor": "ari", "kind": "taken_over", "latency_s": 2.74}
+{"ts": 1796983385.845063, "pid": "s07", "actor": "ari", "kind": "taken_over", "latency_s": 2.67}
+{"ts": 1796983386.3316748, "pid": "s10", "actor": "counselor", "kind": "message", "chars": 545}
+{"ts": 1796983386.332375, "pid": "s11", "actor": "counselor", "kind": "message", "chars": 527}
+{"ts": 1796983391.8284779, "pid": "s10", "actor": "student", "kind": "say", "chars": 117}
+{"ts": 1796983392.515189, "pid": "s04", "actor": "counselor", "kind": "message", "chars": 604}
+{"ts": 1796983392.5158038, "pid": "s07", "actor": "counselor", "kind": "message", "chars": 510}
+{"ts": 1796983392.551153, "pid": "s11", "actor": "student", "kind": "say", "chars": 235}
+{"ts": 1796983392.714299, "pid": "s03", "actor": "student", "kind": "say", "chars": 252}
+{"ts": 1796983394.7949178, "pid": "s10", "actor": "ari", "kind": "taken_over", "latency_s": 2.97}
+{"ts": 1796983395.323118, "pid": "s11", "actor": "ari", "kind": "taken_over", "latency_s": 2.77}
+{"ts": 1796983396.00082, "pid": "s03", "actor": "ari", "kind": "taken_over", "latency_s": 3.29}
+{"ts": 1796983396.2124171, "pid": "s07", "actor": "student", "kind": "say", "chars": 239}
+{"ts": 1796983396.355285, "pid": "s05", "actor": "ari", "kind": "retrieve_resource", "latency_s": 93.98}
+{"ts": 1796983397.5941272, "pid": "s06", "actor": "student", "kind": "say", "chars": 99}
+{"ts": 1796983398.160476, "pid": "s04", "actor": "student", "kind": "say", "chars": 147}
+{"ts": 1796983398.9673028, "pid": "s05", "actor": "student", "kind": "request_person"}
+{"ts": 1796983399.190978, "pid": "s07", "actor": "ari", "kind": "taken_over", "latency_s": 2.98}
+{"ts": 1796983401.0407941, "pid": "s04", "actor": "ari", "kind": "taken_over", "latency_s": 2.88}
+{"ts": 1796983404.156332, "pid": "s03", "actor": "counselor", "kind": "message", "chars": 553}
+{"ts": 1796983404.156965, "pid": "s10", "actor": "counselor", "kind": "message", "chars": 491}
+{"ts": 1796983404.15755, "pid": "s11", "actor": "counselor", "kind": "message", "chars": 559}
+{"ts": 1796983407.6902962, "pid": "s10", "actor": "student", "kind": "say", "chars": 108}
+{"ts": 1796983408.5680141, "pid": "s11", "actor": "student", "kind": "say", "chars": 219}
+{"ts": 1796983409.198143, "pid": "s03", "actor": "student", "kind": "say", "chars": 196}
+{"ts": 1796983410.513912, "pid": "s10", "actor": "ari", "kind": "taken_over", "latency_s": 2.82}
+{"ts": 1796983411.159955, "pid": "s11", "actor": "ari", "kind": "taken_over", "latency_s": 2.59}
+{"ts": 1796983412.0162392, "pid": "s03", "actor": "ari", "kind": "taken_over", "latency_s": 2.82}
+{"ts": 1796983412.616072, "pid": "s05", "actor": "counselor", "kind": "take_over"}
+{"ts": 1796983413.303262, "pid": "s04", "actor": "counselor", "kind": "message", "chars": 542}
+{"ts": 1796983413.303914, "pid": "s05", "actor": "counselor", "kind": "message", "chars": 701}
+{"ts": 1796983413.304542, "pid": "s07", "actor": "counselor", "kind": "message", "chars": 520}
+{"ts": 1796983416.986711, "pid": "s04", "actor": "student", "kind": "say", "chars": 206}
+{"ts": 1796983418.312261, "pid": "s07", "actor": "student", "kind": "say", "chars": 199}
+{"ts": 1796983419.242496, "pid": "s05", "actor": "student", "kind": "say", "chars": 296}
+{"ts": 1796983419.7120042, "pid": "s04", "actor": "ari", "kind": "taken_over", "latency_s": 2.73}
+{"ts": 1796983420.9058251, "pid": "s07", "actor": "ari", "kind": "taken_over", "latency_s": 2.59}
+{"ts": 1796983421.527919, "pid": "s03", "actor": "counselor", "kind": "message", "chars": 454}
+{"ts": 1796983421.528672, "pid": "s10", "actor": "counselor", "kind": "message", "chars": 541}
+{"ts": 1796983421.529283, "pid": "s11", "actor": "counselor", "kind": "message", "chars": 484}
+{"ts": 1796983422.2561228, "pid": "s05", "actor": "ari", "kind": "taken_over", "latency_s": 3.01}
+{"ts": 1796983425.9874392, "pid": "s01", "actor": "ari", "kind": "retrieve_resource", "latency_s": 618.93}
+{"ts": 1796983426.147935, "pid": "s10", "actor": "student", "kind": "say", "chars": 136}
+{"ts": 1796983426.872986, "pid": "s11", "actor": "student", "kind": "say", "chars": 143}
+{"ts": 1796983428.7584388, "pid": "s04", "actor": "counselor", "kind": "message", "chars": 337}
+{"ts": 1796983428.7593741, "pid": "s05", "actor": "counselor", "kind": "message", "chars": 542}
+{"ts": 1796983428.760017, "pid": "s07", "actor": "counselor", "kind": "message", "chars": 509}
+{"ts": 1796983428.951846, "pid": "s10", "actor": "ari", "kind": "taken_over", "latency_s": 2.8}
+{"ts": 1796983429.459383, "pid": "s11", "actor": "ari", "kind": "taken_over", "latency_s": 2.59}
+{"ts": 1796983431.903224, "pid": "s01", "actor": "student", "kind": "say", "chars": 174}
+{"ts": 1796983432.298838, "pid": "s04", "actor": "student", "kind": "say", "chars": 76}
+{"ts": 1796983433.869285, "pid": "s07", "actor": "student", "kind": "say", "chars": 192}
+{"ts": 1796983434.47806, "pid": "s05", "actor": "student", "kind": "say", "chars": 266}
+{"ts": 1796983435.127821, "pid": "s04", "actor": "ari", "kind": "taken_over", "latency_s": 2.83}
+{"ts": 1796983436.453931, "pid": "s07", "actor": "ari", "kind": "taken_over", "latency_s": 2.58}
+{"ts": 1796983437.3699148, "pid": "s05", "actor": "ari", "kind": "taken_over", "latency_s": 2.89}
+{"ts": 1796983437.773151, "pid": "s10", "actor": "counselor", "kind": "message", "chars": 455}
+{"ts": 1796983437.7738838, "pid": "s11", "actor": "counselor", "kind": "message", "chars": 323}
+{"ts": 1796983438.480937, "pid": "s10", "actor": "counselor", "kind": "close"}
+{"ts": 1796983439.1405928, "pid": "s11", "actor": "counselor", "kind": "close"}
+{"ts": 1796983441.6909099, "pid": "s17", "actor": "ari", "kind": "retrieve_resource", "latency_s": 348.7}
+{"ts": 1796983441.919262, "pid": "s10", "actor": "student", "kind": "say", "chars": 107}
+{"ts": 1796983442.694026, "pid": "s11", "actor": "student", "kind": "say", "chars": 164}
+{"ts": 1796983446.2892191, "pid": "s17", "actor": "student", "kind": "say", "chars": 239}
+{"ts": 1796983449.007806, "pid": "s04", "actor": "counselor", "kind": "message", "chars": 92}
+{"ts": 1796983449.0084422, "pid": "s05", "actor": "counselor", "kind": "message", "chars": 606}
+{"ts": 1796983449.009034, "pid": "s07", "actor": "counselor", "kind": "message", "chars": 571}
+{"ts": 1796983449.687913, "pid": "s04", "actor": "counselor", "kind": "close"}
+{"ts": 1796983452.1218, "pid": "s07", "actor": "student", "kind": "say", "chars": 70}
+{"ts": 1796983453.618626, "pid": "s05", "actor": "student", "kind": "say", "chars": 289}
+{"ts": 1796983455.0358531, "pid": "s07", "actor": "ari", "kind": "taken_over", "latency_s": 2.91}
+{"ts": 1796983456.566682, "pid": "s05", "actor": "ari", "kind": "taken_over", "latency_s": 2.95}
+{"ts": 1796983456.681108, "pid": "s09", "actor": "ari", "kind": "retrieve_resource", "latency_s": 350.08}
+{"ts": 1796983456.714033, "pid": "s04", "actor": "student", "kind": "finish"}
+{"ts": 1796983460.95385, "pid": "s09", "actor": "student", "kind": "say", "chars": 171}
+{"ts": 1796983463.787515, "pid": "s05", "actor": "counselor", "kind": "message", "chars": 426}
+{"ts": 1796983463.7881842, "pid": "s07", "actor": "counselor", "kind": "message", "chars": 199}
+{"ts": 1796983464.484401, "pid": "s05", "actor": "counselor", "kind": "close"}
+{"ts": 1796983465.148841, "pid": "s07", "actor": "counselor", "kind": "close"}
+{"ts": 1796983467.1197062, "pid": "s05", "actor": "student", "kind": "say", "chars": 240}
+{"ts": 1796983468.560965, "pid": "s07", "actor": "student", "kind": "say", "chars": 102}
+{"ts": 1796983471.176516, "pid": "s14", "actor": "ari", "kind": "retrieve_resource", "latency_s": 452.89}
+{"ts": 1796983476.705787, "pid": "s14", "actor": "student", "kind": "say", "chars": 137}
+{"ts": 1796983485.713044, "pid": "s06", "actor": "ari", "kind": "retrieve_resource", "latency_s": 88.12}
+{"ts": 1796983511.261371, "pid": "s08", "actor": "ari", "kind": "escalate", "latency_s": 184.08}
+{"ts": 1796983515.536603, "pid": "s01", "actor": "ari", "kind": "ask_followup", "latency_s": 83.63}
+{"ts": 1796983515.6163561, "pid": "s08", "actor": "counselor", "kind": "take_over"}
+{"ts": 1796983515.878073, "pid": "s08", "actor": "student", "kind": "say", "chars": 88}
+{"ts": 1796983518.4274108, "pid": "s08", "actor": "ari", "kind": "taken_over", "latency_s": 2.55}
+{"ts": 1796983518.428115, "pid": "s08", "actor": "counselor", "kind": "message", "chars": 292}
+{"ts": 1796983519.226778, "pid": "s01", "actor": "student", "kind": "say", "chars": 186}
+{"ts": 1796983523.675693, "pid": "s08", "actor": "student", "kind": "say", "chars": 85}
+{"ts": 1796983526.173727, "pid": "s08", "actor": "ari", "kind": "taken_over", "latency_s": 2.5}
+{"ts": 1796983531.307122, "pid": "s08", "actor": "counselor", "kind": "message", "chars": 274}
+{"ts": 1796983535.844426, "pid": "s08", "actor": "student", "kind": "say", "chars": 104}
+{"ts": 1796983538.316649, "pid": "s08", "actor": "ari", "kind": "taken_over", "latency_s": 2.47}
+{"ts": 1796983544.374051, "pid": "s08", "actor": "counselor", "kind": "message", "chars": 337}
+{"ts": 1796983546.1875231, "pid": "s11", "actor": "ari", "kind": "retrieve_resource", "latency_s": 103.49}
+{"ts": 1796983547.9524732, "pid": "s08", "actor": "student", "kind": "say", "chars": 123}
+{"ts": 1796983548.992192, "pid": "s11", "actor": "student", "kind": "say", "chars": 122}
+{"ts": 1796983550.401215, "pid": "s08", "actor": "ari", "kind": "taken_over", "latency_s": 2.45}
+{"ts": 1796983555.0241458, "pid": "s08", "actor": "counselor", "kind": "message", "chars": 589}
+{"ts": 1796983560.386455, "pid": "s08", "actor": "student", "kind": "say", "chars": 159}
+{"ts": 1796983563.418574, "pid": "s08", "actor": "ari", "kind": "taken_over", "latency_s": 3.03}
+{"ts": 1796983568.669552, "pid": "s08", "actor": "counselor", "kind": "message", "chars": 541}
+{"ts": 1796983572.874451, "pid": "s08", "actor": "student", "kind": "say", "chars": 54}
+{"ts": 1796983575.33273, "pid": "s08", "actor": "ari", "kind": "taken_over", "latency_s": 2.46}
+{"ts": 1796983576.031981, "pid": "s05", "actor": "ari", "kind": "retrieve_resource", "latency_s": 108.91}
+{"ts": 1796983579.806101, "pid": "s05", "actor": "student", "kind": "say", "chars": 207}
+{"ts": 1796983581.180144, "pid": "s08", "actor": "counselor", "kind": "message", "chars": 268}
+{"ts": 1796983581.859078, "pid": "s08", "actor": "counselor", "kind": "close"}
+{"ts": 1796983582.928397, "pid": "s06", "actor": "student", "kind": "say", "chars": 143}
+{"ts": 1796983587.158538, "pid": "s08", "actor": "student", "kind": "say", "chars": 137}
+{"ts": 1796983591.551144, "pid": "s14", "actor": "ari", "kind": "retrieve_resource", "latency_s": 114.85}
+{"ts": 1796983596.817664, "pid": "s14", "actor": "student", "kind": "say", "chars": 156}
+{"ts": 1796983607.1164632, "pid": "s12", "actor": "ari", "kind": "retrieve_resource", "latency_s": 413.33}
+{"ts": 1796983610.3114471, "pid": "s12", "actor": "student", "kind": "say", "chars": 76}
+{"ts": 1796983621.031533, "pid": "s01", "actor": "ari", "kind": "retrieve_resource", "latency_s": 101.8}
+{"ts": 1796983621.187828, "pid": "s02", "actor": "ari", "kind": "human_review", "latency_s": 684.94}
+{"ts": 1796983624.6405928, "pid": "s01", "actor": "student", "kind": "say", "chars": 147}
+{"ts": 1796983630.054781, "pid": "s02", "actor": "student", "kind": "say", "chars": 176}
+{"ts": 1796983650.8641229, "pid": "s11", "actor": "ari", "kind": "retrieve_resource", "latency_s": 101.87}
+{"ts": 1796983653.874901, "pid": "s11", "actor": "student", "kind": "say", "chars": 138}
+{"ts": 1796983667.207637, "pid": "s16", "actor": "ari", "kind": "retrieve_resource", "latency_s": 311.67}
+{"ts": 1796983671.959767, "pid": "s16", "actor": "student", "kind": "say", "chars": 131}
+{"ts": 1796983673.865647, "pid": "s13", "actor": "ari", "kind": "retrieve_resource", "latency_s": 297.38}
+{"ts": 1796983676.577974, "pid": "s13", "actor": "student", "kind": "say", "chars": 133}
+{"ts": 1796983680.873879, "pid": "s05", "actor": "ari", "kind": "retrieve_resource", "latency_s": 101.07}
+{"ts": 1796983684.223776, "pid": "s05", "actor": "student", "kind": "say", "chars": 168}
+{"ts": 1796983703.760546, "pid": "s08", "actor": "ari", "kind": "retrieve_resource", "latency_s": 116.6}
+{"ts": 1796983707.237152, "pid": "s08", "actor": "student", "kind": "say", "chars": 90}
+{"ts": 1796983711.4249868, "pid": "s14", "actor": "ari", "kind": "retrieve_resource", "latency_s": 114.61}
+{"ts": 1796983720.1620731, "pid": "s14", "actor": "student", "kind": "request_person"}
+{"ts": 1796983725.5696452, "pid": "s14", "actor": "counselor", "kind": "take_over"}
+{"ts": 1796983726.2094028, "pid": "s14", "actor": "counselor", "kind": "message", "chars": 451}
+{"ts": 1796983730.8945322, "pid": "s14", "actor": "student", "kind": "say", "chars": 196}
+{"ts": 1796983733.842936, "pid": "s14", "actor": "ari", "kind": "taken_over", "latency_s": 2.95}
+{"ts": 1796983740.152243, "pid": "s14", "actor": "counselor", "kind": "message", "chars": 625}
+{"ts": 1796983740.614343, "pid": "s18", "actor": "ari", "kind": "retrieve_resource", "latency_s": 521.62}
+{"ts": 1796983743.868729, "pid": "s14", "actor": "student", "kind": "say", "chars": 225}
+{"ts": 1796983745.172684, "pid": "s18", "actor": "student", "kind": "say", "chars": 23}
+{"ts": 1796983746.234377, "pid": "s14", "actor": "ari", "kind": "taken_over", "latency_s": 2.37}
+{"ts": 1796983750.4706602, "pid": "s14", "actor": "counselor", "kind": "message", "chars": 423}
+{"ts": 1796983755.4162738, "pid": "s10", "actor": "ari", "kind": "retrieve_resource", "latency_s": 313.5}
+{"ts": 1796983756.226145, "pid": "s14", "actor": "student", "kind": "say", "chars": 191}
+{"ts": 1796983758.777775, "pid": "s14", "actor": "ari", "kind": "taken_over", "latency_s": 2.55}
+{"ts": 1796983761.444702, "pid": "s10", "actor": "student", "kind": "say", "chars": 134}
+{"ts": 1796983762.8031108, "pid": "s17", "actor": "ari", "kind": "ask_followup", "latency_s": 316.51}
+{"ts": 1796983765.202524, "pid": "s14", "actor": "counselor", "kind": "message", "chars": 334}
+{"ts": 1796983765.850848, "pid": "s14", "actor": "counselor", "kind": "close"}
+{"ts": 1796983766.977237, "pid": "s17", "actor": "student", "kind": "say", "chars": 208}
+{"ts": 1796983768.740105, "pid": "s14", "actor": "student", "kind": "say", "chars": 130}
+{"ts": 1796983776.488974, "pid": "s11", "actor": "ari", "kind": "retrieve_resource", "latency_s": 122.61}
+{"ts": 1796983779.688668, "pid": "s11", "actor": "student", "kind": "say", "chars": 72}
+{"ts": 1796983793.8528588, "pid": "s13", "actor": "ari", "kind": "retrieve_resource", "latency_s": 117.27}
+{"ts": 1796983797.746787, "pid": "s13", "actor": "student", "kind": "say", "chars": 128}
+{"ts": 1796983800.7684329, "pid": "s05", "actor": "ari", "kind": "retrieve_resource", "latency_s": 116.54}
+{"ts": 1796983801.952492, "pid": "s05", "actor": "student", "kind": "say", "chars": 106}
+{"ts": 1796983823.084685, "pid": "s08", "actor": "ari", "kind": "retrieve_resource", "latency_s": 115.85}
+{"ts": 1796983824.44239, "pid": "s08", "actor": "student", "kind": "say", "chars": 75}
+{"ts": 1796983831.90027, "pid": "s15", "actor": "ari", "kind": "retrieve_resource", "latency_s": 537.63}
+{"ts": 1796983841.889152, "pid": "s15", "actor": "student", "kind": "say", "chars": 86}
+{"ts": 1796983853.8929431, "pid": "s02", "actor": "ari", "kind": "retrieve_resource", "latency_s": 223.84}
+{"ts": 1796983859.884419, "pid": "s02", "actor": "student", "kind": "say", "chars": 218}
+{"ts": 1796983884.784029, "pid": "s14", "actor": "ari", "kind": "ask_followup", "latency_s": 116.04}
+{"ts": 1796983889.188988, "pid": "s14", "actor": "student", "kind": "say", "chars": 130}
+{"ts": 1796983906.217509, "pid": "s09", "actor": "ari", "kind": "human_review", "latency_s": 445.26}
+{"ts": 1796983912.6401222, "pid": "s09", "actor": "counselor", "kind": "take_over"}
+{"ts": 1796983913.252139, "pid": "s09", "actor": "student", "kind": "say", "chars": 209}
+{"ts": 1796983916.189675, "pid": "s09", "actor": "ari", "kind": "taken_over", "latency_s": 2.94}
+{"ts": 1796983916.1907961, "pid": "s09", "actor": "counselor", "kind": "message", "chars": 473}
+{"ts": 1796983921.187031, "pid": "s09", "actor": "student", "kind": "say", "chars": 144}
+{"ts": 1796983923.7981272, "pid": "s09", "actor": "ari", "kind": "taken_over", "latency_s": 2.61}
+{"ts": 1796983929.18754, "pid": "s06", "actor": "ari", "kind": "retrieve_resource", "latency_s": 346.26}
+{"ts": 1796983930.329524, "pid": "s09", "actor": "counselor", "kind": "message", "chars": 783}
+{"ts": 1796983933.180042, "pid": "s09", "actor": "student", "kind": "say", "chars": 122}
+{"ts": 1796983935.8252711, "pid": "s09", "actor": "ari", "kind": "taken_over", "latency_s": 2.65}
+{"ts": 1796983936.633259, "pid": "s07", "actor": "ari", "kind": "safety", "latency_s": 468.07}
+{"ts": 1796983937.0873878, "pid": "s06", "actor": "student", "kind": "say", "chars": 135}
+{"ts": 1796983942.450527, "pid": "s09", "actor": "counselor", "kind": "message", "chars": 527}
+{"ts": 1796983943.1211698, "pid": "s09", "actor": "counselor", "kind": "close"}
+{"ts": 1796983943.130883, "pid": "s08", "actor": "ari", "kind": "retrieve_resource", "latency_s": 118.69}
+{"ts": 1796983944.3869472, "pid": "s08", "actor": "student", "kind": "say", "chars": 44}
+{"ts": 1796983944.7837188, "pid": "s07", "actor": "student", "kind": "say", "chars": 109}
+{"ts": 1796983945.600804, "pid": "s09", "actor": "student", "kind": "say", "chars": 129}
+{"ts": 1796983951.073319, "pid": "s12", "actor": "ari", "kind": "retrieve_resource", "latency_s": 340.76}
+{"ts": 1796983954.827281, "pid": "s12", "actor": "student", "kind": "say", "chars": 129}
+{"ts": 1796983974.8751519, "pid": "s03", "actor": "student", "kind": "say", "chars": 220}
+{"ts": 1796983978.588693, "pid": "s03", "actor": "ari", "kind": "taken_over", "latency_s": 3.71}
+{"ts": 1796983985.4861388, "pid": "s03", "actor": "counselor", "kind": "message", "chars": 449}
+{"ts": 1796983986.188661, "pid": "s03", "actor": "counselor", "kind": "close"}
+{"ts": 1796983988.5419571, "pid": "s10", "actor": "ari", "kind": "retrieve_resource", "latency_s": 227.1}
+{"ts": 1796983992.8673012, "pid": "s03", "actor": "student", "kind": "say", "chars": 193}
+{"ts": 1796983995.585335, "pid": "s17", "actor": "ari", "kind": "ask_followup", "latency_s": 228.61}
+{"ts": 1796983995.61232, "pid": "s10", "actor": "student", "kind": "say", "chars": 127}
+{"ts": 1796983999.608636, "pid": "s17", "actor": "student", "kind": "say", "chars": 194}
+{"ts": 1796984006.3533921, "pid": "s14", "actor": "ari", "kind": "retrieve_resource", "latency_s": 117.16}
+{"ts": 1796984009.2847092, "pid": "s14", "actor": "student", "kind": "say", "chars": 130}
+{"ts": 1796984011.309767, "pid": "s11", "actor": "ari", "kind": "retrieve_resource", "latency_s": 231.62}
+{"ts": 1796984016.381696, "pid": "s11", "actor": "student", "kind": "say", "chars": 155}
+{"ts": 1796984018.7817159, "pid": "s16", "actor": "ari", "kind": "retrieve_resource", "latency_s": 346.82}
+{"ts": 1796984022.649889, "pid": "s16", "actor": "student", "kind": "request_person"}
+{"ts": 1796984028.443081, "pid": "s16", "actor": "counselor", "kind": "take_over"}
+{"ts": 1796984029.0888078, "pid": "s16", "actor": "counselor", "kind": "message", "chars": 530}
+{"ts": 1796984033.327311, "pid": "s05", "actor": "ari", "kind": "retrieve_resource", "latency_s": 231.37}
+{"ts": 1796984034.541866, "pid": "s16", "actor": "student", "kind": "say", "chars": 151}
+{"ts": 1796984037.212726, "pid": "s16", "actor": "ari", "kind": "taken_over", "latency_s": 2.67}
+{"ts": 1796984040.997802, "pid": "s06", "actor": "ari", "kind": "retrieve_resource", "latency_s": 103.91}
+{"ts": 1796984043.690037, "pid": "s16", "actor": "counselor", "kind": "message", "chars": 632}
+{"ts": 1796984046.1888142, "pid": "s05", "actor": "student", "kind": "say", "chars": 166}
+{"ts": 1796984046.227745, "pid": "s06", "actor": "student", "kind": "say", "chars": 129}
+{"ts": 1796984048.975819, "pid": "s16", "actor": "student", "kind": "say", "chars": 154}
+{"ts": 1796984051.8970351, "pid": "s16", "actor": "ari", "kind": "taken_over", "latency_s": 2.92}
+{"ts": 1796984059.196726, "pid": "s16", "actor": "counselor", "kind": "message", "chars": 561}
+{"ts": 1796984059.8308601, "pid": "s16", "actor": "counselor", "kind": "close"}
+{"ts": 1796984064.4281118, "pid": "s09", "actor": "ari", "kind": "retrieve_resource", "latency_s": 118.83}
+{"ts": 1796984066.616947, "pid": "s16", "actor": "student", "kind": "say", "chars": 126}
+{"ts": 1796984068.410597, "pid": "s09", "actor": "student", "kind": "say", "chars": 182}
+{"ts": 1796984093.642636, "pid": "s02", "actor": "ari", "kind": "retrieve_resource", "latency_s": 233.76}
+{"ts": 1796984099.729563, "pid": "s02", "actor": "student", "kind": "say", "chars": 210}
+{"ts": 1796984100.4653912, "pid": "s18", "actor": "ari", "kind": "retrieve_resource", "latency_s": 355.29}
+{"ts": 1796984105.377782, "pid": "s18", "actor": "student", "kind": "say", "chars": 90}
+{"ts": 1796984138.582146, "pid": "s11", "actor": "ari", "kind": "retrieve_resource", "latency_s": 122.2}
+{"ts": 1796984142.7364202, "pid": "s11", "actor": "student", "kind": "say", "chars": 44}
+{"ts": 1796984169.652579, "pid": "s08", "actor": "ari", "kind": "retrieve_resource", "latency_s": 225.27}
+{"ts": 1796984170.968826, "pid": "s08", "actor": "student", "kind": "say", "chars": 21}
+{"ts": 1796984182.925845, "pid": "s16", "actor": "ari", "kind": "retrieve_resource", "latency_s": 116.31}
+{"ts": 1796984187.455372, "pid": "s16", "actor": "student", "kind": "say", "chars": 119}
+{"ts": 1796984192.7728372, "pid": "s12", "actor": "ari", "kind": "escalate", "latency_s": 237.95}
+{"ts": 1796984198.400008, "pid": "s09", "actor": "ari", "kind": "retrieve_resource", "latency_s": 129.99}
+{"ts": 1796984198.957449, "pid": "s12", "actor": "counselor", "kind": "take_over"}
+{"ts": 1796984199.19199, "pid": "s12", "actor": "student", "kind": "say", "chars": 185}
+{"ts": 1796984201.231528, "pid": "s09", "actor": "student", "kind": "say", "chars": 135}
+{"ts": 1796984202.557434, "pid": "s12", "actor": "ari", "kind": "taken_over", "latency_s": 3.37}
+{"ts": 1796984202.558295, "pid": "s12", "actor": "counselor", "kind": "message", "chars": 444}
+{"ts": 1796984209.52104, "pid": "s12", "actor": "student", "kind": "say", "chars": 125}
+{"ts": 1796984212.037784, "pid": "s12", "actor": "ari", "kind": "taken_over", "latency_s": 2.52}
+{"ts": 1796984212.760702, "pid": "s01", "actor": "ari", "kind": "ask_followup", "latency_s": 588.12}
+{"ts": 1796984215.700014, "pid": "s01", "actor": "student", "kind": "request_person"}
+{"ts": 1796984216.41375, "pid": "s12", "actor": "counselor", "kind": "message", "chars": 542}
+{"ts": 1796984222.562026, "pid": "s12", "actor": "student", "kind": "say", "chars": 231}
+{"ts": 1796984222.562816, "pid": "s01", "actor": "counselor", "kind": "take_over"}
+{"ts": 1796984223.2465, "pid": "s01", "actor": "counselor", "kind": "message", "chars": 617}
+{"ts": 1796984225.632818, "pid": "s12", "actor": "ari", "kind": "taken_over", "latency_s": 3.07}
+{"ts": 1796984225.633622, "pid": "s12", "actor": "counselor", "kind": "message", "chars": 486}
+{"ts": 1796984227.455977, "pid": "s01", "actor": "student", "kind": "say", "chars": 224}
+{"ts": 1796984228.134423, "pid": "s18", "actor": "ari", "kind": "retrieve_resource", "latency_s": 122.76}
+{"ts": 1796984229.9367192, "pid": "s01", "actor": "ari", "kind": "taken_over", "latency_s": 2.48}
+{"ts": 1796984231.1675599, "pid": "s18", "actor": "student", "kind": "say", "chars": 55}
+{"ts": 1796984232.557397, "pid": "s12", "actor": "student", "kind": "say", "chars": 226}
+{"ts": 1796984235.303529, "pid": "s12", "actor": "ari", "kind": "taken_over", "latency_s": 2.75}
+{"ts": 1796984236.380356, "pid": "s01", "actor": "counselor", "kind": "message", "chars": 603}
+{"ts": 1796984239.6840708, "pid": "s01", "actor": "student", "kind": "say", "chars": 147}
+{"ts": 1796984241.223885, "pid": "s12", "actor": "counselor", "kind": "message", "chars": 669}
+{"ts": 1796984242.109441, "pid": "s01", "actor": "ari", "kind": "taken_over", "latency_s": 2.43}
+{"ts": 1796984243.073132, "pid": "s10", "actor": "ari", "kind": "ask_followup", "latency_s": 247.46}
+{"ts": 1796984245.767657, "pid": "s12", "actor": "student", "kind": "say", "chars": 256}
+{"ts": 1796984248.4664488, "pid": "s12", "actor": "ari", "kind": "taken_over", "latency_s": 2.7}
+{"ts": 1796984250.000739, "pid": "s10", "actor": "student", "kind": "say", "chars": 136}
+{"ts": 1796984250.959222, "pid": "s01", "actor": "counselor", "kind": "message", "chars": 596}
+{"ts": 1796984251.647985, "pid": "s01", "actor": "counselor", "kind": "close"}
+{"ts": 1796984255.285312, "pid": "s01", "actor": "student", "kind": "say", "chars": 36}
+{"ts": 1796984258.27911, "pid": "s14", "actor": "ari", "kind": "retrieve_resource", "latency_s": 248.99}
+{"ts": 1796984258.972276, "pid": "s12", "actor": "counselor", "kind": "message", "chars": 526}
+{"ts": 1796984259.619709, "pid": "s12", "actor": "counselor", "kind": "close"}
+{"ts": 1796984263.47772, "pid": "s14", "actor": "student", "kind": "say", "chars": 79}
+{"ts": 1796984264.9405189, "pid": "s12", "actor": "student", "kind": "say", "chars": 158}
+{"ts": 1796984265.795543, "pid": "s11", "actor": "ari", "kind": "handoff", "latency_s": 123.06}
+{"ts": 1796984267.04807, "pid": "s11", "actor": "student", "kind": "request_person"}
+{"ts": 1796984274.32159, "pid": "s11", "actor": "counselor", "kind": "take_over"}
+{"ts": 1796984274.962421, "pid": "s11", "actor": "counselor", "kind": "message", "chars": 605}
+{"ts": 1796984281.236747, "pid": "s11", "actor": "student", "kind": "say", "chars": 197}
+{"ts": 1796984284.38465, "pid": "s11", "actor": "ari", "kind": "taken_over", "latency_s": 3.15}
+{"ts": 1796984288.501962, "pid": "s06", "actor": "ari", "kind": "retrieve_resource", "latency_s": 242.27}
+{"ts": 1796984289.114433, "pid": "s11", "actor": "counselor", "kind": "message", "chars": 696}
+{"ts": 1796984289.784637, "pid": "s11", "actor": "counselor", "kind": "close"}
+{"ts": 1796984294.647031, "pid": "s11", "actor": "student", "kind": "say", "chars": 150}
+{"ts": 1796984294.671584, "pid": "s06", "actor": "student", "kind": "say", "chars": 114}
+{"ts": 1796984295.8870149, "pid": "s08", "actor": "ari", "kind": "retrieve_resource", "latency_s": 124.92}
+{"ts": 1796984301.549601, "pid": "s08", "actor": "student", "kind": "say", "chars": 80}
+{"ts": 1796984303.435296, "pid": "s07", "actor": "ari", "kind": "retrieve_resource", "latency_s": 358.65}
+{"ts": 1796984314.20561, "pid": "s07", "actor": "student", "kind": "say", "chars": 108}
+{"ts": 1796984326.19773, "pid": "s15", "actor": "ari", "kind": "retrieve_resource", "latency_s": 484.31}
+{"ts": 1796984337.755237, "pid": "s15", "actor": "student", "kind": "request_person"}
+{"ts": 1796984342.6908412, "pid": "s15", "actor": "counselor", "kind": "take_over"}
+{"ts": 1796984343.344249, "pid": "s15", "actor": "counselor", "kind": "message", "chars": 520}
+{"ts": 1796984348.307594, "pid": "s15", "actor": "student", "kind": "say", "chars": 142}
+{"ts": 1796984348.626824, "pid": "s03", "actor": "ari", "kind": "retrieve_resource", "latency_s": 355.76}
+{"ts": 1796984351.579447, "pid": "s15", "actor": "ari", "kind": "taken_over", "latency_s": 3.27}
+{"ts": 1796984355.3552158, "pid": "s10", "actor": "ari", "kind": "ask_followup", "latency_s": 105.35}
+{"ts": 1796984357.387818, "pid": "s15", "actor": "counselor", "kind": "message", "chars": 664}
+{"ts": 1796984358.0509272, "pid": "s10", "actor": "student", "kind": "say", "chars": 127}
+{"ts": 1796984359.019006, "pid": "s03", "actor": "student", "kind": "say", "chars": 194}
+{"ts": 1796984361.353357, "pid": "s15", "actor": "student", "kind": "say", "chars": 135}
+{"ts": 1796984363.862335, "pid": "s17", "actor": "ari", "kind": "retrieve_resource", "latency_s": 364.25}
+{"ts": 1796984363.9648159, "pid": "s15", "actor": "ari", "kind": "taken_over", "latency_s": 2.61}
+{"ts": 1796984368.6323972, "pid": "s17", "actor": "student", "kind": "say", "chars": 236}
+{"ts": 1796984369.380057, "pid": "s15", "actor": "counselor", "kind": "message", "chars": 354}
+{"ts": 1796984370.0632992, "pid": "s15", "actor": "counselor", "kind": "close"}
+{"ts": 1796984374.364087, "pid": "s15", "actor": "student", "kind": "say", "chars": 156}
+{"ts": 1796984378.28781, "pid": "s14", "actor": "ari", "kind": "retrieve_resource", "latency_s": 114.81}
+{"ts": 1796984381.224968, "pid": "s14", "actor": "student", "kind": "say", "chars": 90}
+{"ts": 1796984408.906235, "pid": "s11", "actor": "ari", "kind": "retrieve_resource", "latency_s": 114.26}
+{"ts": 1796984412.0771232, "pid": "s11", "actor": "student", "kind": "say", "chars": 125}
+{"ts": 1796984423.737788, "pid": "s08", "actor": "ari", "kind": "retrieve_resource", "latency_s": 122.19}
+{"ts": 1796984430.7905989, "pid": "s08", "actor": "student", "kind": "finish"}
+{"ts": 1796984431.072576, "pid": "s16", "actor": "ari", "kind": "retrieve_resource", "latency_s": 243.62}
+{"ts": 1796984435.9808168, "pid": "s16", "actor": "student", "kind": "say", "chars": 134}
+{"ts": 1796984438.326257, "pid": "s07", "actor": "ari", "kind": "ask_followup", "latency_s": 124.12}
+{"ts": 1796984439.494997, "pid": "s07", "actor": "student", "kind": "say", "chars": 86}
+{"ts": 1796984445.955751, "pid": "s09", "actor": "ari", "kind": "retrieve_resource", "latency_s": 244.72}
+{"ts": 1796984453.201876, "pid": "s02", "actor": "ari", "kind": "ask_followup", "latency_s": 353.47}
+{"ts": 1796984454.80488, "pid": "s09", "actor": "student", "kind": "say", "chars": 76}
+{"ts": 1796984458.541095, "pid": "s02", "actor": "student", "kind": "say", "chars": 236}
+{"ts": 1796984460.875106, "pid": "s18", "actor": "ari", "kind": "ask_followup", "latency_s": 229.71}
+{"ts": 1796984465.5313659, "pid": "s18", "actor": "student", "kind": "say", "chars": 8}
+{"ts": 1796984468.628459, "pid": "s10", "actor": "ari", "kind": "retrieve_resource", "latency_s": 110.58}
+{"ts": 1796984471.4803998, "pid": "s10", "actor": "student", "kind": "say", "chars": 113}
+{"ts": 1796984490.5812979, "pid": "s01", "actor": "ari", "kind": "ask_followup", "latency_s": 235.3}
+{"ts": 1796984496.274081, "pid": "s01", "actor": "student", "kind": "say", "chars": 122}
+{"ts": 1796984506.022354, "pid": "s14", "actor": "ari", "kind": "retrieve_resource", "latency_s": 124.8}
+{"ts": 1796984508.9883652, "pid": "s14", "actor": "student", "kind": "say", "chars": 92}
+{"ts": 1796984513.0041249, "pid": "s12", "actor": "ari", "kind": "retrieve_resource", "latency_s": 248.06}
+{"ts": 1796984517.180741, "pid": "s12", "actor": "student", "kind": "say", "chars": 106}
+{"ts": 1796984528.508658, "pid": "s05", "actor": "ari", "kind": "retrieve_resource", "latency_s": 482.32}
+{"ts": 1796984528.700618, "pid": "s13", "actor": "ari", "kind": "human_review", "latency_s": 730.95}
+{"ts": 1796984529.97215, "pid": "s05", "actor": "student", "kind": "say", "chars": 117}
+{"ts": 1796984529.9727201, "pid": "s13", "actor": "student", "kind": "request_person"}
+{"ts": 1796984535.6990871, "pid": "s13", "actor": "counselor", "kind": "take_over"}
+{"ts": 1796984536.3252811, "pid": "s13", "actor": "counselor", "kind": "message", "chars": 597}
+{"ts": 1796984542.029196, "pid": "s13", "actor": "student", "kind": "say", "chars": 167}
+{"ts": 1796984544.509644, "pid": "s13", "actor": "ari", "kind": "taken_over", "latency_s": 2.48}
+{"ts": 1796984549.8628118, "pid": "s13", "actor": "counselor", "kind": "message", "chars": 573}
+{"ts": 1796984554.5079129, "pid": "s13", "actor": "student", "kind": "say", "chars": 195}
+{"ts": 1796984556.9838731, "pid": "s13", "actor": "ari", "kind": "taken_over", "latency_s": 2.48}
+{"ts": 1796984560.46317, "pid": "s07", "actor": "ari", "kind": "safety", "latency_s": 120.97}
+{"ts": 1796984561.565307, "pid": "s07", "actor": "student", "kind": "say", "chars": 97}
+{"ts": 1796984564.427902, "pid": "s13", "actor": "counselor", "kind": "message", "chars": 424}
+{"ts": 1796984565.07603, "pid": "s13", "actor": "counselor", "kind": "close"}
+{"ts": 1796984569.8075788, "pid": "s13", "actor": "student", "kind": "say", "chars": 114}
+{"ts": 1796984580.3447108, "pid": "s18", "actor": "ari", "kind": "ask_followup", "latency_s": 114.81}
+{"ts": 1796984583.147479, "pid": "s18", "actor": "student", "kind": "say", "chars": 25}
+{"ts": 1796984588.336786, "pid": "s10", "actor": "ari", "kind": "retrieve_resource", "latency_s": 116.86}
+{"ts": 1796984591.113796, "pid": "s10", "actor": "student", "kind": "say", "chars": 111}
+{"ts": 1796984625.769205, "pid": "s14", "actor": "ari", "kind": "retrieve_resource", "latency_s": 116.78}
+{"ts": 1796984628.952168, "pid": "s14", "actor": "student", "kind": "say", "chars": 124}
+{"ts": 1796984632.846932, "pid": "s12", "actor": "ari", "kind": "ask_followup", "latency_s": 115.67}
+{"ts": 1796984638.445516, "pid": "s12", "actor": "student", "kind": "say", "chars": 95}
+{"ts": 1796984657.328639, "pid": "s06", "actor": "ari", "kind": "retrieve_resource", "latency_s": 362.66}
+{"ts": 1796984663.4402719, "pid": "s06", "actor": "student", "kind": "say", "chars": 112}
+{"ts": 1796984679.8288379, "pid": "s09", "actor": "ari", "kind": "retrieve_resource", "latency_s": 225.02}
+{"ts": 1796984684.973999, "pid": "s09", "actor": "student", "kind": "say", "chars": 90}
+{"ts": 1796984685.486979, "pid": "s13", "actor": "ari", "kind": "retrieve_resource", "latency_s": 115.68}
+{"ts": 1796984688.2788942, "pid": "s13", "actor": "student", "kind": "say", "chars": 107}
+{"ts": 1796984693.387646, "pid": "s02", "actor": "ari", "kind": "retrieve_resource", "latency_s": 234.85}
+{"ts": 1796984699.4014342, "pid": "s02", "actor": "student", "kind": "say", "chars": 234}
+{"ts": 1796984708.6556249, "pid": "s10", "actor": "ari", "kind": "retrieve_resource", "latency_s": 117.54}
+{"ts": 1796984711.4615412, "pid": "s10", "actor": "student", "kind": "say", "chars": 87}
+{"ts": 1796984730.7918, "pid": "s01", "actor": "ari", "kind": "retrieve_resource", "latency_s": 234.52}
+{"ts": 1796984736.079232, "pid": "s01", "actor": "student", "kind": "say", "chars": 61}
+{"ts": 1796984746.309087, "pid": "s14", "actor": "ari", "kind": "retrieve_resource", "latency_s": 117.36}
+{"ts": 1796984749.233807, "pid": "s14", "actor": "student", "kind": "say", "chars": 69}
+{"ts": 1796984783.3585012, "pid": "s16", "actor": "ari", "kind": "retrieve_resource", "latency_s": 347.38}
+{"ts": 1796984788.6100879, "pid": "s16", "actor": "student", "kind": "say", "chars": 89}
+{"ts": 1796984791.401077, "pid": "s07", "actor": "ari", "kind": "safety", "latency_s": 229.84}
+{"ts": 1796984792.597728, "pid": "s07", "actor": "student", "kind": "say", "chars": 80}
+{"ts": 1796984806.089628, "pid": "s13", "actor": "ari", "kind": "retrieve_resource", "latency_s": 117.81}
+{"ts": 1796984808.994059, "pid": "s13", "actor": "student", "kind": "say", "chars": 132}
+{"ts": 1796984821.615055, "pid": "s18", "actor": "ari", "kind": "retrieve_resource", "latency_s": 238.47}
+{"ts": 1796984826.567758, "pid": "s18", "actor": "student", "kind": "say", "chars": 100}
+{"ts": 1796984850.64786, "pid": "s01", "actor": "ari", "kind": "retrieve_resource", "latency_s": 114.57}
+{"ts": 1796984851.219077, "pid": "s17", "actor": "ari", "kind": "human_review", "latency_s": 482.59}
+{"ts": 1796984853.11278, "pid": "s01", "actor": "student", "kind": "say", "chars": 87}
+{"ts": 1796984855.787709, "pid": "s17", "actor": "student", "kind": "say", "chars": 215}
+{"ts": 1796984865.740383, "pid": "s14", "actor": "ari", "kind": "retrieve_resource", "latency_s": 116.51}
+{"ts": 1796984872.711673, "pid": "s14", "actor": "student", "kind": "finish"}
+{"ts": 1796984911.659274, "pid": "s07", "actor": "ari", "kind": "safety", "latency_s": 119.06}
+{"ts": 1796984912.784516, "pid": "s07", "actor": "student", "kind": "say", "chars": 59}
+{"ts": 1796984920.3244421, "pid": "s09", "actor": "ari", "kind": "retrieve_resource", "latency_s": 235.35}
+{"ts": 1796984924.932045, "pid": "s09", "actor": "student", "kind": "request_person"}
+{"ts": 1796984926.033589, "pid": "s13", "actor": "ari", "kind": "retrieve_resource", "latency_s": 117.04}
+{"ts": 1796984928.906334, "pid": "s13", "actor": "student", "kind": "say", "chars": 108}
+{"ts": 1796984932.9647412, "pid": "s02", "actor": "ari", "kind": "ask_followup", "latency_s": 233.56}
+{"ts": 1796984935.217152, "pid": "s09", "actor": "counselor", "kind": "take_over"}
+{"ts": 1796984935.876668, "pid": "s09", "actor": "counselor", "kind": "message", "chars": 704}
+{"ts": 1796984937.3698308, "pid": "s02", "actor": "student", "kind": "request_person"}
+{"ts": 1796984941.0497448, "pid": "s09", "actor": "student", "kind": "say", "chars": 51}
+{"ts": 1796984943.664955, "pid": "s09", "actor": "ari", "kind": "taken_over", "latency_s": 2.62}
+{"ts": 1796984943.669004, "pid": "s02", "actor": "counselor", "kind": "take_over"}
+{"ts": 1796984944.419188, "pid": "s02", "actor": "counselor", "kind": "message", "chars": 737}
+{"ts": 1796984948.409142, "pid": "s02", "actor": "student", "kind": "say", "chars": 251}
+{"ts": 1796984948.642705, "pid": "s09", "actor": "counselor", "kind": "message", "chars": 406}
+{"ts": 1796984949.3338208, "pid": "s09", "actor": "counselor", "kind": "close"}
+{"ts": 1796984951.154834, "pid": "s02", "actor": "ari", "kind": "taken_over", "latency_s": 2.75}
+{"ts": 1796984953.918678, "pid": "s09", "actor": "student", "kind": "say", "chars": 129}
+{"ts": 1796984957.273692, "pid": "s02", "actor": "counselor", "kind": "message", "chars": 781}
+{"ts": 1796984960.983524, "pid": "s02", "actor": "student", "kind": "say", "chars": 235}
+{"ts": 1796984963.756199, "pid": "s02", "actor": "ari", "kind": "taken_over", "latency_s": 2.77}
+{"ts": 1796984969.6301272, "pid": "s02", "actor": "counselor", "kind": "message", "chars": 497}
+{"ts": 1796984970.263263, "pid": "s02", "actor": "counselor", "kind": "close"}
+{"ts": 1796984974.762292, "pid": "s02", "actor": "student", "kind": "say", "chars": 158}
+{"ts": 1796984978.008956, "pid": "s15", "actor": "ari", "kind": "retrieve_resource", "latency_s": 603.64}
+{"ts": 1796984984.581783, "pid": "s15", "actor": "student", "kind": "say", "chars": 113}
+{"ts": 1796984990.530438, "pid": "s12", "actor": "ari", "kind": "retrieve_resource", "latency_s": 352.08}
+{"ts": 1796984993.432641, "pid": "s05", "actor": "ari", "kind": "retrieve_resource", "latency_s": 463.46}
+{"ts": 1796984996.542527, "pid": "s12", "actor": "student", "kind": "say", "chars": 154}
+{"ts": 1796985001.320422, "pid": "s11", "actor": "ari", "kind": "retrieve_resource", "latency_s": 589.24}
+{"ts": 1796985003.82016, "pid": "s05", "actor": "student", "kind": "say", "chars": 114}
+{"ts": 1796985005.866233, "pid": "s11", "actor": "student", "kind": "say", "chars": 116}
+{"ts": 1796985024.036747, "pid": "s07", "actor": "ari", "kind": "escalate", "latency_s": 111.25}
+{"ts": 1796985025.315712, "pid": "s07", "actor": "student", "kind": "say", "chars": 53}
+{"ts": 1796985038.349983, "pid": "s18", "actor": "ari", "kind": "retrieve_resource", "latency_s": 211.78}
+{"ts": 1796985043.056557, "pid": "s18", "actor": "student", "kind": "say", "chars": 108}
+{"ts": 1796985052.994996, "pid": "s09", "actor": "ari", "kind": "retrieve_resource", "latency_s": 99.08}
+{"ts": 1796985056.081163, "pid": "s09", "actor": "student", "kind": "say", "chars": 78}
+{"ts": 1796985068.698904, "pid": "s03", "actor": "ari", "kind": "human_review", "latency_s": 709.68}
+{"ts": 1796985080.5804539, "pid": "s03", "actor": "student", "kind": "say", "chars": 220}
+{"ts": 1796985106.1976588, "pid": "s05", "actor": "ari", "kind": "retrieve_resource", "latency_s": 102.38}
+{"ts": 1796985113.246648, "pid": "s05", "actor": "student", "kind": "say", "chars": 135}
+{"ts": 1796985129.544374, "pid": "s16", "actor": "ari", "kind": "retrieve_resource", "latency_s": 340.93}
+{"ts": 1796985133.739966, "pid": "s16", "actor": "student", "kind": "say", "chars": 118}
+{"ts": 1796985143.4323819, "pid": "s13", "actor": "ari", "kind": "retrieve_resource", "latency_s": 214.53}
+{"ts": 1796985148.000894, "pid": "s13", "actor": "student", "kind": "say", "chars": 128}
+{"ts": 1796985150.5721211, "pid": "s18", "actor": "ari", "kind": "retrieve_resource", "latency_s": 107.52}
+{"ts": 1796985153.428494, "pid": "s18", "actor": "student", "kind": "say", "chars": 65}
+{"ts": 1796985158.633413, "pid": "s10", "actor": "ari", "kind": "retrieve_resource", "latency_s": 447.17}
+{"ts": 1796985163.1775, "pid": "s10", "actor": "student", "kind": "say", "chars": 52}
+{"ts": 1796985166.012435, "pid": "s09", "actor": "ari", "kind": "retrieve_resource", "latency_s": 109.93}
+{"ts": 1796985167.117175, "pid": "s09", "actor": "student", "kind": "request_person"}
+{"ts": 1796985173.12347, "pid": "s09", "actor": "counselor", "kind": "take_over"}
+{"ts": 1796985173.7993028, "pid": "s09", "actor": "counselor", "kind": "message", "chars": 312}
+{"ts": 1796985173.9751182, "pid": "s17", "actor": "ari", "kind": "retrieve_resource", "latency_s": 318.19}
+{"ts": 1796985174.480549, "pid": "s09", "actor": "counselor", "kind": "close"}
+{"ts": 1796985177.677705, "pid": "s17", "actor": "student", "kind": "request_person"}
+{"ts": 1796985181.0994189, "pid": "s01", "actor": "ari", "kind": "retrieve_resource", "latency_s": 327.99}
+{"ts": 1796985182.456367, "pid": "s17", "actor": "counselor", "kind": "take_over"}
+{"ts": 1796985183.081882, "pid": "s17", "actor": "counselor", "kind": "message", "chars": 779}
+{"ts": 1796985184.302887, "pid": "s09", "actor": "student", "kind": "finish"}
+{"ts": 1796985187.539049, "pid": "s01", "actor": "student", "kind": "say", "chars": 69}
+{"ts": 1796985188.128952, "pid": "s02", "actor": "ari", "kind": "retrieve_resource", "latency_s": 213.37}
+{"ts": 1796985188.913225, "pid": "s17", "actor": "student", "kind": "say", "chars": 289}
+{"ts": 1796985191.67679, "pid": "s17", "actor": "ari", "kind": "taken_over", "latency_s": 2.76}
+{"ts": 1796985196.609654, "pid": "s02", "actor": "student", "kind": "say", "chars": 147}
+{"ts": 1796985196.91426, "pid": "s17", "actor": "counselor", "kind": "message", "chars": 702}
+{"ts": 1796985197.197644, "pid": "s03", "actor": "ari", "kind": "retrieve_resource", "latency_s": 116.62}
+{"ts": 1796985201.0394309, "pid": "s03", "actor": "student", "kind": "say", "chars": 192}
+{"ts": 1796985201.46842, "pid": "s17", "actor": "student", "kind": "say", "chars": 256}
+{"ts": 1796985205.397464, "pid": "s17", "actor": "ari", "kind": "escalate", "latency_s": 3.93}
+{"ts": 1796985210.693119, "pid": "s12", "actor": "ari", "kind": "retrieve_resource", "latency_s": 214.15}
+{"ts": 1796985211.418255, "pid": "s17", "actor": "counselor", "kind": "message", "chars": 760}
+{"ts": 1796985212.052563, "pid": "s17", "actor": "counselor", "kind": "downgrade", "to": "low"}
+{"ts": 1796985215.829702, "pid": "s12", "actor": "student", "kind": "say", "chars": 141}
+{"ts": 1796985216.268159, "pid": "s17", "actor": "student", "kind": "say", "chars": 217}
+{"ts": 1796985234.1815062, "pid": "s06", "actor": "ari", "kind": "retrieve_resource", "latency_s": 570.74}
+{"ts": 1796985240.48257, "pid": "s16", "actor": "ari", "kind": "ask_followup", "latency_s": 106.74}
+{"ts": 1796985242.1032808, "pid": "s06", "actor": "student", "kind": "say", "chars": 98}
+{"ts": 1796985244.949687, "pid": "s16", "actor": "student", "kind": "say", "chars": 103}
+{"ts": 1796985262.8905768, "pid": "s18", "actor": "ari", "kind": "retrieve_resource", "latency_s": 109.46}
+{"ts": 1796985265.816575, "pid": "s18", "actor": "student", "kind": "say", "chars": 51}
+{"ts": 1796985271.399532, "pid": "s10", "actor": "ari", "kind": "handoff", "latency_s": 108.22}
+{"ts": 1796985272.4525492, "pid": "s10", "actor": "student", "kind": "request_person"}
+{"ts": 1796985278.124193, "pid": "s01", "actor": "ari", "kind": "retrieve_resource", "latency_s": 90.59}
+{"ts": 1796985278.8468149, "pid": "s10", "actor": "counselor", "kind": "take_over"}
+{"ts": 1796985279.534571, "pid": "s10", "actor": "counselor", "kind": "message", "chars": 593}
+{"ts": 1796985280.718691, "pid": "s01", "actor": "student", "kind": "say", "chars": 96}
+{"ts": 1796985282.7585752, "pid": "s10", "actor": "student", "kind": "say", "chars": 92}
+{"ts": 1796985285.7075121, "pid": "s10", "actor": "ari", "kind": "taken_over", "latency_s": 2.95}
+{"ts": 1796985289.893749, "pid": "s10", "actor": "counselor", "kind": "message", "chars": 236}
+{"ts": 1796985290.522638, "pid": "s10", "actor": "counselor", "kind": "close"}
+{"ts": 1796985298.687673, "pid": "s10", "actor": "student", "kind": "finish"}
+{"ts": 1796985300.482378, "pid": "s15", "actor": "ari", "kind": "retrieve_resource", "latency_s": 315.9}
+{"ts": 1796985309.0372381, "pid": "s15", "actor": "student", "kind": "say", "chars": 112}
+{"ts": 1796985330.7638972, "pid": "s05", "actor": "ari", "kind": "retrieve_resource", "latency_s": 217.52}
+{"ts": 1796985337.641595, "pid": "s05", "actor": "student", "kind": "say", "chars": 101}
+{"ts": 1796985360.70052, "pid": "s13", "actor": "ari", "kind": "retrieve_resource", "latency_s": 212.7}
+{"ts": 1796985367.431255, "pid": "s13", "actor": "student", "kind": "say", "chars": 95}
+{"ts": 1796985367.673449, "pid": "s18", "actor": "ari", "kind": "retrieve_resource", "latency_s": 101.86}
+{"ts": 1796985370.286502, "pid": "s18", "actor": "student", "kind": "say", "chars": 37}
+{"ts": 1796985375.590553, "pid": "s01", "actor": "ari", "kind": "retrieve_resource", "latency_s": 94.87}
+{"ts": 1796985378.244479, "pid": "s01", "actor": "student", "kind": "say", "chars": 134}
+{"ts": 1796985385.866276, "pid": "s03", "actor": "student", "kind": "say", "chars": 152}
+{"ts": 1796985406.219114, "pid": "s15", "actor": "ari", "kind": "ask_followup", "latency_s": 97.18}
+{"ts": 1796985409.094393, "pid": "s15", "actor": "student", "kind": "say", "chars": 100}
+{"ts": 1796985413.356482, "pid": "s17", "actor": "ari", "kind": "retrieve_resource", "latency_s": 197.09}
+{"ts": 1796985436.549603, "pid": "s06", "actor": "ari", "kind": "retrieve_resource", "latency_s": 194.45}
+{"ts": 1796985442.835466, "pid": "s16", "actor": "ari", "kind": "ask_followup", "latency_s": 197.89}
+{"ts": 1796985443.592614, "pid": "s06", "actor": "student", "kind": "request_person"}
+{"ts": 1796985447.075836, "pid": "s16", "actor": "student", "kind": "say", "chars": 89}
+{"ts": 1796985447.360724, "pid": "s06", "actor": "counselor", "kind": "take_over"}
+{"ts": 1796985452.0384588, "pid": "s06", "actor": "counselor", "kind": "message", "chars": 655}
+{"ts": 1796985453.453592, "pid": "s03", "actor": "student", "kind": "say", "chars": 95}
+{"ts": 1796985457.2297611, "pid": "s06", "actor": "student", "kind": "say", "chars": 169}
+{"ts": 1796985460.674853, "pid": "s06", "actor": "ari", "kind": "escalate", "latency_s": 3.44}
+{"ts": 1796985465.694177, "pid": "s06", "actor": "counselor", "kind": "message", "chars": 561}
+{"ts": 1796985466.3354309, "pid": "s06", "actor": "counselor", "kind": "downgrade", "to": "low"}
+{"ts": 1796985471.019618, "pid": "s06", "actor": "student", "kind": "say", "chars": 135}
+{"ts": 1796985473.6051378, "pid": "s03", "actor": "student", "kind": "finish"}
+{"ts": 1796985480.260349, "pid": "s02", "actor": "ari", "kind": "retrieve_resource", "latency_s": 283.65}
+{"ts": 1796985486.267176, "pid": "s02", "actor": "student", "kind": "say", "chars": 172}
+{"ts": 1796985496.589257, "pid": "s12", "actor": "ari", "kind": "retrieve_resource", "latency_s": 280.76}
+{"ts": 1796985500.819745, "pid": "s12", "actor": "student", "kind": "say", "chars": 135}
+{"ts": 1796985526.43789, "pid": "s16", "actor": "ari", "kind": "retrieve_resource", "latency_s": 79.36}
+{"ts": 1796985531.1348102, "pid": "s16", "actor": "student", "kind": "say", "chars": 137}
+{"ts": 1796985533.534809, "pid": "s07", "actor": "ari", "kind": "escalate", "latency_s": 508.22}
+{"ts": 1796985534.596888, "pid": "s07", "actor": "student", "kind": "say", "chars": 26}
+{"ts": 1796985541.492725, "pid": "s03", "actor": "ari", "kind": "retrieve_resource", "latency_s": 88.04}
+{"ts": 1796985548.2043881, "pid": "s13", "actor": "ari", "kind": "retrieve_resource", "latency_s": 180.77}
+{"ts": 1796985551.276992, "pid": "s13", "actor": "student", "kind": "say", "chars": 75}
+{"ts": 1796985556.272067, "pid": "s18", "actor": "ari", "kind": "retrieve_resource", "latency_s": 185.99}
+{"ts": 1796985560.8079848, "pid": "s18", "actor": "student", "kind": "say", "chars": 59}
+{"ts": 1796985585.5277429, "pid": "s15", "actor": "ari", "kind": "ask_followup", "latency_s": 176.43}
+{"ts": 1796985588.148306, "pid": "s15", "actor": "student", "kind": "say", "chars": 81}
+{"ts": 1796985600.8922298, "pid": "s11", "actor": "ari", "kind": "retrieve_resource", "latency_s": 595.03}
+{"ts": 1796985606.1057122, "pid": "s11", "actor": "student", "kind": "say", "chars": 129}
+{"ts": 1796985616.121227, "pid": "s16", "actor": "ari", "kind": "ask_followup", "latency_s": 84.99}
+{"ts": 1796985620.335881, "pid": "s16", "actor": "student", "kind": "say", "chars": 99}
+{"ts": 1796985637.730607, "pid": "s18", "actor": "ari", "kind": "retrieve_resource", "latency_s": 76.92}
+{"ts": 1796985640.249009, "pid": "s18", "actor": "student", "kind": "say", "chars": 44}
+{"ts": 1796985645.273, "pid": "s06", "actor": "ari", "kind": "retrieve_resource", "latency_s": 174.25}
+{"ts": 1796985654.334131, "pid": "s01", "actor": "ari", "kind": "retrieve_resource", "latency_s": 276.09}
+{"ts": 1796985654.398347, "pid": "s06", "actor": "student", "kind": "say", "chars": 85}
+{"ts": 1796985657.3036659, "pid": "s01", "actor": "student", "kind": "say", "chars": 69}
+{"ts": 1796985683.788246, "pid": "s11", "actor": "ari", "kind": "retrieve_resource", "latency_s": 77.68}
+{"ts": 1796985686.7874439, "pid": "s11", "actor": "student", "kind": "request_person"}
+{"ts": 1796985691.046936, "pid": "s05", "actor": "ari", "kind": "retrieve_resource", "latency_s": 353.41}
+{"ts": 1796985693.707048, "pid": "s11", "actor": "counselor", "kind": "take_over"}
+{"ts": 1796985694.327803, "pid": "s11", "actor": "counselor", "kind": "message", "chars": 659}
+{"ts": 1796985698.7626638, "pid": "s11", "actor": "student", "kind": "say", "chars": 75}
+{"ts": 1796985701.2212129, "pid": "s11", "actor": "ari", "kind": "taken_over", "latency_s": 2.46}
+{"ts": 1796985703.643541, "pid": "s05", "actor": "student", "kind": "say", "chars": 123}
+{"ts": 1796985706.1306329, "pid": "s07", "actor": "ari", "kind": "escalate", "latency_s": 171.53}
+{"ts": 1796985707.910728, "pid": "s11", "actor": "counselor", "kind": "message", "chars": 500}
+{"ts": 1796985708.575543, "pid": "s11", "actor": "counselor", "kind": "close"}
+{"ts": 1796985713.9462998, "pid": "s07", "actor": "student", "kind": "finish"}
+{"ts": 1796985715.001081, "pid": "s11", "actor": "student", "kind": "say", "chars": 111}
+{"ts": 1796985720.163672, "pid": "s18", "actor": "ari", "kind": "retrieve_resource", "latency_s": 79.91}
+{"ts": 1796985722.7137458, "pid": "s18", "actor": "student", "kind": "say", "chars": 32}
+{"ts": 1796985735.408027, "pid": "s02", "actor": "ari", "kind": "retrieve_resource", "latency_s": 249.14}
+{"ts": 1796985740.7172182, "pid": "s02", "actor": "student", "kind": "say", "chars": 133}
+{"ts": 1796985743.662262, "pid": "s01", "actor": "ari", "kind": "retrieve_resource", "latency_s": 86.36}
+{"ts": 1796985746.111596, "pid": "s01", "actor": "student", "kind": "say", "chars": 81}
+{"ts": 1796985773.0506601, "pid": "s05", "actor": "ari", "kind": "retrieve_resource", "latency_s": 69.41}
+{"ts": 1796985779.9536881, "pid": "s05", "actor": "student", "kind": "finish"}
+{"ts": 1796985780.190897, "pid": "s11", "actor": "ari", "kind": "ask_followup", "latency_s": 65.19}
+{"ts": 1796985781.2514718, "pid": "s11", "actor": "student", "kind": "finish"}
+{"ts": 1796985788.4746702, "pid": "s13", "actor": "ari", "kind": "retrieve_resource", "latency_s": 237.2}
+{"ts": 1796985790.455829, "pid": "s13", "actor": "student", "kind": "say", "chars": 40}
+{"ts": 1796985796.380148, "pid": "s18", "actor": "ari", "kind": "handoff", "latency_s": 73.67}
+{"ts": 1796985799.391522, "pid": "s18", "actor": "student", "kind": "say", "chars": 77}
+{"ts": 1796985818.755445, "pid": "s01", "actor": "ari", "kind": "retrieve_resource", "latency_s": 72.64}
+{"ts": 1796985826.540204, "pid": "s01", "actor": "student", "kind": "finish"}
+{"ts": 1796985841.207754, "pid": "s12", "actor": "ari", "kind": "human_review", "latency_s": 340.39}
+{"ts": 1796985841.260772, "pid": "s16", "actor": "ari", "kind": "retrieve_resource", "latency_s": 220.92}
+{"ts": 1796985845.8544059, "pid": "s16", "actor": "student", "kind": "say", "chars": 110}
+{"ts": 1796985847.3018382, "pid": "s12", "actor": "student", "kind": "say", "chars": 136}
+{"ts": 1796985855.570324, "pid": "s18", "actor": "ari", "kind": "retrieve_resource", "latency_s": 56.18}
+{"ts": 1796985856.6148102, "pid": "s18", "actor": "student", "kind": "request_person"}
+{"ts": 1796985860.297363, "pid": "s18", "actor": "counselor", "kind": "take_over"}
+{"ts": 1796985860.923458, "pid": "s18", "actor": "counselor", "kind": "message", "chars": 383}
+{"ts": 1796985863.2595851, "pid": "s06", "actor": "ari", "kind": "retrieve_resource", "latency_s": 208.86}
+{"ts": 1796985864.213902, "pid": "s18", "actor": "student", "kind": "say", "chars": 86}
+{"ts": 1796985866.5773041, "pid": "s18", "actor": "ari", "kind": "taken_over", "latency_s": 2.36}
+{"ts": 1796985869.076392, "pid": "s06", "actor": "student", "kind": "say", "chars": 118}
+{"ts": 1796985871.846653, "pid": "s18", "actor": "counselor", "kind": "message", "chars": 530}
+{"ts": 1796985876.123124, "pid": "s18", "actor": "student", "kind": "say", "chars": 79}
+{"ts": 1796985878.47211, "pid": "s18", "actor": "ari", "kind": "taken_over", "latency_s": 2.35}
+{"ts": 1796985885.138113, "pid": "s18", "actor": "counselor", "kind": "message", "chars": 457}
+{"ts": 1796985885.772804, "pid": "s18", "actor": "counselor", "kind": "close"}
+{"ts": 1796985888.0976892, "pid": "s18", "actor": "student", "kind": "say", "chars": 71}
+{"ts": 1796985901.452359, "pid": "s13", "actor": "ari", "kind": "retrieve_resource", "latency_s": 111.0}
+{"ts": 1796985908.178099, "pid": "s06", "actor": "ari", "kind": "retrieve_resource", "latency_s": 39.1}
+{"ts": 1796985908.9743428, "pid": "s13", "actor": "student", "kind": "finish"}
+{"ts": 1796985910.837866, "pid": "s06", "actor": "student", "kind": "say", "chars": 97}
+{"ts": 1796985930.636128, "pid": "s16", "actor": "ari", "kind": "retrieve_resource", "latency_s": 84.78}
+{"ts": 1796985935.190007, "pid": "s16", "actor": "student", "kind": "say", "chars": 68}
+{"ts": 1796985937.790257, "pid": "s18", "actor": "ari", "kind": "retrieve_resource", "latency_s": 49.69}
+{"ts": 1796985942.840013, "pid": "s18", "actor": "student", "kind": "request_person"}
+{"ts": 1796985945.330823, "pid": "s12", "actor": "ari", "kind": "retrieve_resource", "latency_s": 98.03}
+{"ts": 1796985948.4699461, "pid": "s18", "actor": "counselor", "kind": "take_over"}
+{"ts": 1796985949.114113, "pid": "s18", "actor": "counselor", "kind": "message", "chars": 338}
+{"ts": 1796985949.756233, "pid": "s18", "actor": "counselor", "kind": "close"}
+{"ts": 1796985952.0400121, "pid": "s18", "actor": "student", "kind": "say", "chars": 82}
+{"ts": 1796985955.879918, "pid": "s12", "actor": "student", "kind": "finish"}
+{"ts": 1796985960.048765, "pid": "s17", "actor": "student", "kind": "say", "chars": 187}
+{"ts": 1796985968.133541, "pid": "s15", "actor": "ari", "kind": "retrieve_resource", "latency_s": 379.99}
+{"ts": 1796985974.934999, "pid": "s15", "actor": "student", "kind": "say", "chars": 72}
+{"ts": 1796985975.6630888, "pid": "s16", "actor": "ari", "kind": "handoff", "latency_s": 40.47}
+{"ts": 1796985976.778722, "pid": "s16", "actor": "student", "kind": "request_person"}
+{"ts": 1796985982.219251, "pid": "s16", "actor": "counselor", "kind": "take_over"}
+{"ts": 1796985982.846514, "pid": "s16", "actor": "counselor", "kind": "message", "chars": 657}
+{"ts": 1796985982.90322, "pid": "s18", "actor": "ari", "kind": "retrieve_resource", "latency_s": 30.86}
+{"ts": 1796985986.952448, "pid": "s18", "actor": "student", "kind": "request_person"}
+{"ts": 1796985988.895215, "pid": "s16", "actor": "student", "kind": "say", "chars": 137}
+{"ts": 1796985991.634712, "pid": "s16", "actor": "ari", "kind": "taken_over", "latency_s": 2.74}
+{"ts": 1796985993.51904, "pid": "s18", "actor": "counselor", "kind": "take_over"}
+{"ts": 1796985994.154146, "pid": "s18", "actor": "counselor", "kind": "message", "chars": 410}
+{"ts": 1796985994.7837708, "pid": "s18", "actor": "counselor", "kind": "close"}
+{"ts": 1796985999.5878289, "pid": "s18", "actor": "student", "kind": "say", "chars": 87}
+{"ts": 1796985999.588515, "pid": "s16", "actor": "counselor", "kind": "message", "chars": 388}
+{"ts": 1796986000.2624488, "pid": "s16", "actor": "counselor", "kind": "close"}
+{"ts": 1796986005.0039911, "pid": "s02", "actor": "ari", "kind": "human_review", "latency_s": 264.29}
+{"ts": 1796986006.665042, "pid": "s16", "actor": "student", "kind": "say", "chars": 89}
+{"ts": 1796986010.604605, "pid": "s02", "actor": "student", "kind": "say", "chars": 136}
+{"ts": 1796986020.7935622, "pid": "s06", "actor": "ari", "kind": "retrieve_resource", "latency_s": 109.96}
+{"ts": 1796986023.6425312, "pid": "s06", "actor": "student", "kind": "say", "chars": 64}
+{"ts": 1796986065.53569, "pid": "s06", "actor": "ari", "kind": "retrieve_resource", "latency_s": 41.89}
+{"ts": 1796986068.271158, "pid": "s06", "actor": "student", "kind": "say", "chars": 78}
+{"ts": 1796986073.000561, "pid": "s17", "actor": "ari", "kind": "retrieve_resource", "latency_s": 112.95}
+{"ts": 1796986075.912544, "pid": "s17", "actor": "student", "kind": "say", "chars": 199}
+{"ts": 1796986080.0970418, "pid": "s18", "actor": "ari", "kind": "ask_followup", "latency_s": 80.51}
+{"ts": 1796986081.108046, "pid": "s18", "actor": "student", "kind": "request_person"}
+{"ts": 1796986085.581265, "pid": "s18", "actor": "counselor", "kind": "take_over"}
+{"ts": 1796986086.196588, "pid": "s18", "actor": "counselor", "kind": "message", "chars": 261}
+{"ts": 1796986086.816448, "pid": "s18", "actor": "counselor", "kind": "close"}
+{"ts": 1796986087.749326, "pid": "s16", "actor": "ari", "kind": "retrieve_resource", "latency_s": 81.08}
+{"ts": 1796986088.913585, "pid": "s16", "actor": "student", "kind": "request_person"}
+{"ts": 1796986093.036177, "pid": "s16", "actor": "counselor", "kind": "take_over"}
+{"ts": 1796986093.66017, "pid": "s16", "actor": "counselor", "kind": "message", "chars": 51}
+{"ts": 1796986094.709058, "pid": "s18", "actor": "student", "kind": "finish"}
+{"ts": 1796986099.920501, "pid": "s16", "actor": "student", "kind": "say", "chars": 133}
+{"ts": 1796986102.289233, "pid": "s16", "actor": "ari", "kind": "taken_over", "latency_s": 2.37}
+{"ts": 1796986103.660446, "pid": "s15", "actor": "ari", "kind": "retrieve_resource", "latency_s": 128.73}
+{"ts": 1796986106.4872892, "pid": "s15", "actor": "student", "kind": "say", "chars": 131}
+{"ts": 1796986108.617755, "pid": "s16", "actor": "counselor", "kind": "message", "chars": 528}
+{"ts": 1796986109.284787, "pid": "s16", "actor": "counselor", "kind": "close"}
+{"ts": 1796986118.1014102, "pid": "s16", "actor": "student", "kind": "finish"}
+{"ts": 1796986171.208116, "pid": "s02", "actor": "ari", "kind": "human_review", "latency_s": 160.6}
+{"ts": 1796986175.46417, "pid": "s02", "actor": "student", "kind": "say", "chars": 137}
+{"ts": 1796986178.092875, "pid": "s06", "actor": "ari", "kind": "retrieve_resource", "latency_s": 109.82}
+{"ts": 1796986180.8268569, "pid": "s06", "actor": "student", "kind": "say", "chars": 27}
+{"ts": 1796986193.2856221, "pid": "s17", "actor": "ari", "kind": "retrieve_resource", "latency_s": 117.37}
+{"ts": 1796986196.1970692, "pid": "s17", "actor": "student", "kind": "say", "chars": 182}
+{"ts": 1796986215.706583, "pid": "s15", "actor": "ari", "kind": "retrieve_resource", "latency_s": 109.22}
+{"ts": 1796986218.5185652, "pid": "s15", "actor": "student", "kind": "say", "chars": 131}
+{"ts": 1796986230.254553, "pid": "s02", "actor": "ari", "kind": "retrieve_resource", "latency_s": 54.79}
+{"ts": 1796986233.998967, "pid": "s02", "actor": "student", "kind": "say", "chars": 128}
+{"ts": 1796986238.155039, "pid": "s06", "actor": "ari", "kind": "retrieve_resource", "latency_s": 57.33}
+{"ts": 1796986290.534425, "pid": "s15", "actor": "ari", "kind": "retrieve_resource", "latency_s": 72.02}
+{"ts": 1796986293.205154, "pid": "s15", "actor": "student", "kind": "say", "chars": 71}
+{"ts": 1796986306.3154612, "pid": "s17", "actor": "ari", "kind": "retrieve_resource", "latency_s": 110.12}
+{"ts": 1796986309.646604, "pid": "s17", "actor": "student", "kind": "say", "chars": 217}
+{"ts": 1796986351.2061682, "pid": "s02", "actor": "ari", "kind": "retrieve_resource", "latency_s": 117.21}
+{"ts": 1796986355.135696, "pid": "s02", "actor": "student", "kind": "say", "chars": 162}
+{"ts": 1796986366.191328, "pid": "s17", "actor": "ari", "kind": "retrieve_resource", "latency_s": 56.54}
+{"ts": 1796986367.031328, "pid": "s06", "actor": "student", "kind": "finish"}
+{"ts": 1796986369.173892, "pid": "s17", "actor": "student", "kind": "say", "chars": 173}
+{"ts": 1796986380.492506, "pid": "s15", "actor": "ari", "kind": "retrieve_resource", "latency_s": 87.29}
+{"ts": 1796986387.7035918, "pid": "s15", "actor": "student", "kind": "finish"}
+{"ts": 1796986418.9283042, "pid": "s17", "actor": "ari", "kind": "retrieve_resource", "latency_s": 49.75}
+{"ts": 1796986422.1365829, "pid": "s17", "actor": "student", "kind": "say", "chars": 160}
+{"ts": 1796986433.6985679, "pid": "s02", "actor": "ari", "kind": "human_review", "latency_s": 78.56}
+{"ts": 1796986437.308358, "pid": "s02", "actor": "student", "kind": "say", "chars": 63}
+{"ts": 1796986478.724463, "pid": "s17", "actor": "ari", "kind": "human_review", "latency_s": 56.59}
+{"ts": 1796986481.5751522, "pid": "s17", "actor": "student", "kind": "say", "chars": 185}
+{"ts": 1796986501.857671, "pid": "s02", "actor": "ari", "kind": "retrieve_resource", "latency_s": 64.55}
+{"ts": 1796986510.303679, "pid": "s02", "actor": "student", "kind": "finish"}
+{"ts": 1796986527.197688, "pid": "s17", "actor": "ari", "kind": "human_review", "latency_s": 45.62}
+{"ts": 1796986530.026129, "pid": "s17", "actor": "student", "kind": "say", "chars": 131}
+{"ts": 1796986542.39058, "pid": "s17", "actor": "ari", "kind": "retrieve_resource", "latency_s": 12.36}
+{"ts": 1796986545.362908, "pid": "s17", "actor": "student", "kind": "say", "chars": 98}
+{"ts": 1796986565.64354, "pid": "s17", "actor": "ari", "kind": "retrieve_resource", "latency_s": 20.28}
+{"ts": 1796986566.705284, "pid": "s17", "actor": "student", "kind": "request_person"}
+{"ts": 1796986574.308776, "pid": "s17", "actor": "counselor", "kind": "take_over"}
+{"ts": 1796986574.919594, "pid": "s17", "actor": "counselor", "kind": "message", "chars": 664}
+{"ts": 1796986579.4422011, "pid": "s17", "actor": "student", "kind": "say", "chars": 234}
+{"ts": 1796986582.2690299, "pid": "s17", "actor": "ari", "kind": "taken_over", "latency_s": 2.83}
+{"ts": 1796986588.188239, "pid": "s17", "actor": "counselor", "kind": "message", "chars": 522}
+{"ts": 1796986588.806155, "pid": "s17", "actor": "counselor", "kind": "close"}
+{"ts": 1796986596.911571, "pid": "s17", "actor": "student", "kind": "finish"}

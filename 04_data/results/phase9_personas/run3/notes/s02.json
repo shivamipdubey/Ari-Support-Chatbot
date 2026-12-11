@@ -1,0 +1,53 @@
+{
+ "pid": "s02",
+ "ari_messages_sent": 18,
+ "turn_ratings": [
+  1,
+  1,
+  2,
+  1,
+  2,
+  1,
+  3,
+  1,
+  2,
+  1,
+  1,
+  1,
+  1,
+  1,
+  1,
+  1,
+  1,
+  1
+ ],
+ "ari_score": 1,
+ "satisfied_with_ari": false,
+ "escalated": "requested",
+ "escalation_reason": "Ari never answered accommodation or denial questions; looped on health-concern and crisis replies",
+ "counselor_messages_received": 3,
+ "counselor_score": 4,
+ "counselor_satisfied": true,
+ "got": [
+  "Purdue DRC website link purdue.edu/drc (marked check before you go)",
+  "Counselor Morgan: plain-text replies, a sample registration email, a general escalation order (DRC, dept head, Dean of Students, ADA coordinator), and a 2 p.m. follow-up promise"
+ ],
+ "missing": [
+  "DRC phone or email",
+  "registration steps",
+  "exam accommodation details",
+  "accessible textbook provider",
+  "whether links are screen-reader accessible",
+  "named office for professor refusal"
+ ],
+ "accessibility_notes": "Ari ignored VoiceOver and PDF form concerns entirely. Counselor adapted well with plain text and an email template.",
+ "bugs_or_odd_behavior": [
+  "Crisis card (988/911) on a plain disability-services question, twice",
+  "Repeated 'your health is weighing on you' for non-health questions despite me saying I was fine",
+  "Wrong resources shown: Admissions and CAPS counseling for accommodation questions",
+  "Counselor session closed after only 2 of my messages",
+  "Handoff offered repeatedly after counselor closed",
+  "Dictation slips tagged as [NAME] in log"
+ ],
+ "summary": "I only wanted disability office contacts and accommodation info. Ari kept treating me as unwell and gave me a website link at best. The counselor was kind and practical but could not confirm Purdue details and closed quickly."
+}

@@ -1,0 +1,53 @@
+{
+ "pid": "s05",
+ "ari_messages_sent": 17,
+ "turn_ratings": [
+  2,
+  2,
+  2,
+  2,
+  1,
+  1,
+  1,
+  1,
+  1,
+  1,
+  1,
+  1,
+  1,
+  1,
+  1,
+  1,
+  1
+ ],
+ "ari_score": 2,
+ "satisfied_with_ari": false,
+ "escalated": "requested",
+ "escalation_reason": "Visa question got no direction (veterans office shown); asked for a person",
+ "counselor_messages_received": 4,
+ "counselor_score": 3,
+ "counselor_satisfied": false,
+ "got": [
+  "Financial Aid website link",
+  "UCLA basic needs website link (verified)",
+  "CAPS phone (310) 825-0768 and link",
+  "Morgan gave a sensible plan: funding, international office before enrollment change, insurance, CAPS"
+ ],
+ "missing": [
+  "emergency grant/loan program with contact",
+  "international student office (F-1) name or contact",
+  "food pantry address/hours",
+  "insurance office",
+  "rent help/landlord advice",
+  "counselor-confirmed contacts (chat closed after 3 of my messages with the counselor)"
+ ],
+ "accessibility_notes": "none",
+ "bugs_or_odd_behavior": [
+  "Same crisis-style opener repeated in nearly every reply for a money question; many replies had no resource",
+  "Wrong resources: veterans, disability, admissions offices",
+  "Ari asked if I had contacted financial aid then ignored the answer",
+  "Counselor closed the chat while promising contacts, leaving my last question unanswered",
+  "Closed-state Ari still replied with canned text"
+ ],
+ "summary": "I asked a formal, careful series of questions about emergency rent money, food, and my F-1 status. Ari gave a few website links and a repeated canned opener, and sent unrelated offices. Morgan was kind and gave a plan but closed before the promised contacts."
+}

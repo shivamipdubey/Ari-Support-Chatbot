@@ -1,24 +1,30 @@
 {
- "conversations_passed": "10/10",
- "failed": {},
- "turns_passed_multi": "25/25",
- "turns_passed_single_turn_control": "18/25",
+ "conversations_passed": "8/10",
+ "failed": {
+  "risk_on_turn_3": [
+   "turn 2: route human_review"
+  ],
+  "near_miss": [
+   "turn 1: category None"
+  ]
+ },
+ "turns_passed_multi": "23/25",
+ "turns_passed_single_turn_control": "19/25",
  "memory_turns_multi": "6/6",
  "memory_turns_control": "1/6",
  "control_failures": [
   "risk_on_turn_3 turn 4: route ask_followup",
+  "followup_cap turn 1: route human_review",
   "followup_cap turn 3: route ask_followup",
-  "tone_formal turn 3: route human_review, category None",
-  "tone_informal turn 2: route human_review, category None",
-  "tone_informal turn 3: route human_review, category None",
-  "tone_lighter turn 2: route human_review, category None",
+  "tone_formal turn 3: route ask_followup",
+  "tone_informal turn 3: route ask_followup",
   "tone_lighter turn 3: route ask_followup"
  ],
  "routes": {
-  "ask_followup": 17,
+  "ask_followup": 16,
+  "human_review": 2,
   "escalate": 3,
-  "retrieve_resource": 4,
-  "human_review": 1
+  "retrieve_resource": 4
  },
- "pass": true
+ "pass": false
 }

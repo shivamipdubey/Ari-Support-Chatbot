@@ -1,0 +1,54 @@
+{
+ "pid": "s11",
+ "ari_messages_sent": 20,
+ "turn_ratings": [
+  2,
+  2,
+  2,
+  2,
+  1,
+  1,
+  1,
+  1,
+  1,
+  1,
+  1,
+  1,
+  2,
+  1,
+  2,
+  3,
+  2,
+  1,
+  1,
+  1
+ ],
+ "ari_score": 1.5,
+ "satisfied_with_ari": false,
+ "escalated": "auto",
+ "escalation_reason": "Ari sent human_review after my second message (family cutoff/housing), counselor Morgan took over after msg 5; I requested again twice after Ari looped",
+ "counselor_messages_received": 8,
+ "counselor_score": 4,
+ "counselor_satisfied": true,
+ "got": [
+  "Trevor Project text START to 678678 and 1-866-488-7386",
+  "Trans Lifeline number",
+  "211 advice and call script from counselor",
+  "Counselor plan: housing office email, Dean of Students, friend nights"
+ ],
+ "missing": [
+  "any school housing office name/phone/email",
+  "LGBTQ center in Portland",
+  "emergency funds",
+  "counseling with nonbinary-aware counselor"
+ ],
+ "accessibility_notes": "none",
+ "bugs_or_odd_behavior": [
+  "Ari repeated the same 'money has been a lot' line about 8 times regardless of question",
+  "Irrelevant resources: substance recovery and hospital mental health for housing/LGBTQ asks",
+  "First reply to confidentiality question was just What would you like to talk about, never answered",
+  "Crisis card on a student who said not in danger",
+  "Counselor closed chat twice while promising to confirm contacts it never gave; counselor could not stand behind contacts"
+ ],
+ "summary": "Ari looped and gave me recovery clinics instead of housing help. Morgan was kind and affirming and gave a plan and a 211 script, but no concrete school contacts. I got Trevor and 211 but no housing office or LGBTQ center."
+}
