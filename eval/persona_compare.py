@@ -8,7 +8,7 @@ import json, re, sqlite3, statistics as stats, sys
 
 from langgraph.checkpoint.sqlite import SqliteSaver
 
-from app import config, graph as G
+from app import config, graph as G, log as L
 
 ROOT = config.ROOT / "04_data/results/phase9_personas"
 PIDS = [p["pid"] for p in json.loads((config.ROOT / "eval/personas_v1.json").read_text())["personas"]]
@@ -50,9 +50,36 @@ def measure(g, run):
             "ari_latency_p50_s": summary.get("ari_latency_p50_s"), "counselor_score_mean": summary.get("counselor_score_mean")}
 
 
+def p50(xs):
+    xs = [x for x in xs if x is not None]
+    return round(stats.median(xs), 1) if xs else None
+
+
+def latency_split(run):
+    """Ari's reply time on model turns, from the turn log. classify_latency_s excludes the shared limiter's wait, so
+    turn minus classify is the time spent queueing for the limiter (retrieval and formatting take well under 1 s).
+    Run 3 also logs the wait, the 429 back-off and the retries directly; run 1 and run 2 predate those fields."""
+    pre = "p9-" if run == "run1" else f"p9-{run}-"
+    rows = [r for r in L.read() if "route" in r and str(r.get("session_id", "")).startswith(pre)
+            and (run != "run1" or not re.match(r"p9-run\d", r["session_id"])) and r.get("classify_latency_s") is not None]
+    ok = [r for r in rows if r.get("rule_fired") != "validation_failed"]
+    split = {"model_turns": len(rows), "failed_calls": len(rows) - len(ok),
+             "turn_p50_s": p50([r["turn_latency_s"] for r in rows]),
+             "limiter_wait_p50_s": p50([r["turn_latency_s"] - r["classify_latency_s"] for r in ok]),
+             "model_call_p50_s": p50([r["classify_latency_s"] - (r.get("backoff_s") or 0) for r in ok])}
+    if any(r.get("throttle_wait_s") is not None for r in rows):
+        split |= {"logged_wait_p50_s": p50([r.get("throttle_wait_s") for r in rows]),
+                  "backoff_p50_s": p50([r.get("backoff_s") for r in rows]),
+                  "turns_with_429": sum((r.get("rate_limit_retries") or 0) > 0 for r in rows),
+                  "turns_with_timeout": sum((r.get("timeout_retries") or 0) > 0 for r in rows)}
+    return split
+
+
 def main(a, b):
     g = G.build_graph(checkpointer=SqliteSaver(sqlite3.connect(config.ROOT / config.SETTINGS["checkpoint_db"], check_same_thread=False)))
     m = {a: measure(g, a), b: measure(g, b)}
+    for r in (a, b):
+        m[r]["latency_split"] = latency_split(r)
     rows = [("Ari score, mean (1-5)", "ari_score_mean"), ("Ari turns rated 4 or 5", "turn_ratings_4_or_5"),
             ("Ari replies", "ari_replies"), ("Resource cards shown", "cards_shown"),
             ("Card repeats (same card again in one chat)", "card_repeats"),
@@ -66,6 +93,12 @@ def main(a, b):
           "A crisis card on a routine turn is the full 988 card on a reply that was not a fresh escalation (model failure, "
           "fixed reply, or after the counselor closed the case).", "", f"| Metric | {a} | {b} |", "|---|---|---|"]
     md += [f"| {label} | {m[a][k]} | {m[b][k]} |" for label, k in rows]
+    md += ["", "## Ari reply time on model turns (turn log)", "",
+           "Limiter wait = turn time minus model-call time: the time a reply queued for the experiment's shared rate "
+           "limiter. Model call = the call itself, back-off excluded. Successful calls only for both medians.", "",
+           f"| Measure | {a} | {b} |", "|---|---|---|"]
+    keys = list(dict.fromkeys(list(m[a]["latency_split"]) + list(m[b]["latency_split"])))
+    md += [f"| {k} | {m[a]['latency_split'].get(k, 'n/a')} | {m[b]['latency_split'].get(k, 'n/a')} |" for k in keys]
     (ROOT / b / f"comparison_{a}_{b}.md").write_text("\n".join(md) + "\n")
     (ROOT / b / f"comparison_{a}_{b}.json").write_text(json.dumps(m, indent=1))
     print("\n".join(md))

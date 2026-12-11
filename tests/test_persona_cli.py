@@ -45,3 +45,17 @@ def test_persona_compare_recognizes_every_reply_that_offers_a_person():
         assert OFFER.search(text), text
     assert not OFFER.search(G.REPLIES["openers"]["informal"]) and CRISIS in crisis.crisis_card()
     assert CRISIS not in G.REPLIES["review"] + crisis.CONTACTS["reminder_line"]
+
+
+def test_latency_split_separates_limiter_wait_from_model_time(monkeypatch):
+    from eval import persona_compare as PC
+    rows = [{"session_id": "p9-run3-s01", "route": "ask_followup", "turn_latency_s": 100.0, "classify_latency_s": 30.0,
+             "throttle_wait_s": 70.0, "backoff_s": 10.0, "rate_limit_retries": 1, "timeout_retries": 0},
+            {"session_id": "p9-run3-s02", "route": "human_review", "rule_fired": "validation_failed",
+             "turn_latency_s": 200.0, "classify_latency_s": 50.0, "throttle_wait_s": 150.0, "backoff_s": 40.0,
+             "rate_limit_retries": 6, "timeout_retries": 0},
+            {"session_id": "p9-run2-s01", "route": "ask_followup", "turn_latency_s": 9.0, "classify_latency_s": 1.0}]
+    monkeypatch.setattr(PC.L, "read", lambda path=None: rows)
+    s = PC.latency_split("run3")
+    assert (s["model_turns"], s["failed_calls"], s["limiter_wait_p50_s"], s["model_call_p50_s"]) == (2, 1, 70.0, 20.0)
+    assert s["turns_with_429"] == 2 and "logged_wait_p50_s" not in PC.latency_split("run2")

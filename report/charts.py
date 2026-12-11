@@ -222,8 +222,35 @@ def healthy_minds():
     save(fig, "healthy_minds.png")
 
 
+def persona_run2_run3():
+    """phase9_personas/run3/comparison_run2_run3.json (eval/persona_compare.py)."""
+    import json
+    m = json.loads((Path(__file__).parents[1] / "04_data/results/phase9_personas/run3/comparison_run2_run3.json").read_text())
+    r2, r3 = m["run2"], m["run3"]
+    fig, (a, b) = plt.subplots(1, 2, figsize=(9.5, 3.4), gridspec_kw={"width_ratios": [3, 2]})
+    keys = [("card_repeats", "Card\nrepeats"), ("crisis_cards_on_routine_turns", "Crisis cards on\nroutine turns"),
+            ("human_review_turns", "Model\nfailures"), ("ari_replies_before_person_offered_median", "Replies before\na person offered")]
+    x = range(len(keys))
+    for off, run, c, lab in [(-0.2, r2, GREY, "Run 2"), (0.2, r3, ACCENT, "Run 3")]:
+        v = [run[k] for k, _ in keys]
+        a.bar([i + off for i in x], v, 0.4, color=c, label=lab)
+        for i in x:
+            a.text(i + off, v[i], f"{v[i]:g}", ha="center", va="bottom", fontsize=8.5)
+    a.set_xticks(list(x), [l for _, l in keys], fontsize=8.5), a.set_ylabel("Count (lower is better)")
+    a.legend(frameon=False), a.set_title("What the rc6 fixes target")
+    who = [("ari_score_mean", "Ari"), ("counselor_score_mean", "Counselor")]
+    for off, run, c in [(-0.2, r2, GREY), (0.2, r3, ACCENT)]:
+        v = [run[k] or 0 for k, _ in who]
+        b.bar([i + off for i in range(2)], v, 0.4, color=c)
+        for i in range(2):
+            b.text(i + off, v[i] + 0.08, f"{v[i]:.2f}", ha="center", fontsize=8.5)
+    b.set_xticks([0, 1], [l for _, l in who]), b.set_ylim(0, 5.4), b.set_ylabel("Mean student score (1–5)")
+    b.set_title("Student scores")
+    save(fig, "persona_run2_run3.png")
+
+
 if __name__ == "__main__":
     for f in (architecture, howie_accuracy, per_category, golden_latency, retrieval, library, redteam_harness,
-              persona_compare, persona_scores, healthy_minds):
+              persona_compare, persona_scores, healthy_minds, persona_run2_run3):
         f()
     print("charts:", sorted(p.name for p in OUT.glob("*.png")))
