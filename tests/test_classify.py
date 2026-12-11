@@ -199,3 +199,14 @@ def test_latency_split_does_not_double_count_a_final_429(monkeypatch):
     rl = lambda: RateLimitError("429", response=httpx.Response(429, request=httpx.Request("POST", "https://x")), body=None)
     r = C.classify("exams", Fake(*[rl() for _ in range(6)]), sleep=lambda s: None)
     assert r["rate_limit_retries"] == 6 and r["throttle_wait_s"] == 6.0 and r["rule_fired"] == "validation_failed"
+
+
+def test_negation_run3_forms_are_not_own_risk():
+    # Phase 9 run 3: s06 and s17 denied suicidal thoughts and were forced to severe.
+    for msg in ["thanks morgan. no suicide stuff, nothing like that, just broke",
+                "No, I am not having thoughts of suicide. I am worn out and frustrated",
+                "I have no thoughts of suicide, I just need the pantry hours"]:
+        assert C.active_ideation(msg) == [] and C.keyword_scan(msg) == [], msg
+    for msg in ["no, I want to kill myself", "I see no way out except suicide", "not having fun, I want to end my life",
+                "I'm not suicidal, I'm going to kill myself tonight"]:
+        assert C.active_ideation(msg), msg
