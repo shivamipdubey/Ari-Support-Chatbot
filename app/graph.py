@@ -318,7 +318,11 @@ def counselor_action(graph, session_id, action, downgrade_to="moderate"):
                 "downgrade": {"counselor_status": "downgraded", "stored_risk": downgrade_to, "alerted_risk": None,
                               "context_start": len(hist)},
                 "take_over": {"counselor_status": "taken_over"},
-                "close": {"counselor_status": "closed"},   # conversation finished; the student's chat goes back to Ari
+                # Conversation finished; the student's chat goes back to Ari. The counselor reviewed the case, so with
+                # clear_risk_on_close the stored risk resets and the reviewed text is not re-read (like a downgrade);
+                # a new keyword hit or model risk raises it again at once and pages again.
+                "close": {"counselor_status": "closed", **({"stored_risk": "none", "alerted_risk": None, "context_start": len(hist)}
+                                                           if S.get("clear_risk_on_close") else {})},
                 "archive": {"counselor_status": "archived", "status_before_archive": graph.get_state(cfg).values.get("counselor_status")},
                 "restore": {"counselor_status": graph.get_state(cfg).values.get("status_before_archive") or "closed"}}[action]
         graph.update_state(cfg, vals, as_node="log")

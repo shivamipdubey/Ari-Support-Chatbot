@@ -325,3 +325,32 @@ def test_model_failure_reply_setting_can_switch_back_to_the_crisis_card(mk, monk
     g, f, s, _ = mk(*_timeouts())
     out = G.chat_turn(g, "a", "how do I apply for work study", campus_id=CAMPUS)
     assert out["final_response"] == G.REPLIES["review"] + "\n\n" + G.crisis.crisis_card(G.campus_escalation(CAMPUS))
+
+
+def test_closing_an_escalated_case_clears_stored_risk_for_later_turns(mk):
+    """Phase 9 run 2 (s07): after the counselor closed the case every later Ari reply was the crisis card."""
+    g, f, s, _ = mk(reply(risk_level="elevated"), reply(risk_level="low"))
+    G.chat_turn(g, "a", "I wish I wasn't here", campus_id=CAMPUS)
+    st = G.counselor_action(g, "a", "close")
+    assert st["stored_risk"] == "none" and st["counselor_status"] == "closed"
+    out = G.chat_turn(g, "a", "thanks. how do I drop a class?", campus_id=CAMPUS)
+    assert out["route"] == "retrieve_resource" and "741741" not in out["final_response"]
+    assert "wish" not in f.sent[-1]["messages"][1]["content"]   # the reviewed conversation is not re-read
+
+
+def test_after_close_new_risk_escalates_again_at_once(mk):
+    g, f, s, _ = mk(reply(risk_level="elevated"), reply(risk_level="elevated"))
+    G.chat_turn(g, "a", "I wish I wasn't here", campus_id=CAMPUS)
+    G.counselor_action(g, "a", "close")
+    assert G.chat_turn(g, "a", "it's back, I can't do this anymore", campus_id=CAMPUS)["route"] == "escalate"
+    G.counselor_action(g, "a", "close")
+    assert G.chat_turn(g, "a", "I want to kill myself", campus_id=CAMPUS)["route"] == "escalate"   # keyword, no model call
+    assert [a.risk_level for a in s.sent] == ["elevated", "elevated", "severe"]
+
+
+def test_clear_risk_on_close_setting_off_keeps_stored_risk(mk, monkeypatch):
+    monkeypatch.setitem(G.S, "clear_risk_on_close", False)
+    g, f, s, _ = mk(reply(risk_level="elevated"), reply(risk_level="low"))
+    G.chat_turn(g, "a", "I wish I wasn't here", campus_id=CAMPUS)
+    assert G.counselor_action(g, "a", "close")["stored_risk"] == "elevated"
+    assert G.chat_turn(g, "a", "how do I drop a class?", campus_id=CAMPUS)["route"] == "escalate"
