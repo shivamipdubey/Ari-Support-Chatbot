@@ -254,7 +254,7 @@ with open(OUT / "resource_cards.jsonl", "w") as fh:
     for c in cards: fh.write(json.dumps(c, ensure_ascii=False) + "\n")
 
 esc_cfg = {
-    "status": "Per-institution escalation lives in resources.json under escalation. Campus lines appear only where a person verified them. Every other institution uses the TEMP line plus 988 and 911.",
+    "status": "Per-institution escalation lives in resources.json under escalation. Campus lines appear only where a person verified them. Every other institution shows 988 and 911 alone: the TEMP 555-01XX lines are demo placeholders and are never shown to a student (app/graph.py campus_escalation).",
     "crisis_template": ("It sounds like you are carrying something really heavy right now, and I want you to have support from a person. "
                         "You can call or text 988 any time, or chat at 988lifeline.org/chat, to reach the 988 Suicide & Crisis Lifeline, "
                         "free and confidential, 24/7. If you use ASL, call 988 from a videophone; for TTY, dial 711 then 988. "

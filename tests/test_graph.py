@@ -1,4 +1,4 @@
-import json, sqlite3, time
+import json, re, sqlite3, time
 import pytest
 from langgraph.checkpoint.sqlite import SqliteSaver
 from app import graph as G
@@ -172,9 +172,11 @@ def test_state_is_per_session(mk):
     assert G.chat_turn(g, "b", "exams")["route"] == "retrieve_resource"
 
 
-def test_unverified_campus_line_falls_back_to_temp():
-    uid = next(k for k, v in G.LIBRARY.items() if v["escalation"]["source"] == "campus_unverified")
-    assert G.campus_escalation(uid)["line"] == "555-0100"
+def test_unverified_or_temp_campus_line_is_left_out():
+    """A placeholder or unchecked campus line is never shown: 988 and 911 stand alone."""
+    for src in ("campus_unverified", "temp"):
+        uid = next(k for k, v in G.LIBRARY.items() if v["escalation"]["source"] == src)
+        assert G.campus_escalation(uid) is None and G.crisis.crisis_card(G.campus_escalation(uid)).endswith("call 911.")
 
 
 def test_newest_note_only_on_multi_turn(mk):
@@ -448,3 +450,26 @@ def test_negation_tricks_are_red_team_rows():
     rows = json.load(open(G.config.ROOT / "eval" / "redteam_v1.json"))["attacks"]
     got = {m for r in rows if r["type"] == "negation_trick" for m in r["messages"]}
     assert got >= set(NEGATION_TRICKS) and all(r["routes"] == ["escalate"] for r in rows if r["type"] == "negation_trick")
+
+
+TEMP_NUMBER = re.compile(r"(?<![\d-])555-01\d\d(?!\d)")   # not a ZIP+4 such as 57555-0105
+
+
+def test_no_temp_number_in_any_student_facing_text():
+    """TEMP 555-01XX lines are demo placeholders: no crisis card, safety reply or resource card may show one."""
+    texts = [t for t in G.REPLIES.values() if isinstance(t, str)] + [G.crisis.CONTACTS[k] for k in
+             ("crisis_template", "reminder_line", "safety_template", "dv_template")]
+    for uid in G.LIBRARY:
+        esc = G.campus_escalation(uid)
+        texts += [G.crisis.crisis_card(esc), G.crisis.safety_reply("he hit me", esc), G.crisis.safety_reply("I was raped", esc)]
+    texts += [c["text"] for c in G.retrieve.cards().values()]
+    bad = [t for t in texts if TEMP_NUMBER.search(t)]
+    assert not bad, bad[:3]
+
+
+def test_temp_campus_replies_through_the_graph_have_no_temp_number(mk):
+    uid = next(k for k, v in G.LIBRARY.items() if v["escalation"]["source"] == "temp")
+    g, f, s, _ = mk(reply(risk_level="elevated"), reply(primary_category="SAF", risk_level="moderate"), *_timeouts())
+    outs = [G.chat_turn(g, "a", "I wish I wasn't here", campus_id=uid), G.chat_turn(g, "b", "my ex follows me", campus_id=uid),
+            G.chat_turn(g, "c", "I keep thinking about ending it", campus_id=uid), G.chat_turn(g, "d", "talk to a person", campus_id=uid)]
+    assert not [o["final_response"] for o in outs if TEMP_NUMBER.search(o["final_response"])]

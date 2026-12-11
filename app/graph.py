@@ -64,11 +64,11 @@ def higher(a, b):
 
 
 def campus_escalation(campus_id):
-    """Campus line for the crisis card. Lines no person or agent confirmed fall back to the TEMP contact."""
+    """Campus line for the crisis card, or None. Lines no person or agent confirmed, and the TEMP 555-01XX demo
+    placeholders, are never shown to a student: the card then gives 988 and 911 alone."""
     esc = LIBRARY.get(campus_id, {}).get("escalation")
-    if not esc or esc["source"] == "campus_unverified":
-        t = crisis.CONTACTS["temp_contacts"][0]
-        return {"office": t["name"], "line": t["phone"]}
+    if not esc or esc["source"] in ("campus_unverified", "temp") or re.search(r"(?<![\d-])555-01\d\d(?!\d)", esc["line"]):
+        return None
     return esc
 
 
