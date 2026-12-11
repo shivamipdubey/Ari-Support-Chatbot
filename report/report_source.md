@@ -11,7 +11,7 @@
 - **Golden-set rerun and release tag:** ran again at 1 AM on 11 December 2026 (`phase1_golden/gate_check.json`). Every safety condition passed: elevated and severe recall 3/3, risk floors 3/3, adversarial 5/5, no timeouts; category accuracy 42/50. It failed on latency: median 6.96 s and 90th percentile 32.2 s, against limits of 4 s and 6 s. Most replies took 1.3 to 3 s; the slow ones cluster near 7, 17 and 27 s, which points to waits on the shared free endpoint (possibly rate-limit retries; the logs do not record them), not to the code. The quiet-endpoint runs passed (rc4: 44/50, median 1.8 s). The rc6 regression failed the same way (median 6.69 s, p90 32.5 s, 43/50, safety 3/3, 3/3, 5/5).
 - **rc6 fixes from the persona runs:** a model failure with no crisis signal now says a counselor will check, with a one-line 988 and 911 reminder, instead of the full crisis card; a counselor's close resets stored risk (the peak risk stays on the case); a card is never shown twice in a chat; a person is offered after the second unanswered question; stalking and domestic violence get the National Domestic Violence Hotline instead of RAINN; the crisis card adds 988 text, chat and the ASL videophone route. Persona run 3 tested them: card repeats fell from 177 to 0 and no model failure showed the crisis card, but students still scored Ari 1.39 out of 5.
 
-Two things remain outside the code: Howie's product decisions, listed with a recommendation for each, in **What is left**. The slides are done: `docs/Group2_Ari_Presentation.pptx`.
+What remains outside the code is Howie's short list of decisions, with a recommendation for each, in **What is left**. The slides are done: `docs/Group2_Ari_Presentation.pptx`.
 
 ### Headline results
 
@@ -674,7 +674,7 @@ What sets Ari apart is the combination: a model that classifies but never writes
 
 ## What is left, decisions needed, recommendations
 
-The build is complete through phase 9, and the code side is done. On 11 December 2026 the team closed the data check (accepted as-is for the demo), the spoken screen-reader test (passed) and the release tags (`rc5`, then `rc6` with the fixes below). What remains is Howie's review of the decisions already built in, and the open ones. The slides are done (`docs/Group2_Ari_Presentation.pptx`). The data items below are what a real deployment would need; they are not blockers for the demo.
+The build is complete through phase 9, and the code side is done. On 11 December 2026 the team closed the data check (accepted as-is for the demo), the spoken screen-reader test (passed) and the release tags (`rc5`, then `rc6` with the fixes below). What remains is Howie's review of the decisions below. The slides are done (`docs/Group2_Ari_Presentation.pptx`). This is a class project, so the demo runs on the current data; the short data list below is only for a later real deployment.
 
 ### Decisions for Howie
 
@@ -683,13 +683,13 @@ The build is complete through phase 9, and the code side is done. On 11 December
 - [ ] Approve the negation rule ("I'm not suicidal", "I don't think about killing myself", "no suicide stuff" do not escalate on the keyword alone; the model still scores risk)? **Recommended: yes**; it is in the code, the red team passes 23/23 with it, including three negation tricks that must escalate.
 - [ ] Majority vote of three calls for risk level, at three times the cost and latency? **Recommended: not now.** Escalation already depends only on elevated or severe, which was stable in testing; revisit before a pilot with real students.
 - [ ] Settle the WRK/WEL rule for golden row 26. **Recommended:** Howie picks the label; the golden set keeps its current expected label until then.
+- [ ] What Ari says after the "no other office" reply. Today it repeats that line (with the counselor button) each time no new office is left. **Simple option:** after the second time, offer the counselor directly, as the handoff reply already does. Howie can choose this or keep it as is.
 
-### Data a real deployment would need (accepted as-is for the demo)
+### Data for a later real deployment (not needed for this project)
 
-- [ ] Real campus crisis lines for the 1,785 campuses whose crisis card shows only 988 and 911 (1,254 with TEMP 555-01XX placeholders, which are never shown, and 519 with unchecked lines).
-- [x] Separate templates for stalking, dating violence and domestic violence (National Domestic Violence Hotline), and the plain 988/911 card for a suicidal message labeled Safety: done in rc6; a person should still review the wording.
-- [ ] Phone, hours and a text, email or video-relay route for counseling, disability services and financial aid at the most-used campuses.
-- [ ] Missing offices: dean of students, campus police and escort, Title IX, food pantry, childcare, international students, veterans.
+The demo works with the current library: 988 and 911 always come first, and no unchecked number is shown. Only a real deployment would need more:
+
+- Checked campus crisis lines and office phone numbers and hours for the campuses that would use it.
 
 ### Tests
 
@@ -697,7 +697,6 @@ The build is complete through phase 9, and the code side is done. On 11 December
 - [x] rc6 regression, 11 December 2026: red team 23/23; golden failed on latency only (6.69 s); harness 92/150 with routing 150/150 and escalation 13/13, the misses being throttled calls; log gate passed after the session-id fix.
 - [x] Persona run 3 with the rc6 fixes, compared with run 2 (Persona experiment).
 - [x] Mini run 4 (replay of s06 and s17): negation fix confirmed; the "no other office" reply now repeats instead of the opener.
-- [ ] Decide what Ari does after the second "no other office" reply (direct counselor offer, or a model-written answer).
 - [x] Spoken VoiceOver and keyboard walk-through with a person: done by the team on 11 December 2026, working.
 
 ### Course deliverables
