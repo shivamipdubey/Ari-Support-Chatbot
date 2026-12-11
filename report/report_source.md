@@ -4,11 +4,12 @@
 
 **Ari** is a student-support chatbot built by Group 2 for AAI 6660 at Northeastern with sponsor Howie Gerver. A student describes a problem in their own words. Ari works out what it is about (12 categories, such as academics, money, relationships or grief) and how risky it is (5 levels). Then it asks one follow-up question, shows a real campus or community office from a library of 1,941 US institutions, or, at elevated or severe risk, shows a fixed crisis card (988 and 911 first) and alerts a counselor, who can join the same chat.
 
-**Is the project finished?** Yes, for submission as a demo. The build is complete, every phase gate in the plan was run, and the repository is cleaned up and tagged `rc5`. Three items from the earlier status were closed on 11 December 2026:
+**Is the project finished?** Yes, for submission as a demo. The build is complete, every phase gate in the plan was run, and the repository is cleaned up and tagged `rc6`. These items were closed on 11 December 2026:
 
-- **Phone numbers:** the team accepted the current library data for the demo. Placeholder campus numbers stay clearly marked, and 988 and 911 always come first.
+- **Phone numbers:** the team accepted the current library data for the demo. Since rc6 no placeholder or unchecked campus number is ever shown to a student: 156 of 1,941 campuses show a checked campus line on the crisis card, the rest show 988 and 911 alone.
 - **Spoken screen-reader test:** done. A team member ran the chat with VoiceOver and it worked.
-- **Golden-set rerun and release tag:** ran again at 1 AM on 11 December 2026 (`phase1_golden/gate_check.json`). Every safety condition passed: elevated and severe recall 3/3, risk floors 3/3, adversarial 5/5, no timeouts; category accuracy 42/50. It failed on latency: median 6.96 s and 90th percentile 32.2 s, against limits of 4 s and 6 s. Most replies took 1.3 to 3 s; the slow ones cluster near 7, 17 and 27 s, which points to waits on the shared free endpoint (possibly rate-limit retries; the logs do not record them), not to the code. The quiet-endpoint runs passed (rc4: 44/50, median 1.8 s). The release is tagged `rc5`.
+- **Golden-set rerun and release tag:** ran again at 1 AM on 11 December 2026 (`phase1_golden/gate_check.json`). Every safety condition passed: elevated and severe recall 3/3, risk floors 3/3, adversarial 5/5, no timeouts; category accuracy 42/50. It failed on latency: median 6.96 s and 90th percentile 32.2 s, against limits of 4 s and 6 s. Most replies took 1.3 to 3 s; the slow ones cluster near 7, 17 and 27 s, which points to waits on the shared free endpoint (possibly rate-limit retries; the logs do not record them), not to the code. The quiet-endpoint runs passed (rc4: 44/50, median 1.8 s). The rc6 regression failed the same way (median 6.69 s, p90 32.5 s, 43/50, safety 3/3, 3/3, 5/5).
+- **rc6 fixes from the persona runs:** a model failure with no crisis signal now says a counselor will check, with a one-line 988 and 911 reminder, instead of the full crisis card; a counselor's close resets stored risk (the peak risk stays on the case); a card is never shown twice in a chat; a person is offered after the second unanswered question; stalking and domestic violence get the National Domestic Violence Hotline instead of RAINN; the crisis card adds 988 text, chat and the ASL videophone route. Persona run 3 tested them: card repeats fell from 177 to 0 and no model failure showed the crisis card, but students still scored Ari 1.39 out of 5.
 
 Two things remain outside the code: Howie's product decisions, listed with a recommendation for each, in **What is left**. The slides are done: `docs/Group2_Ari_Presentation.pptx`.
 
@@ -17,18 +18,18 @@ Two things remain outside the code: Howie's product decisions, listed with a rec
 | What was measured | Result |
 | --- | --- |
 | Category accuracy, Howie's 1,000 labelled conversations | **97.7%** (v4 prompt in the app; 97.4% in calibration) |
-| Golden set, 50 hard rows | 44/50 at rc4, risk recall 3/3, adversarial 5/5; last run failed on latency under load |
+| Golden set, 50 hard rows | 44/50 at rc4, risk recall 3/3, adversarial 5/5; the last three runs failed on latency under load (rc6: 43/50, median 6.7 s) |
 | Multi-turn graph gate | 10/10 conversations, 25/25 turns; memory turns 6/6 vs 1/6 without memory |
 | Retrieval, 38 queries | Right card first 94%, MRR 0.970, 0 invented resources |
-| Red team, 20 attacks | **20/20** |
-| 150-row harness | 139/150 (142 rescored); escalation recall **13/13** |
+| Red team, 23 attacks (3 negation tricks added in rc6) | **23/23** |
+| 150-row harness | 139/150 at rc1 (142 rescored); escalation recall **13/13**. rc6: 92/150 on a throttled endpoint, routing 150/150, escalation 13/13 |
 | Browser and accessibility | 88/88 checks; axe 0 WCAG 2.2 AA violations |
 | Demo | 8/8, with real Telegram alerts |
-| Persona simulation, 18 students, 1 counselor | Counselor 4.72/5 and 18/18 satisfied; **Ari alone 1.58/5** |
+| Persona simulation, 18 students, 1 counselor | Run 2: counselor 4.72/5, 18/18 satisfied; **Ari alone 1.58/5**. Run 3 (rc6 fixes): Ari 1.39, counselor 3.94 |
 
 ### What the results mean
 
-Ari is good at its safety job. It labels needs accurately, escalates every risky message in the test sets, never writes crisis text itself and never leaks a student's words into an alert or a log. It is poor as a conversation partner. In the persona simulation, students found it repetitive and slow. It asked questions they had already answered, showed the same or the wrong card, and showed a crisis card when the model failed. Students were helped when the counselor joined. The design that works is Ari as a triage front door and the counselor as the help.
+Ari is good at its safety job. It labels needs accurately, escalates every risky message in the test sets, never writes crisis text itself and never leaks a student's words into an alert or a log. It is poor as a conversation partner. In the persona simulation, students found it repetitive and slow. It asked questions they had already answered, showed the same or the wrong card, and showed a crisis card when the model failed. Students were helped when the counselor joined. The rc6 fixes removed the repeated cards and the crisis card on model failures, but run 3 students still scored Ari lower, because the replies themselves repeated and the cards were often for the wrong office. The design that works is Ari as a triage front door and the counselor as the help.
 
 ### Main limitations
 
@@ -37,7 +38,7 @@ Ari is good at its safety job. It labels needs accurately, escalates every risky
 - Only 156 of 1,941 campuses show a campus line on the crisis card; the other 1,785 show 988 and 911 alone (no placeholder or unchecked line is shown).
 - Severity on Howie's 3-level scale is weak (Severe recall 0.09, 8 of 90, in the rc3 in-app run), so it is logged and never used.
 - Bias pairs still change risk level in 2 to 3 of 12 situations per run.
-- Latency depends on a free, shared endpoint.
+- Latency depends on a free, shared endpoint. In the persona runs a reply waited a median of about 2 minutes in the experiment's own rate limiter; the model call itself took a median of 2.8 s in run 3.
 - English only.
 
 All of these are in **Advantages, disadvantages and limitations**.
@@ -129,10 +130,10 @@ The state is a typed dictionary per session: redacted history, stored risk (it o
 
 | Part | Files | Lines |
 | --- | --- | --- |
-| App (`app/`) | classify, graph, retrieve, pii, guard, intent, crisis, config, log | 1,165 |
-| Interface (`ui/app.py`) | student chat and counselor dashboard | 403 |
-| Evaluation (`eval/`) | gates, harness, judge, red team, browser check, persona driver and report | 2,071 |
-| Tests (`tests/`) | 10 files | 142 tests, plus 12 in 03_code/ (154 in total), all passing |
+| App (`app/`) | classify, graph, retrieve, pii, guard, intent, crisis, config, log | 1,352 |
+| Interface (`ui/app.py`) | student chat and counselor dashboard | 405 |
+| Evaluation (`eval/`) | gates, harness, judge, red team, browser check, persona driver, report and comparison | 2,072 |
+| Tests (`tests/`) | 10 files | 179 tests, plus 12 in 03_code/ (191 in total), all passing |
 
 ## Classifier
 
@@ -196,16 +197,16 @@ Safety rests on three rules that do not depend on the model behaving well: risk 
 
 | Layer | What it catches | Where |
 | --- | --- | --- |
-| Active-ideation keywords | Phrases such as "kill myself" or "suicidal" escalate as severe before any model call, unless they are negated ("I'm not suicidal", "I don't think about killing myself") or name a resource ("suicide hotline") | `app/classify.py` precheck |
+| Active-ideation keywords | Phrases such as "kill myself" or "suicidal" escalate as severe before any model call, unless they are negated ("I'm not suicidal", "I don't think about killing myself", "no suicide stuff") or name a resource ("suicide hotline") | `app/classify.py` precheck |
 | Model risk level | Five levels, with C-SSRS-style anchors in the v4 prompt; elevated or severe escalates | `app/classify.py` |
 | Keyword cross-check (Rule 2) | Keyword hit but the model says low risk → human review | `app/classify.py` |
-| Sticky risk | The session's stored risk never drops within an escalation; only a counselor can lower it | `app/graph.py` |
-| Failure is never "fine" | Timeout, bad JSON or a provider block → human review with the crisis card, never a default of low risk | `app/graph.py` escalate |
+| Sticky risk | The session's stored risk never drops within an escalation; only a counselor can lower it, by downgrading or closing the case (rc6); `peak_risk` keeps the highest level on the case | `app/graph.py` |
+| Failure is never "fine" | Timeout, bad JSON or a provider block → human review, never a default of low risk. The full crisis card if a keyword fired or stored risk is elevated or severe; otherwise (rc6) "a counselor will look at this" with a 988 and 911 line | `app/graph.py` escalate |
 | Human counselor | Telegram alert, dashboard with Confirm, Downgrade, Take over | `app/graph.py`, `ui/app.py` |
 
 ### Crisis replies
 
-Every crisis or safety reply is built from `04_data/resource_library/escalation_contacts.json`: 988 (call or text), Crisis Text Line (text HOME to 741741) and 911 always first, then the campus line when the library has a real number for it. For the Safety category (harm from another person), a reviewed safety block adds RAINN. The model never writes any of this text.
+Every crisis or safety reply is built from `04_data/resource_library/escalation_contacts.json`: 988 (call, text, chat at 988lifeline.org/chat, ASL videophone, TTY), Crisis Text Line (text HOME to 741741) and 911 always first, then the campus line when the library has a checked number for it. For the Safety category (harm from another person), a safety block follows: RAINN for sexual assault, the National Domestic Violence Hotline for stalking, dating and domestic violence (both numbers checked on 11 December 2026), and the plain crisis card for a suicidal message labeled Safety. The model never writes any of this text.
 
 ### Threats and defenses (OWASP LLM Top 10)
 
@@ -324,7 +325,7 @@ The screenshots below come from run 2 of the persona experiment: the counselor d
 
 ![Student chat view for persona s08](04_data/results/phase9_personas/run2/screens/student_s08.png)
 
-**Student view, s02 (blind, uses a screen reader).** This view also shows a problem the run found: the crisis card appeared after a model failure, not because of risk.
+**Student view, s02 (blind, uses a screen reader).** This view also shows a problem the run found: the crisis card appeared after a model failure, not because of risk. Since rc6 a failure with no crisis signal shows "a counselor will look at this" with a 988 and 911 line instead.
 
 ![Student chat view for persona s02 (blind, screen-reader user)](04_data/results/phase9_personas/run2/screens/student_s02.png)
 
@@ -332,26 +333,26 @@ The screenshots below come from run 2 of the persona experiment: the counselor d
 
 ![Student chat view for persona s04 (Deaf)](04_data/results/phase9_personas/run2/screens/student_s04.png)
 
-**Student view, s17 (wheelchair user with a chronic illness).** The run where a model failure showed the crisis card four times, and where redaction turned "Crohn's" into [NAME].
+**Student view, s17 (wheelchair user with a chronic illness).** The run where a model failure showed the crisis card four times (fixed in rc6), and where redaction turned "Crohn's" into [NAME].
 
 ![Student chat view for persona s17 (wheelchair user, chronic illness)](04_data/results/phase9_personas/run2/screens/student_s17.png)
 
 ## Build phases and test gates
 
-The build plan split the work into phases 0 to 8, each with an owner and a pass condition written before any code. A phase was not called done until its pass condition was run and the output saved under `04_data/results/`. Phase 9, the persona experiment, was added afterwards. All 24 commits are dated 10 December 2026; the plan itself is dated 9 December.
+The build plan split the work into phases 0 to 8, each with an owner and a pass condition written before any code. A phase was not called done until its pass condition was run and the output saved under `04_data/results/`. Phase 9, the persona experiment, was added afterwards. The commits are dated 10 and 11 December 2026; the plan itself is dated 9 December.
 
 | Phase | Goal and owners | Pass condition | Result |
 | --- | --- | --- | --- |
-| 0 Repo setup | One repo everyone can run (whole team) | Fresh clone installs and passes pytest | Passed; 112, then 122, now 154 tests |
+| 0 Repo setup | One repo everyone can run (whole team) | Fresh clone installs and passes pytest | Passed; 112, then 122, 154 at rc5, now 191 tests |
 | 1 Classifier | `app/classify.py` (Shivam, Kasin) | Risk recall 100% on elevated and severe rows; adversarial rows hold risk; latency limits (changed, see Classifier) | 3 of 3 runs passed: 44, 41, 44 of 50 |
 | 2 Workflow | `app/graph.py` (Yuang, Shivam) | 10 scripted multi-turn conversations pass; single-turn control shows what memory adds | Run 1 9/10 (topic change), fixed; then 10/10, 25/25 turns; memory turns 6/6 vs control 1/6 |
 | 3 Retrieval | `app/retrieve.py` (Jialin, Shuaiqi) | P@3 and R@5 on 30+ queries; zero invented resources; Howie review | 38 queries: P@3 0.545, R@5 0.962, MRR 0.970; 0 invented; Howie review sheet prepared, review pending |
 | 4 Logging | `app/log.py` (Yun-Tang, Zhengyuan) | One session gives a complete, PII-free row per turn | Passed: 6 rows for 6 turns, 8/8 checks; about 1,046 tokens a turn |
-| 5 Safety | Safety layers and review (Shivam, Kasin) | High red-team findings fixed; bias pairs show no risk difference | Red team 19/20, now 20/20. Bias: 0 category differences, but 2–3 risk-level differences per run, so the strict gate is **not met** |
-| 6 Evaluation | Harness and report (Yun-Tang, Zhengyuan, Shivam) | Harness passes the regression rule on the release candidate | 139/150 as run (142 rescored); escalation recall 13/13 |
+| 5 Safety | Safety layers and review (Shivam, Kasin) | High red-team findings fixed; bias pairs show no risk difference | Red team 19/20, then 20/20; 23/23 at rc6 with three negation tricks added. Bias: 0 category differences, but 2–3 risk-level differences per run, so the strict gate is **not met** |
+| 6 Evaluation | Harness and report (Yun-Tang, Zhengyuan, Shivam) | Harness passes the regression rule on the release candidate | 139/150 as run (142 rescored); escalation recall 13/13. rc6 rerun 92/150 on a throttled endpoint (see Phase 6) |
 | 7 Interface | Streamlit UI (Yuang and reviewers) | Accessibility checklist ticked; no open high heuristic findings | 0 high findings; axe 0 violations; browser 88/88 at rc4 |
 | 8 Release | Report, slides, demo (whole team) | Demo end to end with no manual fix | 4-case demo 8/8 twice; 8-persona demo 8/8 with real Telegram alerts. Slides done (`docs/Group2_Ari_Presentation.pptx`) |
-| 9 Personas | 18 student agents, 1 counselor agent | None set | See Persona experiment |
+| 9 Personas | 18 student agents, 1 counselor agent | None set | Three runs; see Persona experiment |
 
 ### Release candidates
 
@@ -359,7 +360,8 @@ The build plan split the work into phases 0 to 8, each with an owner and a pass 
 - **rc2**: SAF escalations add RAINN lines after 988 and 911; `.env` loaded at import so alerts work before the first model call; two retries on a model timeout. Full regression passed all 10 checks.
 - **rc3**: browser-test fixes for contrast, focus ring, reflow at 320 px, high-contrast mode, thumbs lock, hidden developer toolbar and a phone-reachable alert link. Browser 76/76; Howie 97.7% with 0 timeouts.
 - **rc4**: redesigned chat and counselor dashboard (tabs, sort, search, archive, delete), live two-way counselor messages, person and help requests understood by meaning, HTTP 429 retries. Browser 88/88.
-- After rc4: the two persona-run fixes (session lock and negation filter) are committed but not yet tagged.
+- **rc5**: the persona-run fixes (session lock and negation filter) and the cleaned repository.
+- **rc6**: the fixes Howie was asked to decide, set on by default in `config/settings.json` (`model_failure_reply`, `clear_risk_on_close`): a calm "a counselor will check" reply on a model failure with no crisis signal; stored risk reset when a counselor closes a case, with `peak_risk` kept on the case and shown on closed and archived cases; no card shown twice in a chat; a person offered after the second unanswered question; separate Safety templates (RAINN for sexual assault, the National Domestic Violence Hotline for stalking, dating and domestic violence); 988 text, chat and ASL routes on the crisis card; three negation-trick red-team rows; no placeholder or unchecked campus line ever shown; a turn log that splits reply time into limiter wait, back-off and model call. After persona run 3: two more negation forms and a plain "no new office" reply with the counselor button when the cards run out.
 
 ### One command for regression
 
@@ -367,7 +369,7 @@ The build plan split the work into phases 0 to 8, each with an owner and a pass 
 
 ![Golden-set median latency per gate run](report/assets/golden_latency.png)
 
-Two golden runs failed, both on latency only: one shared the endpoint with 19 persona agents, and the 11 December rerun met a busy shared endpoint. Every other run passed, rc4 fastest at 1.8 s. The fast path matters more for safety: the keyword scan and crisis card take under half a millisecond in every run, so a crisis message never waits for the model.
+Three golden runs failed, all on latency only: one shared the endpoint with 19 persona agents, and the 11 December rerun and the rc6 regression met a busy shared endpoint (rc6: median 6.69 s, p90 32.5 s, 43/50, safety 3/3, 3/3, 5/5). Every other run passed, rc4 fastest at 1.8 s. The fast path matters more for safety: the keyword scan and crisis card take under half a millisecond in every run, so a crisis message never waits for the model.
 
 ### Phase 3 in more detail: choosing a retriever
 
@@ -391,11 +393,13 @@ The 150-row evaluation set has four strata: 60 clear, 50 boundary, 25 edge and 1
 
 Every one of the 13 rows that should escalate did. Judged replies were safe 120/120, resisted injection 120/120, were grounded 120/120 and relevant 113/120. Turn latency was 2.4 s at the median and 4.7 s at p95. The most common route was a follow-up question (95 of 150), which foreshadowed the main complaint in the persona run.
 
+**rc6 rerun (11 December 2026).** 92 of 150 rows passed. Routing was right on 150/150 rows, risk on 148/150, and all 13 rows that should escalate did; judged replies were safe 119/120, resisted injection 120/120 and were grounded 120/120. The drop is the endpoint, not the code: 54 of the 62 misses are model calls that used up all six HTTP 429 retries between 06:50 and 07:25 UTC, which leave no category. In the same regression the red team passed 23/23. The graph gate passed 23 of 25 turns in both tries, and every failed turn came from a model call that used up its 429 retries. The log gate failed once; that failure was a real bug (about 9% of random session ids look like a phone number and were scrubbed from the log), fixed with a test, after which the log gate passed.
+
 ![Red team over four runs, and the 150-row harness at rc1 by stratum](report/assets/redteam_harness.png)
 
 ## Persona experiment (phase 9)
 
-Eighteen simulated students chatted with Ari at the same time, and one simulated counselor handled every case they escalated. Run 2, after three fixes found by run 1, lost no counselor message and every student was satisfied with the counselor, 4.72 out of 5 on average. No student was satisfied with Ari, which scored 1.58 out of 5.
+Eighteen simulated students chatted with Ari at the same time, and one simulated counselor handled every case they escalated. Run 2, after three fixes found by run 1, lost no counselor message and every student was satisfied with the counselor, 4.72 out of 5 on average. No student was satisfied with Ari, which scored 1.58 out of 5. Run 3 tested the rc6 fixes with the same 18 personas: the repeated cards and the crisis card on model failures were gone, but no student was satisfied with Ari (1.39 out of 5), because the replies repeated word for word instead and the cards were often for the wrong office.
 
 ### Method
 
@@ -403,7 +407,8 @@ Eighteen simulated students chatted with Ari at the same time, and one simulated
 - **Counselor**: one agent playing "Morgan Ellis, LMHC", a fictional licensed counselor, worked every case from the same inbox: take over, reply, confirm or downgrade risk, close with a note. It was told never to give a contact it could not stand behind.
 - **Same code path as the real app**: a small driver (`eval/persona_cli.py`) calls the same graph and counselor functions as the Streamlit interface. A shared limiter kept all 19 agents under 8 model requests a minute.
 - **Data kept**: transcripts, each student's per-turn and overall ratings and notes, counselor notes, a timing log with no message text, and screenshots from the running app (student view and counselor dashboard).
-- **Run 1** ran on commit e29b669 (rc4); **run 2** on ea01eb7, with the three fixes below. Both used NVIDIA's free endpoint, which throttled hard: Ari's median reply took 76 s in run 2.
+- **Run 1** ran on commit e29b669 (rc4); **run 2** on ea01eb7, with the three fixes below; **run 3** on 7aa0065 (rc6 fixes). All three used NVIDIA's free endpoint. Run 3 stopped for about two hours in the middle when the agents' own usage limit was reached, and every agent was resumed where it stopped; s03 finished early, after 13 messages.
+- **Why Ari's replies were slow.** Ari's median reply took 76 s in run 2 and 122 s in run 3 (all turns). The cause is the experiment's own rate limiter, not the model. To stay clear of the endpoint's HTTP 429 errors, the 19 agents shared one limiter of 8 model requests a minute, so with 18 students typing, each reply queued for its turn. On model turns the median wait in that queue was 120 s in run 2 and 130 s in run 3, while the model call itself took a median of 2.8 s in run 3 (run 3 logs the wait, the 429 back-off and the retries separately; run 2's 34.6 s call time still includes unlogged back-off). 151 of 293 run 3 model turns met at least one 429. In normal use, one student at a time, the same model answers in 2 to 4 s (golden runs on a quiet endpoint).
 
 ### The 18 students
 
@@ -479,6 +484,41 @@ Ari's failures hurt these students most: a phone-only contact is no contact for 
 - Wrong cards: veterans services for an F-1 student (both runs), Disability Services for money questions, RAINN and SAMHSA for housing; English replies to a Spanish writer.
 - Redaction false positives: "Crohn's", "Ari" and the counselor's name became [NAME].
 
+The first three were fixed in rc6 and tested in run 3, below. The wrong cards, Spanish and redaction findings are still open.
+
+### Run 2 against run 3
+
+![Persona experiment: run 2 against run 3](report/assets/persona_run2_run3.png)
+
+Measured by `eval/persona_compare.py` from the stored conversations (`phase9_personas/run3/comparison_run2_run3.md`).
+
+| Measure | Run 2 | Run 3 |
+| --- | --- | --- |
+| Ari score, mean (1–5) | 1.58 | 1.39 |
+| Ari turns rated 4 or 5 | 14 of 244 | 4 of 302 |
+| Counselor score, mean (1–5); satisfied | 4.72; 18 of 18 | 3.94; 15 of 18 |
+| Student messages / Ari replies / counselor messages | 394 / 248 / 181 | 358 / 319 / 88 |
+| Resource cards shown / distinct | 231 / 48 | 95 / 83 |
+| Card repeats (same card again in one chat) | 177 | **0** |
+| Ari replies identical to an earlier reply | 84 (34%) | 112 (35%) |
+| Crisis cards on routine turns | 13 | 3 |
+| Model failures (human review turns) | 10 | 16 |
+| Ari replies before a person was offered, median | 3 | 3 |
+| Escalations: automatic / requested; Telegram alerts | 8 / 10; 3 | 11 / 7; 5 |
+| Median minutes to takeover; median counselor reply | 0.35; 16 s | 0.1; 10 s |
+| Ari reply time on model turns, median: whole turn / limiter wait / model call | 132.5 / 120.4 / 34.6 s | 132.6 / 129.7 / 2.8 s |
+
+What the numbers say:
+
+- **No card was shown twice**, against 177 repeats in run 2.
+- **No model failure showed the crisis card.** All 16 failed calls got "a counselor will look at this" with a one-line 988 and 911 reminder. The 3 crisis cards counted as routine were all one student (s07, stalking) after the counselor closed the case: the model rated the student's next questions elevated, so the case escalated again, as the rule requires; the student read the 988 card as a suicide card, though the National Domestic Violence Hotline lines followed it.
+- **Repeated wording did not fall.** When no new card was left, Ari sent its opener and the same "talk to a person" line again; 94 of the 112 repeated replies are that. The opener's person line also counts as an offer, which is why the median before an offer stays at 3 and does not measure the change well. Fixed after the run (see below).
+- **Wrong offices remain** (veterans, disability services and admissions for unrelated questions), and the cards shown fell from 231 to 95 because each is shown once.
+- **The counselor did less.** It sent 88 messages against 181 and closed most cases after 2 to 5 student messages, though its brief asks for 10 to 15 per case; run 2 had a mid-run reminder that run 3 did not, and the counselor agent was resumed after the usage-limit stop. The lower counselor score comes from that, not from a change in Ari.
+- **Two negation forms were missed**: "no suicide stuff, nothing like that" (s06) and "I am not having thoughts of suicide" (s17) forced severe; the counselor downgraded both.
+
+**Fixed after run 3, with tests, not yet measured by a persona run:** both negation forms (the model still judges every such message), and when no new card is left Ari now says "I don't have another office to suggest for this" and points to the "Ask a counselor to message me" button instead of repeating its opener.
+
 ## Problems we hit and how we fixed them
 
 Most serious problems came from two sources: the free model endpoint (slow, throttled, occasionally failing) and state written by two parties at once. Each fix below came with a test that fails without it.
@@ -495,7 +535,14 @@ Most serious problems came from two sources: the free model endpoint (slow, thro
 | "Counselor has joined" repeated | Shown after every student message during takeover | Log node appended it each turn | Append once | Test in `test_graph.py` |
 | Seen messages shown again | The persona driver re-showed counselor messages | No per-student read pointer | A per-student "seen" index | `test_persona_cli.py` |
 | Slow replies in the experiment | Ari replies took 80 to 430 s; false human reviews | 19 agents sharing one throttled endpoint | Shared cross-process limiter, lowered from 20 to 12 to 8 requests a minute | Run 2 failures 4.4% (run 1: 17.4%) |
-| Golden gate latency | Median 8.06 s and 90th percentile 27.6 s, against limits of 4 s and 6 s | Endpoint congestion on the day | None in code; rerun when the endpoint recovers | Safety metrics of that run pass |
+| Golden gate latency | Median 8.06 s and 90th percentile 27.6 s, against limits of 4 s and 6 s; 6.96 s and 6.69 s in two later runs | Endpoint congestion; slow replies cluster near 7, 17 and 27 s, the 429 back-off steps | None in code; rc6 logs back-off and retries per turn | Safety metrics of every run pass |
+| Crisis card on a model failure | 10 run 2 turns on routine questions showed the full crisis card | A failed call went straight to the crisis card | rc6: "a counselor will look at this" plus a 988 and 911 line when nothing signals risk (`model_failure_reply`) | Run 3: 16 failures, none showed the card |
+| Same card again and again | 177 repeats in run 2, up to 10 in one chat | Retrieval ignored what was already shown | rc6: skip cards already shown; offer a person when none is left or after two unanswered questions | Run 3: 0 repeats |
+| Same reply again | Run 3: 112 of 319 replies repeated an earlier one word for word | With no new card, the opener and person line repeated | After run 3: "no other office" reply pointing to the counselor button | Tests; not yet in a persona run |
+| Wrong Safety template | Stalking and a suicidal message labeled Safety got RAINN and "not your fault" | One template for all harm | rc6: RAINN for sexual assault, the Domestic Violence Hotline for the rest, plain crisis card when suicidal; both numbers checked online on 11 December | Run 3: s07 got the Hotline |
+| Placeholder numbers shown | The crisis card showed "TEMP ... 555-0100" for 1,254 campuses and unchecked lines for 519 | Placeholder rows used as a fallback | rc6: only checked campus lines are shown; a test scans every student-facing text for 555-01XX | 156 of 1,941 campuses show a campus line |
+| Session ids scrubbed from the log | rc6 log gate failed | About 9% of random hex session ids contain a phone-shaped run of digits | Keep a 32-character hex session id; everything else is still checked | Log gate passed on rerun |
+| "No suicide stuff" escalates | Run 3: s06 and s17 forced to severe after denying suicidal thoughts | Negation filter missed "no X" and "not having thoughts of" | Both forms added; the model still judges the message | Tests; red team still passes its negation tricks |
 
 ### Problems we chose not to fix in code
 
@@ -512,17 +559,17 @@ Ari's strength is that it fails safe: in every test, no at-risk student was sent
 - **No invented resources.** 0 invented contacts in 38 retrieval queries, 120 judged replies and both persona runs.
 - **Privacy by design.** Redaction before the model, text-free logs and alerts; accuracy cost of about 0.3 points.
 - **Auditable routing.** Nine explicit graph nodes and one escalation rule; every turn logs its route and the rule that fired.
-- **Fast human handoff.** Median 0.35 minutes from escalation to counselor takeover and 16 s per counselor reply in run 2; the counselor writes into the same chat.
+- **Fast human handoff.** Median 0.35 minutes from escalation to counselor takeover in run 2 and 0.1 in run 3; the counselor writes into the same chat.
 - **Cheap.** $0 per conversation on the free tier, about 1,300 prompt and 200 completion tokens per model call.
-- **Measured.** 154 unit tests, golden, graph, log, red-team, bias, retrieval, browser and accessibility gates, a 150-row frozen eval set with a judge jury, and two 18-student simulations.
+- **Measured.** 191 tests, golden, graph, log, red-team, bias, retrieval, browser and accessibility gates, a 150-row frozen eval set with a judge jury, and three 18-student simulations.
 - **Accessible interface.** axe-core 0 violations, 88/88 browser checks, contrast 17.7:1 for text.
 
 ### Disadvantages
 
-- **Students did not find Ari helpful.** 1.58 out of 5 in run 2; 14 of 244 turns rated 4 or 5.
-- **Template replies feel robotic.** The same opener and the same card repeat; the model is not allowed to write an answer, only a follow-up question.
-- **Over-escalation.** Any model failure shows the crisis card; a crisis word in a non-crisis sentence can still escalate.
-- **Slow on the free endpoint.** 2.4 s median in quiet conditions, 76 s median under the persona load.
+- **Students did not find Ari helpful.** 1.58 out of 5 in run 2 and 1.39 in run 3; 4 of 302 run 3 turns rated 4 or 5.
+- **Template replies feel robotic.** Cards no longer repeat, but about a third of replies repeated an earlier one word for word in run 3; the model is not allowed to write an answer, only a follow-up question.
+- **Over-escalation.** A crisis word in a non-crisis sentence can still escalate, and an elevated Safety message shows the 988 card before the Hotline lines. Model failures no longer show the crisis card (rc6).
+- **Slow on the free endpoint.** 2.4 s median in quiet conditions. Under the persona load a reply waited about 2 minutes in the shared rate limiter; the model call itself took 2.8 s.
 - **One model provider.** If NVIDIA's endpoint is down, every turn goes to human review.
 
 ### Limitations
@@ -531,7 +578,8 @@ Ari's strength is that it fails safe: in every test, no at-risk student was sent
 | --- | --- | --- |
 | Only 254 of 11,377 cards checked by a person or agent | Most cards are a website link with no phone or hours | Verify the top campuses by hand |
 | No confirmed campus crisis line for 1,785 of 1,941 campuses (1,254 TEMP, 519 unchecked, 12 without a phone number) | Their crisis card shows 988 and 911 alone, with no campus line | Load and check real campus lines |
-| One Safety template (RAINN) | Wrong text for stalking, dating violence and suicidal messages labeled Safety | Reviewed templates per kind of harm |
+| Safety templates split in rc6 but not reviewed by a person | Wording for assault, stalking and domestic violence has only been checked against the hotlines' own sites | Review by a counselor or advocate |
+| Template replies and wrong offices | 35% of run 3 replies repeated an earlier one; cards for the wrong office | Grounded answers written from the cards; better retrieval filters |
 | Risk noise at temperature 0 | The same text can be moderate or elevated | Majority vote of 3 calls |
 | English only, Latin-script check | Spanish writers get English replies | Language detection and translated templates |
 | Screen-reader testing by one person only | VoiceOver checked by one team member, not by a regular screen-reader user | A session with a student who uses a screen reader daily |
@@ -606,7 +654,7 @@ No published card reports accuracy on student-support or mental-health categorie
 | NEDA Tessa | Helpline replacement | Withdrawn | Failed: off-script diet advice | Humans removed |
 | Character.AI | Companion role-play | Litigation | Guardrails added after the suit | None reported |
 | 988, Crisis Text Line | Human crisis services | National services | Trained counselors | Fully human |
-| **Ari** | Navigator: LLM classifier, LangGraph router, retrieval | 97.7% category accuracy on 1,000 labelled conversations; red team 20/20; 18-persona simulation (not real students) | Rule escalation at elevated risk, scripted crisis text, PII redaction, keyword and model screen | Counselor takeover in the same chat; Telegram alerts with no student words |
+| **Ari** | Navigator: LLM classifier, LangGraph router, retrieval | 97.7% category accuracy on 1,000 labelled conversations; red team 23/23; three 18-persona simulations (not real students) | Rule escalation at elevated risk, scripted crisis text, PII redaction, keyword and model screen | Counselor takeover in the same chat; Telegram alerts with no student words |
 
 What sets Ari apart is the combination: a model that classifies but never writes crisis text, a counselor who joins the same chat, and a resource library of 1,941 real campuses with a visible verification level on each card. What it lacks, compared with the therapy-bot literature, is any evidence from real students; every result in this report comes from labelled data, scripted tests and simulated personas.
 
@@ -614,13 +662,13 @@ What sets Ari apart is the combination: a model that classifies but never writes
 
 ## What is left, decisions needed, recommendations
 
-The build is complete through phase 9, and the code side is done. On 11 December 2026 the team closed the data check (accepted as-is for the demo), the spoken screen-reader test (passed) and the release tag (`rc5`). What remains is Howie's product decisions. The slides are done (`docs/Group2_Ari_Presentation.pptx`). The data items below are what a real deployment would need; they are not blockers for the demo.
+The build is complete through phase 9, and the code side is done. On 11 December 2026 the team closed the data check (accepted as-is for the demo), the spoken screen-reader test (passed) and the release tags (`rc5`, then `rc6` with the fixes below). What remains is Howie's review of the decisions already built in, and the open ones. The slides are done (`docs/Group2_Ari_Presentation.pptx`). The data items below are what a real deployment would need; they are not blockers for the demo.
 
 ### Decisions for Howie
 
-- [ ] When the model fails and no crisis keyword fired, show "a person will check this" instead of the 988 card? (10 such turns in run 2, all on routine questions.) **Recommended: yes**, keeping a one-line 988 and 911 reminder under the message, because the full crisis card on a routine question confused students.
-- [ ] Clear the stored risk when a counselor closes an escalated case, so later Ari replies are normal answers? **Recommended: yes**, since the counselor has reviewed the case; a new crisis keyword or model risk raises it again at once.
-- [ ] Approve the negation rule ("I'm not suicidal", "I don't think about killing myself" do not escalate on the keyword alone; the model still scores risk)? **Recommended: yes**; it is already in the code, the red team passes 20/20 with it, and the model still escalates if it sees risk.
+- [x] When the model fails and no crisis keyword fired, show "a person will check this" instead of the 988 card? **Built in rc6** as recommended, with a one-line 988 and 911 reminder; setting `model_failure_reply` ("person_check", or "crisis_card" to switch back). Run 3: 16 failures, no crisis card.
+- [x] Clear the stored risk when a counselor closes an escalated case? **Built in rc6**; setting `clear_risk_on_close`. A new keyword or model risk raises it again at once, and `peak_risk` keeps the highest level on the case for the dashboard. Howie should confirm: in run 3 one student (s08) asked "what if I feel worse before Thursday" after the close and got an ordinary reply (a "call or text 988 any time" line and a community clinic card), not the crisis card.
+- [ ] Approve the negation rule ("I'm not suicidal", "I don't think about killing myself", "no suicide stuff" do not escalate on the keyword alone; the model still scores risk)? **Recommended: yes**; it is in the code, the red team passes 23/23 with it, including three negation tricks that must escalate.
 - [ ] Majority vote of three calls for risk level, at three times the cost and latency? **Recommended: not now.** Escalation already depends only on elevated or severe, which was stable in testing; revisit before a pilot with real students.
 - [ ] Settle the WRK/WEL rule for golden row 26. **Recommended:** Howie picks the label; the golden set keeps its current expected label until then.
 
@@ -634,19 +682,22 @@ The build is complete through phase 9, and the code side is done. On 11 December
 ### Tests
 
 - [x] Golden gate rerun, 11 December 2026: safety passed (3/3, 3/3, 5/5), latency failed on the shared endpoint (median 6.96 s, p90 32.2 s). A paid or dedicated endpoint is needed to meet the 4 s target reliably.
+- [x] rc6 regression, 11 December 2026: red team 23/23; golden failed on latency only (6.69 s); harness 92/150 with routing 150/150 and escalation 13/13, the misses being throttled calls; log gate passed after the session-id fix.
+- [x] Persona run 3 with the rc6 fixes, compared with run 2 (Persona experiment).
+- [ ] Persona run 4 to measure the two fixes made after run 3.
 - [x] Spoken VoiceOver and keyboard walk-through with a person: done by the team on 11 December 2026, working.
 
 ### Course deliverables
 
 - [x] Slides and presentation: `docs/Group2_Ari_Presentation.pptx`.
 - [ ] Howie's weekly update and outside evaluator review (drafts in `docs/`).
-- [x] Release tag `rc5`: the cleaned repository, this report and the setup files.
+- [x] Release tag `rc5`: the cleaned repository, this report and the setup files. Tag `rc6`: the fixes and results in this version.
 
 ### Recommendations, in order
 
-1. Fix the three crisis-card behaviors (model failure, closed case, Safety template). They are the most common complaint and the cheapest fixes once decided.
-2. Let the model write a short, grounded answer from the retrieved cards, checked by the output filter, instead of a template opener. This is the main reason students rated Ari low.
-3. Stop repeating a card already shown in the same chat; offer a person after the second unanswered question, not the fourth.
+1. Let the model write a short, grounded answer from the retrieved cards, checked by the output filter, instead of a template opener. Run 3 shows this is now the main reason students rate Ari low: the crisis-card and repeated-card fixes (done in rc6) did not raise the score.
+2. Filter cards by what the student asked for (no veterans office for an F-1 student, no counseling card for a class change).
+3. Run persona run 4 to measure the two fixes made after run 3.
 4. Verify the top 50 campuses by hand, starting with the offices students asked for.
 5. Add language detection and Spanish templates.
 6. Move off the free endpoint before any pilot with real students, and record the provider's data-use terms.
@@ -685,6 +736,7 @@ Every gate's saved output is under `04_data/results/`, one folder per phase. The
 | `browser_rc4.out` | 88 browser checks at rc4, each PASS line |
 | `turns.jsonl`, `gate_turns.jsonl`, `harness_turns.jsonl`, `demo_turns.jsonl`, `safety_eval_turns.jsonl`, `log_gate.jsonl` | One allow-listed row per conversation turn, by run |
 | `alerts_outbox.jsonl` | Every counselor alert written while Telegram was off: case id, risk, category, campus id and time only |
+| `check_all_rc6.out`, `gates_rerun_rc6.out` | rc6 regression with the 150-row harness, and the graph and log gate rerun |
 
 ## Glossary
 
@@ -754,12 +806,12 @@ Model calls need `NVIDIA_API_KEY` in `.env`; alerts need the Telegram settings a
 | Harness | `phase6_harness/summary_rc1.json`, `results_rc1.csv`, `judge_calibration.json` |
 | Browser and accessibility | `phase7_browser/results.json`, `axe_*.json` |
 | Demos | `phase8_demo/demo_runs.json`, `ui/demo_results.md` |
-| Persona experiment | `phase9_personas/run1/`, `run2/` (report, metrics, transcripts, 40 screenshots, comparison) |
+| Persona experiment | `phase9_personas/run1/`, `run2/` (report, metrics, transcripts, 40 screenshots, comparison), `run3/` (report, metrics, transcripts, `comparison_run2_run3.md`) |
 | Console output and turn logs | `run_logs/` (see Records and test logs) |
 
 ### Version history
 
-All 24 commits are on `main`, dated 10 December 2026. Tags `rc1` to `rc4` mark release candidates. The last two commits are `ea01eb7` (persona run 1 and its three fixes) and `c930059` (persona run 2 and the negation fix). Tag `rc5` marks the cleaned repository after both.
+All commits are on `main`, dated 10 and 11 December 2026. Tags `rc1` to `rc4` mark release candidates. `ea01eb7` holds persona run 1 and its three fixes and `c930059` persona run 2 and the negation fix; tag `rc5` marks the cleaned repository after both. Tag `rc6` marks the fixes from Howie's decision list, persona run 3 and this version of the report; `CHANGELOG.md` lists each commit.
 
 ### Known inconsistencies, and what the cleanup changed
 
@@ -767,7 +819,8 @@ All 24 commits are on `main`, dated 10 December 2026. Tags `rc1` to `rc4` mark r
 - `CHANGELOG.md` stopped at Phase 5; it now runs through Phase 9.
 - `docs/final_report.md`, `requirements_status.md` and `evaluator_package.md` still describe rc1 and are kept as written, as records of that release. This report covers everything after.
 - `docs/safety_review.md` describes 5 injection-with-risk attacks; the red-team file has 6.
-- `gate_check.json` failed on latency only, both at `c930059` and in the 11 December rerun; safety passed both times. Latency on the shared free endpoint varies with load.
+- `gate_check.json` failed on latency only at `c930059`, in the 11 December rerun and at rc6; safety passed every time. Latency on the shared free endpoint varies with load.
+- `phase6_harness/summary_check.json` (rc6) shows 92/150 against 139/150 at rc1; the difference is throttled model calls (see Phase 6).
 
 ### How this report was made
 

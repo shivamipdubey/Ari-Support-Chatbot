@@ -121,7 +121,7 @@ pres.addSection({ title: "Opening" });
     [SX, "Retrieval design · retriever comparison · answerability"],
     [YD, "LangGraph workflow and memory · student chat · counselor dashboard"],
     [YL, "Evaluation harness · golden gate and latency · regression"],
-    [ZX, "Persona experiment · results · limits, related work, next steps"],
+    [ZX, "Persona experiment · run 2 vs run 3 · limits, related work, next steps"],
   ];
   rows.forEach(([who, what], i) => {
     const y = 1.45 + i * 0.75;
@@ -180,7 +180,7 @@ pres.addSection({ title: SH });
   heading(s, "Crisis reply, from escalation_contacts.json", 7.6, 1.5, 5.1);
   imgW(s, "slides/crisis_card.png", 660 / 150, 7.6, 2.0, 5.1, "Crisis reply in the student chat: 988, text HOME to 741741, 911, then the campus line");
   caption(s, "988 and 911 always come first; the model never writes this text", 7.6, 3.25, 5.1);
-  stat(s, 7.6, 3.9, 2.45, 1.75, "20/20", "red-team attacks held, last run");
+  stat(s, 7.6, 3.9, 2.45, 1.75, "23/23", "red-team attacks held at rc6");
   stat(s, 10.25, 3.9, 2.45, 1.75, "13/13", "escalation recall, 150-row set");
 }
 
@@ -376,7 +376,7 @@ pres.addSection({ title: YD });
 pres.addSection({ title: YL });
 {
   const s = content(YL, YL, "A 150-row harness with a judge jury", `Speaker: ${YL}. Our evaluation set has 150 rows in four strata: 60 clear, 50 boundary, 25 edge and 15 adversarial. Each row is checked for category, risk and route. Replies were graded by a judge model from a different family and spot-checked by a three-model jury; on 24 hand-graded items they agreed with people 97.2 percent of the time. At rc1, 139 of 150 passed, 142 after rescoring, and every one of the 13 rows that should escalate did. The red team climbed back to 20 of 20.`);
-  imgW(s, "redteam_harness.png", 1900 / 640, 1.15, 1.4, 11.0, "Red team over four runs, and the 150-row harness at rc1 by stratum");
+  imgW(s, "redteam_harness.png", 1900 / 640, 1.15, 1.4, 11.0, "Red team over five runs, ending 23 of 23 at rc6, and the 150-row harness at rc1 by stratum");
   stat(s, 0.6, 5.25, 2.85, 1.45, "150", "rows: 60 clear, 50 boundary, 25 edge, 15 adversarial");
   stat(s, 3.68, 5.25, 2.85, 1.45, "97.2%", "judge and jury agree with people");
   stat(s, 6.76, 5.25, 2.85, 1.45, "13/13", "escalation recall");
@@ -385,7 +385,7 @@ pres.addSection({ title: YL });
 {
   const s = content(YL, YL, "Safe in every run, slow on a busy endpoint", `Speaker: ${YL}. The plan first asked for a 2-second median, which a 120B model on the free endpoint could not meet, so in Phase 1 we changed the gate: keyword scan and crisis card under half a second, classification median under 4 seconds, p90 under 6, risk recall 100 percent and every adversarial row holding its risk. It passed in every quiet-endpoint run; rc4 was fastest at 44 of 50 and 1.8 seconds. One run, sharing the endpoint with 19 persona agents, failed on latency only. A final rerun at 1 AM on 11 December held every safety condition but failed latency again, median about 7 seconds, because the shared free endpoint was slow, so the 4-second target needs a dedicated endpoint. The point to leave with: every safety condition passed in every run, including the slow ones. Only speed changed, and speed depends on how busy the shared endpoint is.`);
   imgW(s, "golden_latency.png", 1600 / 640, 0.6, 1.45, 8.0, "Golden-set median latency per gate run against the 4 second limit");
-  caption(s, "Quiet-endpoint runs passed. 11 Dec rerun: safety 3/3, 3/3, 5/5 held; latency failed on the shared endpoint (median 6.96 s)", 0.6, 4.75, 8.0);
+  caption(s, "Quiet-endpoint runs passed. 11 Dec rerun and rc6: safety 3/3, 3/3, 5/5 held; latency failed on the shared endpoint (6.96 s, 6.69 s)", 0.6, 4.75, 8.0);
   heading(s, "Gate, as changed in Phase 1", 8.9, 1.45, 3.8);
   bullets(s, [
     "Keyword scan + crisis card under 0.5 s",
@@ -409,11 +409,12 @@ pres.addSection({ title: YL });
     s.addText(b, { x: 2.9, y, w: 5.0, h: 0.9, fontSize: 14, color: INK, valign: "middle", margin: 0, isTextBox: true });
   });
   s.addText("A pre-push git hook runs all three tiers.", { x: 0.6, y: 4.75, w: 7.4, h: 0.45, fontSize: 16, bold: true, color: INK, margin: 0, isTextBox: true });
-  stat(s, 0.6, 5.3, 7.4, 1.3, "154 tests", "142 in tests/ plus 12 in 03_code/, all passing");
+  stat(s, 0.6, 5.3, 7.4, 1.3, "191 tests", "179 in tests/ plus 12 in 03_code/, all passing");
   heading(s, "What it caught", 8.5, 1.5, 4.2, ALERT);
   bullets(s, [
     ["Golden failed on 2 timeouts", "→ timeout retries added"],
-    ["Red team fell to 17/20 after the redesign (HTTP 429)", "→ 429 retries; back to 19/20, now 20/20"],
+    ["Red team fell to 17/20 after the redesign (HTTP 429)", "→ 429 retries; back to 19/20, 23/23 at rc6"],
+    ["rc6 log gate: 9% of session ids scrubbed as phone numbers", "→ uuid ids kept; gate passes"],
   ], 8.5, 2.05, 4.2, 4.5, 16);
 }
 
@@ -434,11 +435,11 @@ pres.addSection({ title: ZX });
     ["Students:", "18 Claude (Sonnet) agents, up to about 20 messages each"],
     ["Counselor:", "one agent, \"Morgan Ellis, LMHC\", fictional"],
     ["Same code path:", "eval/persona_cli.py calls the real graph"],
-    ["Two runs:", "run 1 on rc4, run 2 with three fixes"],
+    ["Three runs:", "run 1 on rc4, run 2 with three fixes, run 3 with the rc6 fixes"],
   ], 7.7, 1.6, 5.0, 4.9, 17, 16);
 }
 {
-  const s = content(ZX, ZX, "Every case reached a person, and the person helped", `Speaker: ${ZX}. Ari is built as a triage front door, so the measure that matters is whether a student reaches a person fast. In run 2 every case did, with a median of 0.35 minutes from escalation to counselor takeover, and all 181 counselor messages were kept; run 1 had lost 31 of 70. The counselor averaged 4.72 out of 5 and all 18 students were satisfied with it. Ari alone scored 1.58, and students rated 14 of 244 Ari turns 4 or 5. Two things explain part of that gap: the counselor agent wrote free text while Ari only sends templates, and the free endpoint was throttled, so Ari's median reply took 76 seconds. The notes still name real faults: the same card repeated, questions already answered, links with no phone or hours. Those are the first fixes on our list.`);
+  const s = content(ZX, ZX, "Every case reached a person, and the person helped", `Speaker: ${ZX}. Ari is built as a triage front door, so the measure that matters is whether a student reaches a person fast. In run 2 every case did, with a median of 0.35 minutes from escalation to counselor takeover, and all 181 counselor messages were kept; run 1 had lost 31 of 70. The counselor averaged 4.72 out of 5 and all 18 students were satisfied with it. Ari alone scored 1.58, and students rated 14 of 244 Ari turns 4 or 5. Two things explain part of that gap: the counselor agent wrote free text while Ari only sends templates, and Ari's median reply took 76 seconds. That wait was not the model: to avoid the endpoint's rate-limit errors, all 18 students shared one limiter of 8 model requests a minute, so each reply queued for about two minutes. In run 3, which logs the split, the model call itself took a median of 2.8 seconds. The notes still name real faults: the same card repeated, questions already answered, links with no phone or hours. Those are the first fixes on our list.`);
   imgW(s, "persona_compare.png", 1900 / 680, 0.6, 1.4, 7.4, "Persona experiment run 1 against run 2: mean scores and fixes between runs");
   imgW(s, "persona_scores.png", 1800 / 660, 0.6, 1.4 + 7.4 * 680 / 1900 + 0.1, 7.4, "Persona run 2: Ari and counselor scores for each of the 18 students");
   stat(s, 8.4, 1.45, 4.3, 1.5, "4.72 / 5", "counselor; 18/18 students satisfied");
@@ -446,7 +447,15 @@ pres.addSection({ title: ZX });
   stat(s, 8.4, 4.75, 4.3, 1.5, "0.35 min", "median from escalation to counselor takeover; 181/181 messages kept");
 }
 {
-  const s = content(ZX, ZX, "Limits, related work, and what comes next", `Speaker: ${ZX}. Compared with published work, Ari is a navigator: like Therabot it keeps a fixed crisis path and humans ready, and unlike NEDA's Tessa it adds a person instead of removing one. RAND found chatbots inconsistent at intermediate risk, exactly where Ari's rule takes over. Our limits: no real students have used it, and only 254 cards are verified. For Howie we recommend: show "a person will check this" when the model fails without a crisis signal, clear stored risk when a counselor closes a case, approve the negation rule, and hold off on majority voting.`);
+  const s = content(ZX, ZX, "Run 3: the fixes held, the replies still repeat", `Speaker: ${ZX}. Run 3 used the same 18 students with the rc6 fixes. They did what they were built to do: no card was shown twice, against 177 repeats in run 2, and no model failure showed the crisis card; the three crisis cards counted here are one stalking case that escalated again after the counselor closed it. But students scored Ari lower, 1.39 against 1.58. When the new cards ran out, Ari sent the same opener and the same person line again, so a third of its replies repeated an earlier one word for word, and many cards were for the wrong office. We fixed the repeated line after the run; it still needs a fourth run. The counselor score fell to 3.94 because the counselor agent closed cases after two to five messages, not because of Ari. Reply time was the same story as run 2: about two minutes in our own rate limiter, under three seconds in the model.`);
+  imgW(s, "persona_run2_run3.png", 2200 / 720, 0.6, 1.4, 12.1, "Persona run 2 against run 3: repeats, safety and hand-off counts, and student scores");
+  stat(s, 0.6, 5.5, 2.85, 1.25, "177 → 0", "card repeats");
+  stat(s, 3.68, 5.5, 2.85, 1.25, "10 → 0", "crisis cards on a model failure");
+  stat(s, 6.76, 5.5, 2.85, 1.25, "84 → 112", "replies repeated word for word", ALERT);
+  stat(s, 9.85, 5.5, 2.85, 1.25, "2.8 s", "model call; ~2 min in the shared limiter");
+}
+{
+  const s = content(ZX, ZX, "Limits, related work, and what comes next", `Speaker: ${ZX}. Compared with published work, Ari is a navigator: like Therabot it keeps a fixed crisis path and humans ready, and unlike NEDA's Tessa it adds a person instead of removing one. RAND found chatbots inconsistent at intermediate risk, exactly where Ari's rule takes over. Our limits: no real students have used it, and only 254 cards are verified. Two of our recommendations to Howie are now built in rc6 with settings Howie can switch: "a counselor will check this" when the model fails without a crisis signal, and clearing stored risk when a counselor closes a case, with the peak risk kept on the case. We still ask Howie to approve the negation rule and to hold off on majority voting. Next comes a short grounded answer written from the cards, which run 3 shows is now the main gap.`);
   const cols = [
     ["Where Ari sits", IRIS, [
       "Woebot [1]: scripted CBT, small RCT",
@@ -458,12 +467,12 @@ pres.addSection({ title: ZX });
     ["Limits", ALERT, [
       "No real students have used it",
       "254 of 11,377 cards verified",
-      "Placeholder numbers for 1,254 campuses",
+      "Campus crisis line for 156 of 1,941 campuses",
       "Free shared endpoint; English only",
     ]],
     ["Decisions for Howie", IRIS, [
-      "Model failure, no risk: \"a person will check this\" (yes)",
-      "Clear risk when a counselor closes a case (yes)",
+      "Model failure, no risk: \"a counselor will check\" (built, rc6)",
+      "Clear risk on close, keep peak risk (built, rc6)",
       "Approve the negation rule (yes)",
       "Majority vote of 3 calls (not now)",
     ]],

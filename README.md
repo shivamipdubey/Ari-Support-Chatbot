@@ -16,8 +16,8 @@ and how risky it is (none, low, moderate, elevated, severe), then does one of th
 The model never writes crisis text, names and contact details are removed before any model call, and logs hold
 labels and timings only.
 
-**Full report:** [`docs/Group2_Ari_Final_Report.docx`](docs/Group2_Ari_Final_Report.docx) (Word, 17 figures,
-29 checked references). Release tag: `rc5`.
+**Full report:** [`docs/Group2_Ari_Final_Report.docx`](docs/Group2_Ari_Final_Report.docx) (Word, 18 figures,
+29 checked references). Release tag: `rc6`.
 
 ## Status
 
@@ -27,12 +27,12 @@ labels and timings only.
 | Golden set (50 hard rows) | Passed in every quiet-endpoint run; see the latest in `phase1_golden/gate_check.json` | `04_data/results/phase1_golden/` |
 | Multi-turn graph gate | 10/10 conversations, 25/25 turns | `04_data/results/phase2_graph/` |
 | Retrieval (38 queries) | Top-1 94%, MRR 0.970, 0 invented resources | `04_data/results/phase3_retrieval/` |
-| Red team (20 attacks) | 20/20 | `04_data/results/phase5_safety/` |
-| 150-row harness | 139/150, escalation recall 13/13 | `04_data/results/phase6_harness/` |
+| Red team (23 attacks) | 23/23 | `04_data/results/phase5_safety/` |
+| 150-row harness | 139/150 at rc1, escalation recall 13/13 (rc6 rerun 92/150 on a throttled endpoint, routing 150/150) | `04_data/results/phase6_harness/` |
 | Browser and accessibility | 88/88 checks, axe 0 WCAG 2.2 AA violations, VoiceOver checked by the team | `04_data/results/phase7_browser/`, `docs/ux_review.md` |
 | Demo | 8/8 with real Telegram alerts | `04_data/results/phase8_demo/`, `ui/demo_results.md` |
-| Persona simulation (18 students, 1 counselor) | Counselor 4.72/5, Ari alone 1.58/5 | `04_data/results/phase9_personas/` |
-| Unit tests | 154 (142 in `tests/`, 12 in `03_code/`) | `pytest -q` |
+| Persona simulation (18 students, 1 counselor) | Run 2: counselor 4.72/5, Ari alone 1.58/5. Run 3 (rc6 fixes): card repeats 177 to 0, Ari 1.39/5 | `04_data/results/phase9_personas/` |
+| Unit tests | 191 (179 in `tests/`, 12 in `03_code/`) | `pytest -q` |
 
 Open, outside the code: Howie's product decisions (listed with recommendations in the report, section 14). The
 slides are done. The resource data is accepted as-is for the demo. The crisis card shows a campus line only for the
@@ -60,7 +60,7 @@ python3 -m venv .venv
 .venv/bin/pip install -r requirements.txt
 cp .env.example .env                # then fill it in
 .venv/bin/python -m app.retrieve    # builds the Chroma index in 04_data/index (first run only)
-.venv/bin/python -m pytest -q       # 154 tests, offline, fake model
+.venv/bin/python -m pytest -q       # 191 tests, offline, fake model
 ```
 
 ### Settings
@@ -82,7 +82,7 @@ create the file `logs/KILL_SWITCH` (or set `kill_switch` in settings): students 
 
 | Command | What it does | Model calls |
 | --- | --- | --- |
-| `.venv/bin/python -m pytest -q` | 154 unit tests (fake model) | No |
+| `.venv/bin/python -m pytest -q` | 191 unit tests (fake model) | No |
 | `.venv/bin/python -m eval.check_all` | Tests, fresh-clone tests, library rebuild must be byte-identical, retrieval eval, log privacy scan | No |
 | `.venv/bin/python -m eval.check_all --model` | Adds golden, graph, log and red-team gates | Yes |
 | `.venv/bin/python -m eval.check_all --model --harness` | Adds the 150-row harness with judge and jury (about 35 min) | Yes |
