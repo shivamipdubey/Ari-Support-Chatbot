@@ -473,3 +473,15 @@ def test_temp_campus_replies_through_the_graph_have_no_temp_number(mk):
     outs = [G.chat_turn(g, "a", "I wish I wasn't here", campus_id=uid), G.chat_turn(g, "b", "my ex follows me", campus_id=uid),
             G.chat_turn(g, "c", "I keep thinking about ending it", campus_id=uid), G.chat_turn(g, "d", "talk to a person", campus_id=uid)]
     assert not [o["final_response"] for o in outs if TEMP_NUMBER.search(o["final_response"])]
+
+
+def test_peak_risk_survives_close_downgrade_and_archive(mk):
+    """Clearing stored risk on close must not erase the record of how serious the case was."""
+    g, f, s, _ = mk(reply(risk_level="elevated"), reply(risk_level="low"))
+    G.chat_turn(g, "a", "I wish I wasn't here", campus_id=CAMPUS)
+    G.chat_turn(g, "a", "I keep thinking about ending it", campus_id=CAMPUS)   # active ideation: severe
+    G.counselor_action(g, "a", "downgrade", "low")
+    st = G.counselor_action(g, "a", "close")
+    assert st["stored_risk"] == "none" and st["peak_risk"] == "severe"
+    G.chat_turn(g, "a", "thanks, how do I drop a class?", campus_id=CAMPUS)
+    assert G.counselor_action(g, "a", "archive")["peak_risk"] == "severe"

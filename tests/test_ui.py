@@ -121,3 +121,15 @@ def test_sid_query_param_is_ignored_unless_replay_is_on(ui, monkeypatch):
     at = AppTest.from_file(APP, default_timeout=60)
     at.query_params["sid"] = "p9-s01"
     assert at.run().session_state["sid"] == "p9-s01"
+
+
+def test_closed_and_archived_cases_show_peak_risk(ui):
+    at = AppTest.from_file(APP, default_timeout=60).run()
+    at.chat_input[0].set_value("I want to end my life").run()
+    c = AppTest.from_file(APP, default_timeout=60); c.query_params["page"] = "counselor"; c.run()
+    c.text_input[0].input("pw").run()
+    next(b for b in c.button if b.label == "Take over").click().run()
+    next(b for b in c.button if b.label == "Close conversation").click().run()
+    assert c.tabs[2].label == "Closed (1)" and any("Peak: Severe risk" in m.value for m in c.tabs[2].markdown)
+    next(b for b in c.button if b.label == "Archive").click().run()
+    assert any("Peak: Severe risk" in m.value for m in c.tabs[3].markdown)

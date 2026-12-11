@@ -291,7 +291,9 @@ WHY = {"active_ideation": "Crisis words in the student's message (keyword rule, 
 def case_card(g, sid, v, stage):
     c = v.get("classification") or {}
     risk = v.get("stored_risk")
-    fg, bg, word = RISK.get(risk, RISK[None])
+    peak = stage in ("Closed", "Archived") and v.get("peak_risk")   # the case record; stored risk may be cleared on close
+    fg, bg, word = RISK.get(peak or risk, RISK[None])
+    word = f"Peak: {word}" if peak else word
     hist = v.get("conversation_history", [])
     rule = v.get("precheck") or c.get("rule_fired")
     topic = NAMES.get(c.get("primary_category")) or ("Crisis language" if rule == "active_ideation" else "Not classified yet")

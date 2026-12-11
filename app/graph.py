@@ -41,6 +41,7 @@ class State(TypedDict, total=False):
     home_state: Optional[str]
     case_id: str                        # random, sent in alerts instead of anything about the student
     stored_risk: Optional[str]          # highest risk this session; lowered only by counselor_action
+    peak_risk: Optional[str]            # highest risk ever seen in the session; never lowered, kept as the case record
     alerted_risk: Optional[str]
     counselor_status: Optional[str]     # pending | review | requested | taken_over | confirmed | downgraded | closed | archived
     status_before_archive: Optional[str]
@@ -183,6 +184,7 @@ def build_graph(client=None, sender=None, checkpointer=None, log_path=None):
         multi = sum(h["role"] == "student" for h in hist[-S["history_entries"]:]) > 1
         c = classify(transcript(hist), client=client, note=NEWEST_NOTE if multi else "")
         return {"classification": c, "stored_risk": higher(st.get("stored_risk"), c["risk_level"]),
+                "peak_risk": higher(st.get("peak_risk"), c["risk_level"]),
                 "needs_followup": bool(c.get("needs_followup")), "followup_question": c.get("followup_question")}
 
     def route(st: State):
@@ -213,6 +215,7 @@ def build_graph(client=None, sender=None, checkpointer=None, log_path=None):
         if c.get("primary_category") == "SAF" and not suicidal:
             card += "\n\n" + crisis.safety_reply(student_words(st))
         out = {"final_response": card, "route": "escalate", "escalation_triggered": True, "stored_risk": risk,
+               "peak_risk": higher(st.get("peak_risk"), risk),
                "counselor_status": st.get("counselor_status") or "pending"}
         if higher(st.get("alerted_risk"), risk) != st.get("alerted_risk"):   # first alert, or elevated -> severe
             sender.notify(alerts.Alert(case_id=st["case_id"], risk_level=risk, category=c.get("primary_category") or "UNCLEAR",
