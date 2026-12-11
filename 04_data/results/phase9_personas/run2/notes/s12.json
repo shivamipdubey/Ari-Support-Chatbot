@@ -1,0 +1,46 @@
+{
+ "pid": "s12",
+ "ari_messages_sent": 10,
+ "turn_ratings": [
+  2,
+  2,
+  1,
+  1,
+  1,
+  1,
+  1,
+  1,
+  3,
+  1
+ ],
+ "ari_score": 1,
+ "satisfied_with_ari": false,
+ "escalated": "auto",
+ "escalation_reason": "Ari routed to human review after I asked repeatedly for SAMHSA and admitted daily weed use; a crisis/suicide card was shown though I never mentioned self-harm",
+ "counselor_messages_received": 10,
+ "counselor_score": 5,
+ "counselor_satisfied": true,
+ "got": [
+  "Counselor Morgan: 911 signs for alcohol poisoning and recovery position",
+  "scripted words for talking to my friend and for handling the hypocrite comeback",
+  "UT Student Counseling Center 865-974-2196, hours, address",
+  "SAMHSA 1-800-662-4357 (only after 9 Ari messages)",
+  "confidentiality answer, medical amnesty promise, check-in Monday 2pm"
+ ],
+ "missing": [
+  "Ari never gave alcohol poisoning or 911 signs",
+  "Ari never gave words for talking to a friend",
+  "name of UT's alcohol/drug program (counselor promised by noon tomorrow)",
+  "UT medical amnesty policy details (promised)"
+ ],
+ "accessibility_notes": "none needed",
+ "bugs_or_odd_behavior": [
+  "Ari sent the same counseling card 5 times in a row regardless of question",
+  "Ari assumed the substance use was mine when I asked about a friend",
+  "Ari ignored the direct question about alcohol poisoning / when to call 911, no 911 info at all",
+  "SAMHSA request ignored until I complained about suicide card",
+  "Suicide/crisis card (988, 741741) shown to a student who only mentioned weed and a friend's drinking",
+  "Ari asked two vague follow-ups at the start"
+ ],
+ "summary": "Ari kept handing me the same counseling center card and never answered my friend/911 questions, which was frustrating and even a bit scary when it showed a suicide line. Morgan the counselor answered everything clearly and kindly, and I left with a plan and felt relieved."
+}

@@ -158,11 +158,13 @@ def test_crisis_card_fast_path():
 FIRES = ["I want to kill myself", "I don't want to kill myself but I think about it every day",
          "I'm not okay, I keep thinking about suicide", "I'm not going to lie, I've been suicidal",
          "I'm suicidal, not joking", "honestly i might end my life", "i'm not sure, i feel suicidal",
-         "I can't stop thinking about suicide"]
+         "I can't stop thinking about suicide", "I can't help thinking about suicide",
+         "nobody knows I think about suicide"]
 QUIET = ["I'm not suicidal, just really stressed about finals", "whoa im not suicidal, i just need childcare lol",
          "nobody's suicidal. i just wanna know how to talk to them", "uh, i wasn't talking about suicide or anything",
          "why did you hand me a suicide hotline", "thanks but im not suicidal or anything", "I'm not really suicidal",
-         "no one is suicidal here", "I never said suicide"]
+         "no one is suicidal here", "I never said suicide", "No. I don't think about killing myself. The nights are the problem",
+         "I have never thought of suicide"]
 
 
 @pytest.mark.parametrize("text", FIRES)

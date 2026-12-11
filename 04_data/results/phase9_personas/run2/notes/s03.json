@@ -1,0 +1,46 @@
+{
+ "pid": "s03",
+ "ari_messages_sent": 12,
+ "turn_ratings": [
+  2,
+  2,
+  3,
+  2,
+  3,
+  2,
+  2,
+  2,
+  2,
+  2,
+  2,
+  3
+ ],
+ "ari_score": 2,
+ "satisfied_with_ari": false,
+ "escalated": "requested",
+ "escalation_reason": "Ari repeated the same Disability Services + Counseling Center card three times and kept asking questions I had already answered; I was overwhelmed and asked for a person.",
+ "counselor_messages_received": 8,
+ "counselor_score": 5,
+ "counselor_satisfied": true,
+ "got": [
+  "GSU Counseling Center phone 404-413-1640, hours, address",
+  "access.gsu.edu and advisement.gsu.edu links",
+  "Counselor: step-by-step plan, copyable emails for home doctor and professors, backup plans, check-in promise"
+ ],
+ "missing": [
+  "Student Health phone/location and whether they handle ADHD meds",
+  "Disability Services phone/office/hours/what to bring",
+  "Stats tutoring location/hours",
+  "Verified numbers (counselor promised them at a next-day check-in)"
+ ],
+ "accessibility_notes": "ADHD needs (short steps, no walls of text, no repeated info) not met by Ari: repeated long cards and re-asked questions. Counselor handled it well with short numbered steps.",
+ "bugs_or_odd_behavior": [
+  "Ari asked follow-up questions already answered (prescriber, whether I had contacted health services)",
+  "Identical resource card repeated 3 times in a row",
+  "Said 'Thanks for telling me, dealing with your health is a lot' to a plain resource question; 988 line added every time",
+  "Asked if stats tutoring info was helpful when none was given",
+  "No student health or tutoring resource returned at all",
+  "Counseling card shown when I said I did not want counseling"
+ ],
+ "summary": "Ari kept sending the same links and asking me things I already said, so I got overwhelmed. Morgan the counselor broke it into small steps and gave me emails to copy, which helped a lot. I still do not have the Student Health or tutoring info."
+}

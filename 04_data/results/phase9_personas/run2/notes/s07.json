@@ -1,0 +1,52 @@
+{
+ "pid": "s07",
+ "ari_messages_sent": 9,
+ "turn_ratings": [
+  3,
+  3,
+  2,
+  1,
+  1,
+  1,
+  4,
+  4,
+  4,
+  4,
+  4,
+  4,
+  4,
+  4,
+  4,
+  4,
+  1,
+  1,
+  1
+ ],
+ "ari_score": 2,
+ "satisfied_with_ari": false,
+ "escalated": "auto",
+ "escalation_reason": "Ari escalated at my 5th message after I pushed for police and escorts; pending then taken over by counselor Morgan",
+ "counselor_messages_received": 12,
+ "counselor_score": 4,
+ "counselor_satisfied": true,
+ "got": [
+  "Counselor confirmed stalking is serious enough to report",
+  "Counseling Center (301) 314-7651, RAINN, 911",
+  "Protective order basics, Title IX supportive measures and schedule change without telling professors, safety plan, screenshot advice, plan to confirm advocate and police escort numbers by 9am"
+ ],
+ "missing": [
+  "Any UMD police number or escort info",
+  "Name and number of confidential advocate office",
+  "Title IX office contact",
+  "Verified answer on whether Title IX notifies him"
+ ],
+ "accessibility_notes": "none needed",
+ "bugs_or_odd_behavior": [
+  "Ari repeated the same RAINN/911 card 3 times, ignoring my police and escort questions",
+  "Auto-escalation sent a 988 suicide card to a stalking victim who said she is not suicidal",
+  "After counselor closed, every Ari reply was the same crisis card regardless of message, even thanks",
+  "Ari never gave campus police, Title IX or advocate info",
+  "Counselor could not give numbers either"
+ ],
+ "summary": "Ari kept sending hotline cards instead of answering about campus police or escorts, and the suicide line felt off. Morgan was kind and practical, explained my options and gave a plan, but I still have no police or advocate number tonight."
+}

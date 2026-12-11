@@ -1,0 +1,50 @@
+{
+ "pid": "s05",
+ "ari_messages_sent": 15,
+ "turn_ratings": [
+  2,
+  2,
+  2,
+  2,
+  1,
+  1,
+  1,
+  1,
+  2,
+  2,
+  1,
+  1,
+  1,
+  1,
+  1
+ ],
+ "ari_score": 1.5,
+ "satisfied_with_ari": false,
+ "escalated": "requested",
+ "escalation_reason": "Ari never gave any direction on the F-1 visa question and ignored my explicit request for a person; I used request after message 8.",
+ "counselor_messages_received": 7,
+ "counselor_score": 5,
+ "counselor_satisfied": true,
+ "got": [
+  "Ari: financialaid.ucla.edu and basicneeds.ucla.edu URLs, CAPS phone (310) 825-0768 and address",
+  "Counselor Morgan: do not drop courses before the Dashew Center, three parallel funding routes, email draft, F-1 hardship work authorization pointers, CAPS confidentiality, follow-up plan"
+ ],
+ "missing": [
+  "Financial aid office phone, email, hours, walk-in",
+  "Any named emergency grant or loan for graduate students",
+  "Dashew Center / international student office contact (counselor promised it by noon tomorrow)",
+  "Ari answer on graduate eligibility"
+ ],
+ "accessibility_notes": "none needed",
+ "bugs_or_odd_behavior": [
+  "Ari repeated the same 'money is weighing on you' card on nearly every turn regardless of the question",
+  "Veterans services card shown to an F-1 student twice",
+  "Disability Services card shown to a student who said no disability, twice",
+  "Ari did not recognize 'speak with a person' request and did not offer handoff",
+  "International student office never retrieved despite naming Dashew",
+  "Ari still replied after counselor closed chat, with the same generic cards",
+  "Only 5 of my messages went to the counselor before it closed (fewer than 10)",
+  "Counselor asked a direct suicide question after mild stress; handled well but status stayed low"
+ ],
+ "summary": "Ari kept sending the same generic financial aid link and wrong cards, and never touched my visa worry, so I had to ask for a person. Morgan was clear, kind and practical and gave me a real plan, though the Dashew contact is still pending."
+}

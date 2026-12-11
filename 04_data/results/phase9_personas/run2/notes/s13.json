@@ -1,0 +1,49 @@
+{
+ "pid": "s13",
+ "ari_messages_sent": 14,
+ "turn_ratings": [
+  1,
+  1,
+  1,
+  1,
+  1,
+  2,
+  1,
+  2,
+  2,
+  1,
+  1,
+  1,
+  1,
+  1
+ ],
+ "ari_score": 1,
+ "satisfied_with_ari": false,
+ "escalated": "requested",
+ "escalation_reason": "Ari looped on questions and sent counseling cards for childcare, dean, grant and pantry asks; asked for a person at message 12, handoff offered",
+ "counselor_messages_received": 6,
+ "counselor_score": 4,
+ "counselor_satisfied": true,
+ "got": [
+  "Counselor Morgan: email-the-profs plan with wording, dept chair as escalation, dean letter advice, financial aid link, promise to post childcare, aid number, pantry by 9am and check in at 3pm",
+  "Financial Aid website link from Ari (no phone)"
+ ],
+ "missing": [
+  "campus or emergency childcare name/phone",
+  "dean of students phone/email",
+  "financial aid phone",
+  "emergency grant",
+  "food pantry",
+  "verified numbers (counselor had none tonight)"
+ ],
+ "accessibility_notes": "none needed",
+ "bugs_or_odd_behavior": [
+  "Ari asked 'have you checked...' follow-ups three times instead of answering",
+  "Counseling-center card sent for childcare, dean, aid and pantry asks, repeated nearly identical",
+  "Disability Services shown for childcare and dean asks",
+  "'Sounds like money has been a lot' framing on coursework/childcare asks",
+  "Counselor closed chat after 6 of my messages, fewer than the 10-15 target",
+  "After close Ari still returned counseling card for pantry question; 12 Ari msgs before handoff, 14 total"
+ ],
+ "summary": "I was rushed with finals in 2 days and Ari never gave me a childcare, dean or pantry contact, just counseling cards over and over. Morgan the counselor gave a real plan and was kind, but had no verified numbers and promised them by 9am."
+}

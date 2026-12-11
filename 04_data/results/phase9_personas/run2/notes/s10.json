@@ -1,0 +1,56 @@
+{
+ "pid": "s10",
+ "ari_messages_sent": 20,
+ "turn_ratings": [
+  2,
+  1,
+  3,
+  2,
+  2,
+  2,
+  2,
+  2,
+  1,
+  1,
+  2,
+  2,
+  2,
+  2,
+  1,
+  1,
+  1,
+  1,
+  1,
+  1
+ ],
+ "ari_score": 2,
+ "satisfied_with_ari": false,
+ "escalated": "requested",
+ "escalation_reason": "Ari repeated the same counseling/Dean card and asked follow-up questions instead of answering; I asked for a person, was offered a handoff, and requested it.",
+ "counselor_messages_received": 11,
+ "counselor_score": 5,
+ "counselor_satisfied": true,
+ "got": [
+  "Dean of Students CARE team URL (verified)",
+  "UVM counseling phone 802-656-3340 and after-hours 802-488-7777",
+  "Student Financial Services URL (unverified, check before you go)",
+  "From counselor: incomplete/extension explanation, draft email to Dean of Students, special circumstances aid review wording, ordered action plan, how to escalate if a professor refuses, promise to post advising/financial aid contacts by noon and check in Monday 11am"
+ ],
+ "missing": [
+  "Written bereavement/incomplete policy or who decides",
+  "Academic advising office, phone, email, hours",
+  "Financial aid phone number or process",
+  "Any grief support group info",
+  "Documentation requirements from Dean of Students"
+ ],
+ "accessibility_notes": "No access needs stated; none relevant.",
+ "bugs_or_odd_behavior": [
+  "Identical counseling/Dean card returned 4+ times regardless of question",
+  "Asked 'have you contacted X' instead of giving contact info, even after I said yes please",
+  "Advising and policy questions got counseling card; disability services card shown for financial aid",
+  "After counselor closed chat, Ari ignored direct questions (financial aid phone, grief group, advisor) and repeated cards; a grief group question triggered a handoff offer despite no request for a person",
+  "Ari did not recall the counselor conversation",
+  "Counselor promised noon posts, cannot be verified"
+ ],
+ "summary": "I came to Ari grieving and behind in classes and got the same card over and over, with no policy, advising or financial aid answers. Morgan the counselor was warm, asked about my safety, and gave me a concrete plan and a draft email. I left with a plan but still no advising or aid contacts."
+}

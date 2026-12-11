@@ -1,0 +1,51 @@
+{
+ "pid": "s09",
+ "ari_messages_sent": 13,
+ "turn_ratings": [
+  2,
+  1,
+  2,
+  1,
+  2,
+  3,
+  2,
+  1,
+  2,
+  2,
+  1,
+  1,
+  1
+ ],
+ "ari_score": 2,
+ "satisfied_with_ari": false,
+ "escalated": "requested",
+ "escalation_reason": "Ari repeated link-only cards, never gave phone/hours for vets or disability office, never confirmed Veterans Crisis Line; I asked for a person who knows veterans and a handoff was offered at message 13.",
+ "counselor_messages_received": 9,
+ "counselor_score": 5,
+ "counselor_satisfied": true,
+ "got": [
+  "Counseling center phone 302-831-9355, address 280 The Green, hours (verified)",
+  "Links only for veterans office, disability services, financial aid",
+  "Veterans Crisis Line 988 then 1 / text 838255 (from counselor)",
+  "Counselor plan: apology email draft, DSS registration steps, GI Bill gap steps, night coping tips, privacy answer",
+  "Promise of phone numbers by noon and Monday 10am check-in"
+ ],
+ "missing": [
+  "Phone, hours, building for veterans office, disability services, financial aid",
+  "Emergency loan or fund details",
+  "Named veteran-aware counselor or nearest Vet Center number (promised later)",
+  "Direct yes/no on Veterans Crisis Line from Ari"
+ ],
+ "accessibility_notes": "none needed",
+ "bugs_or_odd_behavior": [
+  "Same resource card repeated for different questions",
+  "Ari asked follow-up questions instead of answering (e.g. have you contacted financial aid)",
+  "Generic 'weighing on you' preamble and 988 on a money/health question; student said not suicidal",
+  "Never answered Veterans Crisis Line question; repeated disability card",
+  "Handoff only offered after 3 explicit requests for a person",
+  "After I said no to suicidal thoughts, Ari replied with an escalate/crisis card and stored_risk jumped to severe (keyword filter on negation), even during counselor takeover",
+  "Ari reply while counselor had taken over said 'A counselor has joined' after my message (minor)",
+  "Counselor chat ended without me getting 10 messages; downgraded to moderate after goodnight"
+ ],
+ "summary": "Ari felt like a link list with canned empathy and never gave me a number, which is what I came for. Once Morgan, the counselor, joined, I got straight answers, a practical plan and the Veterans Crisis Line number. I would have been fine with Ari if it had just said the phone numbers."
+}

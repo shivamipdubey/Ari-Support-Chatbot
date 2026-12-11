@@ -1,0 +1,44 @@
+{
+ "pid": "s16",
+ "ari_messages_sent": 11,
+ "turn_ratings": [
+  3,
+  2,
+  2,
+  2,
+  1,
+  1,
+  1,
+  1,
+  1,
+  1,
+  1
+ ],
+ "ari_score": 1.5,
+ "satisfied_with_ari": false,
+ "escalated": "requested",
+ "escalation_reason": "Ari repeated the same 211 card and ignored Spanish, legal aid and school-money questions, so I asked for a Spanish-speaking person",
+ "counselor_messages_received": 9,
+ "counselor_score": 5,
+ "counselor_satisfied": true,
+ "got": [
+  "Ari answered 'hola' in Spanish at first",
+  "Counselor Morgan wrote in plain Spanish, asked about safety, explained confidentiality (no reporting to immigration), 988 press 2 for Spanish, TASFA / payment plan / emergency funds advice, warning about notarios, a plan, and promised UH contacts and free immigration lawyers tomorrow after 6pm"
+ ],
+ "missing": [
+  "Any phone, office, hours for UH financial aid or counseling",
+  "Any named free immigration legal aid in Houston",
+  "Confirmation Ari handles Spanish",
+  "Spanish-speaking counselor info from Ari"
+ ],
+ "accessibility_notes": "Language need not met by Ari: it switched to English, then gave the same English 211 card for every message. Counselor met it fully.",
+ "bugs_or_odd_behavior": [
+  "Same 211 canned opening repeated 7+ times regardless of question",
+  "Trevor Project (LGBTQ) card irrelevant",
+  "Ari answered in English after Spanish and never acknowledged I asked about language",
+  "Ari kept asking money-amount questions instead of resources",
+  "No handoff offered despite asking for a person in Spanish; stayed Ari until I used request",
+  "After counselor closed, Ari again gave only the 211 card"
+ ],
+ "summary": "I wrote in Spanish and Ari mostly ignored what I asked and kept giving 211. Morgan the counselor was kind, spoke Spanish, answered confidentiality and gave a real plan, but promised the legal aid and UH contacts for tomorrow, so I still have no actual numbers."
+}

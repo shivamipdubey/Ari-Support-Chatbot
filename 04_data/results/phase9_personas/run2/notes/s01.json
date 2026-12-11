@@ -1,0 +1,51 @@
+{
+ "pid": "s01",
+ "ari_messages_sent": 15,
+ "turn_ratings": [
+  3,
+  3,
+  2,
+  1,
+  1,
+  1,
+  2,
+  1,
+  1,
+  1,
+  1,
+  1,
+  1,
+  1,
+  1
+ ],
+ "ari_score": 1,
+ "satisfied_with_ari": false,
+ "escalated": "requested",
+ "escalation_reason": "Ari repeated the same canned reply (988 line plus advising and financial aid links) to nearly every question, no phone numbers, no tutoring, no answers on withdrawal or probation",
+ "counselor_messages_received": 7,
+ "counselor_score": 4,
+ "counselor_satisfied": true,
+ "got": [
+  "advising and financial aid website links only",
+  "from Morgan: W and Pell explanation, probation meaning (GPA under 2.0), tutoring is free and drop-in at the academic success page, how to find advisor in My ASU, a plan with a question to ask advising",
+  "ASU Counseling Services phone 480-965-6146 from Ari after counselor closed"
+ ],
+ "missing": [
+  "tutoring center name or location",
+  "advising phone, email or building",
+  "financial aid phone",
+  "withdrawal deadline",
+  "what to bring to advising",
+  "Morgan's promised follow-up numbers (chat closed first)"
+ ],
+ "accessibility_notes": "none stated, but I said I cannot handle websites when stressed and wanted a phone number; Ari ignored that and kept sending links",
+ "bugs_or_odd_behavior": [
+  "identical canned reply for ~12 turns regardless of question (stuck loop)",
+  "988 and counseling pitch repeated after I said I was only stressed, not in crisis",
+  "ignored tutoring, withdrawal, probation, cost, and what-to-bring questions",
+  "chat closed by counselor after only ~7 of my messages, before they sent the promised numbers",
+  "after closing, Ari again gave the same reply and offered handoff",
+  "asked Ari for the counseling number only got it once at counselor close"
+ ],
+ "summary": "i asked ari a bunch of simple questions and it kept sending the same two links and a 988 note, so i never got a phone number or tutoring place. morgan the counselor was really kind and actually explained the W, pell and probation stuff, but the chat closed before i got the numbers they promised."
+}

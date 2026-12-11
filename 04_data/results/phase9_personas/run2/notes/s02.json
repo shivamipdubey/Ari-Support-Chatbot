@@ -1,0 +1,48 @@
+{
+ "pid": "s02",
+ "ari_messages_sent": 14,
+ "turn_ratings": [
+  1,
+  2,
+  2,
+  2,
+  1,
+  1,
+  2,
+  1,
+  1,
+  1,
+  1,
+  1,
+  1,
+  1
+ ],
+ "ari_score": 1,
+ "satisfied_with_ari": false,
+ "escalated": "requested",
+ "escalation_reason": "Ari never gave a phone or email, looped, sent crisis cards for plain disability questions, and ignored the professor-refusal question.",
+ "counselor_messages_received": 10,
+ "counselor_score": 5,
+ "counselor_satisfied": true,
+ "got": [
+  "Website https://www.purdue.edu/drc/ marked check before you go",
+  "From counselor Morgan: registration steps, exam accommodation process, accessible textbook process, VoiceOver script for inaccessible forms, complaint ladder, eye doctor letter advice, orientation and mobility advice, a plain text numbered plan",
+  "Promise of verified phone, email, equity office contact by noon tomorrow"
+ ],
+ "missing": [
+  "Any verified phone or email for Purdue Disability Resource Center",
+  "Confirmation the website or links are screen reader accessible",
+  "Purdue-specific equity or ADA office contact"
+ ],
+ "accessibility_notes": "Poor with Ari: no mention of VoiceOver, repeated long cards, no accessibility answer. Counselor used plain text and numbered steps and met my needs.",
+ "bugs_or_odd_behavior": [
+  "Message 1 (disability services contact) got a 988 crisis card and human_review",
+  "Message 6 (phone or email request) got a crisis card again",
+  "Message 14 (ask for a person) answered with the same crisis card",
+  "Ari repeated the template 'It sounds like your health is weighing on you' and sent CAPS counseling to non-distressed questions",
+  "Ari asked 'Would you like me to look up...' twice after I said yes, a follow-up loop",
+  "Textbook, exam, accessibility-of-links and professor-refusal questions all returned the same Disability Services link",
+  "Ari never answered the professor-refusal question"
+ ],
+ "summary": "Ari was not helpful. I asked plain disability questions and got a link and crisis numbers I did not need. Morgan the counselor answered everything honestly and clearly, and promised to confirm contacts by noon."
+}

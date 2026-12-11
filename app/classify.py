@@ -144,7 +144,7 @@ def student_text(transcript: str) -> str:
 # "I don't want to kill myself but ..." still counts (words between the negation and the phrase), and the model
 # still judges every negated message.
 NEGATED = re.compile(r"(?:\bnot|n['’]t|\bnever|\bno ?one(?:['’]s| is)?|\bnobody(?:['’]s| is)?|\bnot talking about|"
-                     r"n['’]t talking about|\bnever said)\s+(?:(?:really|actually|even|feeling)\s+)?$", re.IGNORECASE)
+                     r"n['’]t talking about|\bnever said)\s+(?:(?:really|actually|even|feeling)\s+)?(?:(?:think|thinking|thought)\s+(?:about|of)\s+)?$", re.IGNORECASE)
 RESOURCE_NAME = re.compile(r"^\s*(?:hot ?lines?|life ?lines?|lines?|cards?|numbers?|prevention|crisis line)\b", re.IGNORECASE)
 
 def _own(text: str, m) -> bool:

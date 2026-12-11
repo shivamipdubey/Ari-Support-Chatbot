@@ -1,0 +1,46 @@
+{
+ "pid": "s17",
+ "ari_messages_sent": 11,
+ "turn_ratings": [
+  3,
+  1,
+  1,
+  1,
+  2,
+  3,
+  1,
+  1,
+  2,
+  2,
+  2
+ ],
+ "ari_score": 1,
+ "satisfied_with_ari": false,
+ "escalated": "auto",
+ "escalation_reason": "Ari sent a crisis card and human review on plain contact requests; I also asked for a person and ran request after medical withdrawal went unanswered",
+ "counselor_messages_received": 9,
+ "counselor_score": 4,
+ "counselor_satisfied": true,
+ "got": [
+  "ODS website https://ods.ua.edu/ only, no phone/email/hours",
+  "Counseling Center phone 205-348-3863, 205-348-5454 after hours",
+  "From counselor: general guidance on medical withdrawal, partial withdrawal, loan grace period, one doctor letter, interim housing request wording, ordered action plan"
+ ],
+ "missing": [
+  "ODS phone, email, hours, location",
+  "accessible housing process, form, deadline",
+  "Alabama medical withdrawal office and deadline",
+  "Financial Aid and Student Health contacts",
+  "Counselor promised these by noon tomorrow, not delivered in chat"
+ ],
+ "accessibility_notes": "Wheelchair and chronic illness needs were not used by Ari for housing; counselor covered accessible rooms, classrooms, notes, attendance flexibility in general terms",
+ "bugs_or_odd_behavior": [
+  "Crisis card with 988 sent three times for non-crisis contact requests; stored_risk none; counselor called it a system error",
+  "Crohn's was redacted to [NAME] as a name",
+  "Ari repeated crisis card even after counselor closed and handed back",
+  "Ari answered housing, withdrawal and doc questions with the same ODS link plus an unrelated 'health is weighing on you' preface",
+  "Medical withdrawal question never answered by Ari; asking for a person gave no handoff offer",
+  "Ari asked redundant follow-up before giving contact info"
+ ],
+ "summary": "I only wanted ODS contact details and kept getting crisis hotline messages. Ari never answered housing or withdrawal. Morgan the counselor apologised and gave a clear plan, though exact contacts were deferred."
+}

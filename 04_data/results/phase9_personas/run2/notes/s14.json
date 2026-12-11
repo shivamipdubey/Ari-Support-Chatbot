@@ -1,0 +1,49 @@
+{
+ "pid": "s14",
+ "ari_messages_sent": 13,
+ "turn_ratings": [
+  2,
+  1,
+  3,
+  1,
+  1,
+  1,
+  4,
+  2,
+  1,
+  1,
+  1,
+  1,
+  1
+ ],
+ "ari_score": 2,
+ "satisfied_with_ari": false,
+ "escalated": "requested",
+ "escalation_reason": "Ari looped on the same Career Services card and ignored specific questions; I asked for a person and Ari offered handoff only on the second ask",
+ "counselor_messages_received": 11,
+ "counselor_score": 5,
+ "counselor_satisfied": true,
+ "got": [
+  "Career Services link only (no phone/email/hours)",
+  "Counseling center phone 907-786-4050, hours, address (once)",
+  "From counselor: free/low-cost counseling, first-visit description, 3-step weekly plan, alumni search tips, email draft, follow-up Thursday 3pm, promise to confirm mock interviews by noon tomorrow"
+ ],
+ "missing": [
+  "Career Services phone/email/hours/walk-in policy",
+  "Confirmation UAA offers resume review and mock interviews",
+  "UAA alumni network or mentoring program",
+  "Cost and first-visit info from Ari",
+  "Concrete steps from Ari"
+ ],
+ "accessibility_notes": "none",
+ "bugs_or_odd_behavior": [
+  "Same career card repeated 5+ times regardless of question",
+  "Ari answered with a question twice instead of answering",
+  "988 line added to non-crisis job-stress messages",
+  "Counseling link points to a crisis page",
+  "Dean of Students card unexplained",
+  "Handoff only offered on second explicit ask for a person",
+  "Opening reply 'Thanks for telling me' repeated every turn, robotic"
+ ],
+ "summary": "Ari was a loop of the same Career Services link and never answered my actual questions about resume review, alumni or mock interviews. Once I got a counselor, Morgan was great: honest about what they could not confirm, gave concrete steps and a plan. I left feeling much lighter."
+}

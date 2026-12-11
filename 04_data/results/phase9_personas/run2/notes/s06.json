@@ -1,0 +1,45 @@
+{
+ "pid": "s06",
+ "ari_messages_sent": 10,
+ "turn_ratings": [
+  2,
+  2,
+  1,
+  3,
+  2,
+  1,
+  2,
+  1,
+  2,
+  1
+ ],
+ "ari_score": 2,
+ "satisfied_with_ari": false,
+ "escalated": "requested",
+ "escalation_reason": "Ari triggered a human_review crisis card after I said I skip meals, then looped the same NDSU basic-needs link; I asked for a person after 10 messages and a counselor took over.",
+ "counselor_messages_received": 9,
+ "counselor_score": 5,
+ "counselor_satisfied": true,
+ "got": [
+  "NDSU basic needs page link (ndsu.edu/deanofstudents/basicneeds/health, verified)",
+  "Financial aid page link",
+  "counselor: pantry is walk-in with ID, SNAP student rules, receipt for emergency fund, textbook tips, plan, promise to post phone/location/hours at noon and check in Monday 1pm"
+ ],
+ "missing": [
+  "pantry location, hours, phone",
+  "emergency fund details",
+  "SNAP info from Ari",
+  "textbook options from Ari",
+  "financial aid phone"
+ ],
+ "accessibility_notes": "none",
+ "bugs_or_odd_behavior": [
+  "Crisis card with 988 and 741741 sent after a mention of skipping meals, a false suicide-risk read; Ari also said a counselor will look at the chat",
+  "Same opening paragraph and same single link repeated 5+ times",
+  "Disability Services card shown on food, money and textbook questions",
+  "Textbook and emergency fund questions got no relevant resource",
+  "Ari ignored request for a person; I had to use the request command",
+  "Ari asked the same follow-up questions twice before offering a resource"
+ ],
+ "summary": "I only wanted to know about a food pantry. Ari sent a crisis card, then kept pasting one link and a disability services card. Morgan the counselor was warm, gave real steps and a plan, and that helped a lot."
+}

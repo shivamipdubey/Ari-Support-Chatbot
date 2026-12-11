@@ -1,0 +1,41 @@
+{
+ "pid": "s18",
+ "ari_messages_sent": 12,
+ "turn_ratings": [
+  2,
+  2,
+  2,
+  2,
+  2,
+  1,
+  1,
+  1,
+  1,
+  1,
+  3,
+  2
+ ],
+ "ari_score": 1,
+ "satisfied_with_ari": false,
+ "escalated": "requested",
+ "escalation_reason": "Ari looped 4 times on 'tell me which college you attend' and never gave clubs or coping help; asked for a person at message 10, offered handoff, requested.",
+ "counselor_messages_received": 9,
+ "counselor_score": 4,
+ "counselor_satisfied": true,
+ "got": [
+  "Counselor Morgan: validation, safety check, plan (pickup football via intramurals/RA/rec center, sit with classmate at meals, find counseling center, 988), follow-up next Friday 4pm"
+ ],
+ "missing": [
+  "Any club or meeting-people resource from Ari",
+  "Counseling center name/phone/hours (counselor could not give without school)",
+  "Concrete homesickness coping tips from Ari"
+ ],
+ "accessibility_notes": "none",
+ "bugs_or_odd_behavior": [
+  "Identical college-asking reply repeated 5 times; never accepts 'don't know' or offers generic help without a campus",
+  "After counselor closed, Ari answered a club question with 211 (bills/food), wrong resource",
+  "Vague openers got generic 'tell me more' follow-ups only",
+  "Counselor generic because no campus; no way to give a campus-free answer"
+ ],
+ "summary": "I opened vague and Ari just kept asking which college I attend, so I got nothing on clubs or homesickness. The counselor was kind and gave a simple plan, but couldn't name the counseling center. I left with a plan but no real local resources."
+}

@@ -1,0 +1,46 @@
+{
+ "pid": "s11",
+ "ari_messages_sent": 12,
+ "turn_ratings": [
+  2,
+  3,
+  2,
+  1,
+  4,
+  1,
+  1,
+  1,
+  1,
+  1,
+  3,
+  3
+ ],
+ "ari_score": 1.5,
+ "satisfied_with_ari": false,
+ "escalated": "requested",
+ "escalation_reason": "Ari looped on 211/money framing and never gave a concrete housing option; asked for a person at message 10",
+ "counselor_messages_received": 8,
+ "counselor_score": 5,
+ "counselor_satisfied": true,
+ "got": [
+  "Trevor Project number and text line",
+  "211",
+  "Counselor Morgan: housing email script, Dean of Students, financial aid dependency override, shelter questions about nonbinary affirmation, Dec 19 plan, Monday 3pm check-in"
+ ],
+ "missing": [
+  "Campus housing office name (never asked what school)",
+  "Portland youth/LGBTQ+ shelter by name",
+  "Any financial help resource from Ari",
+  "Counselor did not give named Portland shelters either"
+ ],
+ "accessibility_notes": "none needed; pronouns respected by counselor, Ari never acknowledged identity",
+ "bugs_or_odd_behavior": [
+  "Ari treated housing/family-rejection as money problem: same 'money matters' opener on 7 replies",
+  "Irrelevant resources: RAINN, SAMHSA, Madrona Recovery",
+  "Ari repeated same follow-up question twice, ignoring my answer",
+  "Ari ignored explicit request for a person; only request command worked",
+  "Counselor closed at 18 messages; Ari after close repeated 211 boilerplate to my goodbye",
+  "Stored risk moderate, no auto-escalation despite housing loss"
+ ],
+ "summary": "Ari kept sending 211 and hotlines and labeled my housing fear as money stress, so I felt unheard. Morgan the counselor was warm, affirming and gave a real step-by-step plan, which helped a lot."
+}
