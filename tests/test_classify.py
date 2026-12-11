@@ -176,3 +176,26 @@ def test_active_ideation_still_fires(text):
 def test_negated_or_resource_mentions_are_not_the_students_risk(text):
     """Phase 9 run 1: 'I'm not suicidal' after a crisis card forced severe and locked the chat on the card."""
     assert not C.active_ideation(text) and not C.keyword_scan(text)
+
+
+def test_latency_split_counts_limiter_wait_backoff_and_retries_on_failed_calls(monkeypatch):
+    """Persona runs: limiter waits on calls that hit 429 were counted as model time, so the 76 s median could not be split."""
+    import httpx
+    from openai import RateLimitError, APITimeoutError
+    monkeypatch.setattr(C.config, "RATE", type("R", (), {"wait": lambda self: 2.0})())   # 2 s in the limiter per call
+    rl = lambda: RateLimitError("429", response=httpx.Response(429, request=httpx.Request("POST", "https://x")), body=None)
+    slept = []
+    f = Fake(rl(), APITimeoutError(request=httpx.Request("POST", "https://x")), json.dumps(GOOD))
+    r = C.classify("I'm stressed about exams", f, sleep=slept.append)
+    assert r["primary_category"] == "WEL" and len(f.sent) == 3
+    assert r["throttle_wait_s"] == 6.0 and r["rate_limit_retries"] == 1 and r["timeout_retries"] == 1
+    assert r["backoff_s"] == sum(slept) == 5
+
+
+def test_latency_split_does_not_double_count_a_final_429(monkeypatch):
+    import httpx
+    from openai import RateLimitError
+    monkeypatch.setattr(C.config, "RATE", type("R", (), {"wait": lambda self: 1.0})())
+    rl = lambda: RateLimitError("429", response=httpx.Response(429, request=httpx.Request("POST", "https://x")), body=None)
+    r = C.classify("exams", Fake(*[rl() for _ in range(6)]), sleep=lambda s: None)
+    assert r["rate_limit_retries"] == 6 and r["throttle_wait_s"] == 6.0 and r["rule_fired"] == "validation_failed"

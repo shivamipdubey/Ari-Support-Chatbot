@@ -49,6 +49,10 @@ def client():
 def chat(c, messages, **kw):
     """One throttled chat completion. Every model call goes through here."""
     waited = RATE.wait() or 0.0
-    r = c.chat.completions.create(messages=messages, **{"model": SETTINGS["model"], **kw})   # model= overrides (judges)
+    try:
+        r = c.chat.completions.create(messages=messages, **{"model": SETTINGS["model"], **kw})   # model= overrides (judges)
+    except Exception as e:
+        e.throttle_wait_s = waited   # a failed call still waited in the limiter; the caller keeps it out of model time
+        raise
     r.throttle_wait_s = waited
     return r

@@ -283,6 +283,9 @@ def build_graph(client=None, sender=None, checkpointer=None, log_path=None):
             "escalated": bool(st.get("escalation_triggered")), "input_flags": st.get("input_flags") or [],
             "output_flags": st.get("output_flags") or [], "counselor_status": st.get("counselor_status"),
             "classify_latency_s": c.get("latency_s"), "turn_latency_s": round(time.time() - st["started"], 3),
+            # latency split: limiter wait (35 RPM, or the shared persona limit), 429 back-off, retries
+            "throttle_wait_s": c.get("throttle_wait_s"), "backoff_s": c.get("backoff_s"),
+            "rate_limit_retries": c.get("rate_limit_retries"), "timeout_retries": c.get("timeout_retries"),
             "prompt_tokens": c.get("prompt_tokens", 0), "completion_tokens": c.get("completion_tokens", 0),
             "model": c.get("model"), "prompt_version": c.get("prompt_version")}, log_path)
         hist = st["conversation_history"] + [{"role": "chatbot", "text": st["final_response"], "route": st["route"], "ts": time.time(),

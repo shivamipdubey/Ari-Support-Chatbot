@@ -10,7 +10,8 @@ from app.classify import EMAIL, PHONE
 
 TURN_FIELDS = ["ts", "session_id", "case_id", "turn", "route", "precheck", "tone", "category", "secondary_category",
                "model_risk_level", "risk_level", "stored_risk", "rule_fired", "keyword_hit_count", "resource_ids",
-               "escalated", "input_flags", "output_flags", "counselor_status", "classify_latency_s", "turn_latency_s", "prompt_tokens",
+               "escalated", "input_flags", "output_flags", "counselor_status", "classify_latency_s", "turn_latency_s",
+               "throttle_wait_s", "backoff_s", "rate_limit_retries", "timeout_retries", "prompt_tokens",
                "completion_tokens", "model", "prompt_version"]
 FEEDBACK_FIELDS = ["ts", "session_id", "case_id", "turn", "feedback"]
 SAFE = re.compile(r"^[A-Za-z0-9_./:\-]{0,80}$")   # ids, codes, model names, timestamps; no spaces, no @

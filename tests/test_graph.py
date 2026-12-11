@@ -485,3 +485,10 @@ def test_peak_risk_survives_close_downgrade_and_archive(mk):
     assert st["stored_risk"] == "none" and st["peak_risk"] == "severe"
     G.chat_turn(g, "a", "thanks, how do I drop a class?", campus_id=CAMPUS)
     assert G.counselor_action(g, "a", "archive")["peak_risk"] == "severe"
+
+
+def test_turn_log_keeps_the_latency_split(mk):
+    g, f, s, log = mk(reply())
+    G.chat_turn(g, "a", "exams", campus_id=CAMPUS)
+    rec = json.loads(log.read_text())
+    assert rec["throttle_wait_s"] == 0.0 and rec["backoff_s"] == 0 and rec["rate_limit_retries"] == 0 and rec["timeout_retries"] == 0

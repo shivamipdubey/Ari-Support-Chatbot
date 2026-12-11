@@ -241,6 +241,7 @@ def classify(transcript: str, client=None, sleep=time.sleep, system: str = None,
     note goes after the transcript in the user message (app/graph.py: which line is the newest)."""
     client = client or config.client()
     started, last_error, waited, tok_in, tok_out = time.time(), "", 0.0, 0, 0
+    n429 = ntimeout = 0; backoff = 0.0   # for the latency split: limiter wait, 429 back-off, model time
     for attempt in range(2):
         extra = note + ("" if attempt == 0 else f"\n\nYour last output failed validation: {last_error}. Return only the JSON object with every field.")
         try:
@@ -248,14 +249,17 @@ def classify(transcript: str, client=None, sleep=time.sleep, system: str = None,
                 try:
                     raw, w, (ti, to) = call_model(client, transcript, extra, system)
                     break
-                except (APITimeoutError, TimeoutError):
+                except (APITimeoutError, TimeoutError) as e:
+                    waited += getattr(e, "throttle_wait_s", 0.0); ntimeout += 1
                     if t == config.SETTINGS["timeout_retries"]:
                         raise
                 except RateLimitError as e:   # 429 from the shared endpoint: wait as told (or 5 s, 10 s), then retry
+                    waited += getattr(e, "throttle_wait_s", 0.0); n429 += 1
                     if t == config.SETTINGS["timeout_retries"]:
                         raise
                     after = e.response.headers.get("retry-after", "") if getattr(e, "response", None) is not None else ""
-                    sleep(min(float(after), 15) if after.replace(".", "", 1).isdigit() else 5 * (t + 1))
+                    pause = min(float(after), 15) if after.replace(".", "", 1).isdigit() else 5 * (t + 1)
+                    backoff += pause; sleep(pause)
             waited, tok_in, tok_out = waited + w, tok_in + ti, tok_out + to
             result = apply_rules(Classification(**parse_json(raw)), transcript)
             result["attempts"] = attempt + 1
@@ -269,13 +273,16 @@ def classify(transcript: str, client=None, sleep=time.sleep, system: str = None,
             break
         except Exception as e:  # API error, timeout, rate limit
             last_error = f"API_ERROR: {str(e)[:300]}"
-            sleep(10)
+            if not isinstance(e, RateLimitError):   # a last 429 was already counted in the retry loop
+                waited += getattr(e, "throttle_wait_s", 0.0)
+            backoff += 10; sleep(10)
     else:
         result = failure_record(transcript, f"VALIDATION_FAILED: {last_error}")
         result["attempts"] = 2
     result["severity_calibrated"] = severity_calibrated(result["severity_score"], result["risk_level"])
     # latency_s is what a student waits for; throttle_wait_s is batch pacing only (35 RPM), not model time.
     result["throttle_wait_s"] = round(waited, 2)
+    result.update(rate_limit_retries=n429, timeout_retries=ntimeout, backoff_s=round(backoff, 2))
     result["latency_s"] = round(time.time() - started - waited, 2)
     result["prompt_tokens"], result["completion_tokens"] = tok_in, tok_out   # all attempts; 0 when a call fails
     result["model"] = config.SETTINGS["model"]
