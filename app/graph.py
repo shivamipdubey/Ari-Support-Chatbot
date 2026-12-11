@@ -113,6 +113,11 @@ def unanswered_followups(history):
     return n
 
 
+def student_words(st):
+    """The student's redacted words since the counselor's last reset, for the safety template choice."""
+    return "\n".join(h["text"] for h in st["conversation_history"][st.get("context_start", 0):] if h["role"] == "student")
+
+
 def shown_cards(history):
     return {i for h in history if h["role"] == "chatbot" for i in h.get("resource_ids") or []}
 
@@ -202,8 +207,11 @@ def build_graph(client=None, sender=None, checkpointer=None, log_path=None):
             tail = crisis.CONTACTS["reminder_line"] if calm else card
             return {"final_response": REPLIES["review"] + "\n\n" + tail, "route": "human_review",
                     "counselor_status": st.get("counselor_status") or "review"}
-        if c.get("primary_category") == "SAF":   # harm from another person: add the reviewed safety lines after 988 and 911
-            card += "\n\n" + crisis.CONTACTS["safety_template"].format(campus_sentence="").strip()
+        # Harm from another person: the reviewed safety lines after 988 and 911. A suicidal message labeled SAF gets
+        # the plain crisis card (phase 9: it got RAINN and "not your fault").
+        suicidal = st["precheck"] == "active_ideation" or c.get("keyword_hits") or c.get("active_ideation_hits")
+        if c.get("primary_category") == "SAF" and not suicidal:
+            card += "\n\n" + crisis.safety_reply(student_words(st))
         out = {"final_response": card, "route": "escalate", "escalation_triggered": True, "stored_risk": risk,
                "counselor_status": st.get("counselor_status") or "pending"}
         if higher(st.get("alerted_risk"), risk) != st.get("alerted_risk"):   # first alert, or elevated -> severe
@@ -231,8 +239,7 @@ def build_graph(client=None, sender=None, checkpointer=None, log_path=None):
         c, cards = st["classification"], st.get("resource") or []
         if c["primary_category"] == "SAF":
             esc = campus_escalation(st.get("campus_id"))
-            return {"final_response": crisis.CONTACTS["safety_template"].format(
-                campus_sentence=crisis.campus_sentence(esc)).strip(), "route": "safety"}
+            return {"final_response": crisis.safety_reply(student_words(st), esc), "route": "safety"}
         # Moderate or higher: steady tone whatever the student picked.
         tone = "steady" if RANK.get(st.get("stored_risk"), 0) >= RANK["moderate"] else st["tone"]
         offer = st.get("wants_person")   # follow-ups unanswered, or every matching card already shown

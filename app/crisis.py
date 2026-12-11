@@ -28,3 +28,21 @@ def crisis_card(escalation=None) -> str:
 def fast_check(text: str, escalation=None):
     """Runs before the model call: keyword scan plus active-ideation phrases. Returns the crisis card on a hit, else None."""
     return crisis_card(escalation) if keyword_scan(text) or active_ideation(text) else None
+
+
+# ponytail: word lists, not a classifier; a SAF sub-label from the model would replace them if they misfire.
+SEXUAL_ASSAULT = re.compile(r"\b(?:rap(?:e|ed|ing|ist)|sexual(?:ly)?\s+(?:assault\w*|abus\w*|harass\w*)|molest\w*|grop\w*|"
+                            r"touched\s+me|forced\s+(?:me|himself|herself)|without\s+(?:my\s+)?consent|didn.?t\s+consent|"
+                            r"roofied|drugged\s+(?:me|my\s+drink))\b", re.IGNORECASE)
+ASSAULT = re.compile(r"\b(?:hit|hits|hitting|beat|beats|beaten|punch\w*|slap\w*|kick\w*|chok\w*|strangl\w*|shov\w*|"
+                     r"push(?:ed|es)\s+me|attack\w*|assault\w*|hurt\s+me|hurts\s+me)\b", re.IGNORECASE)
+
+
+def safety_reply(student_words: str, escalation=None) -> str:
+    """Harm from another person. Sexual assault: RAINN with 'not your fault'. Stalking, dating and domestic violence:
+    the National Domestic Violence Hotline, with 'not your fault' only when the student described an assault."""
+    campus = campus_sentence(escalation)
+    if SEXUAL_ASSAULT.search(student_words):
+        return CONTACTS["safety_template"].format(campus_sentence=campus).strip()
+    fault = CONTACTS["fault_sentence"] if ASSAULT.search(student_words) else ""
+    return CONTACTS["dv_template"].format(fault_sentence=fault, campus_sentence=campus).strip()

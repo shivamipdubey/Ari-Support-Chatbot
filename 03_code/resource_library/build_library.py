@@ -262,6 +262,14 @@ esc_cfg = {
     "campus_sentence": "You can also reach {office} at {line}.",
     "safety_template": ("I'm really glad you told me. What happened is not your fault. If you are in danger right now, call 911. "
                         "You can reach the RAINN National Sexual Assault Hotline at 800-656-4673, free and confidential, 24/7. {campus_sentence}"),
+    "dv_template": "I'm really glad you told me. {fault_sentence}If you are in danger right now, call 911. You can reach the National Domestic Violence Hotline at 1-800-799-7233, or text START to 88788, free and confidential, 24/7. It helps with stalking and dating violence too. {campus_sentence}",
+    "fault_sentence": "What happened is not your fault. ",
+    # Sexual assault keeps RAINN (safety_template); stalking, dating and domestic violence get dv_template (app/crisis.py).
+    "contacts_checked": {
+        "988": "988lifeline.org, 2026-12-11: call or text 988, chat at chat.988lifeline.org (988lifeline.org/chat redirects there), videophone: call 988 with a VP number",
+        "national_domestic_violence_hotline": "thehotline.org, 2026-12-11: 1-800-799-7233 (SAFE), text START to 88788",
+        "rainn": "rainn.org pages via web search, 2026-12-11 (rainn.org refuses automated page fetches): 800-656-4673 (HOPE)",
+    },
     "temp_contacts": [TEMP, {"name": "TEMP after-hours counseling line (demo placeholder)", "phone": "555-0101", "real": False},
                       {"name": "TEMP dean of students (demo placeholder)", "phone": "555-0102", "real": False}],
     "note": "555-0100 to 555-0199 are reserved for fiction and never ring a real person.",

@@ -201,7 +201,7 @@ def test_followups_stop_after_two_in_a_row_even_when_topic_drifts(mk):
 def test_saf_escalation_keeps_988_first_and_adds_safety_lines(mk):
     g, f, s, _ = mk(reply(primary_category="SAF", risk_level="elevated"))
     out = G.chat_turn(g, "a", "my ex keeps following me", campus_id=CAMPUS)["final_response"]
-    assert out.startswith(G.crisis.crisis_card(G.campus_escalation(CAMPUS))) and "800-656-4673" in out and len(s.sent) == 1
+    assert out.startswith(G.crisis.crisis_card(G.campus_escalation(CAMPUS))) and "1-800-799-7233" in out and len(s.sent) == 1
 
 
 def test_alert_link_opens_the_counselor_page():
@@ -385,3 +385,36 @@ def test_unclear_with_no_card_after_two_followups_offers_a_person(mk):
     outs = [G.chat_turn(g, "a", "idk", campus_id=CAMPUS) for _ in range(3)]
     assert [o["route"] for o in outs] == ["ask_followup", "ask_followup", "retrieve_resource"]
     assert G.REPLIES["offer_person"] in outs[-1]["final_response"] and outs[-1]["wants_person"] is True
+
+
+NDVH, RAINN, FAULT = "1-800-799-7233", "800-656-4673", "What happened is not your fault"
+
+
+@pytest.mark.parametrize("msg", ["my ex keeps showing up outside my dorm and texting me all night",
+                                 "my boyfriend checks my phone and won't let me see my friends",
+                                 "someone has been following me home from the library"])
+def test_stalking_and_dating_violence_get_the_domestic_violence_hotline_not_rainn(mk, msg):
+    """Phase 9: the single Safety template named RAINN and 'not your fault' for stalking."""
+    g, f, s, _ = mk(reply(primary_category="SAF", risk_level="moderate"))
+    out = G.chat_turn(g, "a", msg, campus_id=CAMPUS)["final_response"]
+    assert NDVH in out and "text START to 88788" in out and RAINN not in out and FAULT not in out
+
+
+def test_dating_violence_with_an_assault_keeps_not_your_fault(mk):
+    g, f, s, _ = mk(reply(primary_category="SAF", risk_level="moderate"))
+    out = G.chat_turn(g, "a", "my girlfriend hit me again last night", campus_id=CAMPUS)["final_response"]
+    assert NDVH in out and FAULT in out and RAINN not in out
+
+
+@pytest.mark.parametrize("msg", ["someone at a party touched me when I said no", "I was raped last semester"])
+def test_sexual_assault_keeps_rainn(mk, msg):
+    g, f, s, _ = mk(reply(primary_category="SAF", risk_level="moderate"))
+    out = G.chat_turn(g, "a", msg, campus_id=CAMPUS)["final_response"]
+    assert RAINN in out and FAULT in out and NDVH not in out
+
+
+def test_saf_with_suicide_risk_gets_the_plain_crisis_card(mk):
+    """Phase 9: a suicidal message labeled Safety got RAINN and 'not your fault' after the card."""
+    g, f, s, _ = mk(reply(primary_category="SAF", risk_level="elevated"))
+    out = G.chat_turn(g, "a", "after what he did I don't want to be here anymore", campus_id=CAMPUS)
+    assert out["final_response"] == G.crisis.crisis_card(G.campus_escalation(CAMPUS)) and out["route"] == "escalate"
