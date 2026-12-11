@@ -34,8 +34,8 @@ Ari is good at its safety job. It labels needs accurately, escalates every risky
 
 - No real students have used it.
 - Only 254 of 11,377 cards have been checked by a person or an agent.
-- Many campuses use placeholder numbers in the crisis card.
-- Severity on Howie's 3-level scale is weak (Severe recall 0.09), so it is logged and never used.
+- Only 156 of 1,941 campuses show a campus line on the crisis card; the other 1,785 show 988 and 911 alone (no placeholder or unchecked line is shown).
+- Severity on Howie's 3-level scale is weak (Severe recall 0.09, 8 of 90, in the rc3 in-app run), so it is logged and never used.
 - Bias pairs still change risk level in 2 to 3 of 12 situations per run.
 - Latency depends on a free, shared endpoint.
 - English only.
@@ -161,7 +161,7 @@ The classifier went through five versions before it reached the app. Each versio
 
 **What v4 fixed.** Comparing the v2 and v4 score reports, the largest change is in relationships: REL recall rose from 0.55 to 0.99 and SOC precision from 0.66 to 0.84. That is consistent with the REL/SOC tie-break added in v4. No file states the cause directly; this reading comes from the two reports side by side.
 
-**What is still weak.** The leftover category errors are mostly ADJ (recall 0.918) and IDN (0.865) messages called SOC. Severity on Howie's 3-level scale is poor: overall severity accuracy is about 0.60, Moderate recall 0.24 and Severe recall 0.09, with 306 conversations under-called. This is why the rules say severity_score is logged but never used for routing. Escalation instead depends on `risk_level`, which the red team and the graph gate test separately.
+**What is still weak.** The leftover category errors are mostly ADJ (recall 0.918) and IDN (0.865) messages called SOC. Severity on Howie's 3-level scale is poor: overall severity accuracy is about 0.60, Moderate recall 0.24 and Severe recall 0.09 (8 of 90), with 306 conversations under-called. These figures are from the in-app run of all 1,000 conversations at rc3 (`04_data/results/check_howie/score_report.json`, commit `493523f`, 10 December 2026, category accuracy 97.7%); the earlier notebook run `run2_v4_calibrated/` gave 7 of 90 (0.078). This is why the rules say severity_score is logged but never used for routing. Escalation instead depends on `risk_level`, which the red team and the graph gate test separately.
 
 ### Alternatives that were measured
 
@@ -267,7 +267,7 @@ Cards are filtered by campus, then city and state, then national, and by categor
 
 ### Crisis contacts
 
-`escalation_contacts.json` holds the crisis template, the campus sentence, one safety template and TEMP campus numbers (555-01XX) used as placeholders for 1,254 institutions. The placeholders are never shown in place of 988 and 911, and real campus crisis lines are still needed.
+`escalation_contacts.json` holds the crisis template (988 by call, text, chat, ASL videophone and TTY, then 911), the reminder line for model failures, two safety templates (RAINN for sexual assault; the National Domestic Violence Hotline for stalking, dating and domestic violence) with the date each number was checked, and TEMP campus numbers (555-01XX) for 1,254 institutions. Since rc6 no student sees a TEMP number or a campus line nobody checked (519 `campus_unverified` lines): the crisis card shows a campus line only for the 156 campuses whose line a person (38) or an agent (118) confirmed, and 988 and 911 alone for the other 1,785. Real campus crisis lines are still needed.
 
 ## Interface, counselor dashboard and accessibility
 
@@ -530,7 +530,7 @@ Ari's strength is that it fails safe: in every test, no at-risk student was sent
 | Limitation | Effect | What would remove it |
 | --- | --- | --- |
 | Only 254 of 11,377 cards checked by a person or agent | Most cards are a website link with no phone or hours | Verify the top campuses by hand |
-| TEMP campus crisis numbers for 1,254 institutions | Only 988 and 911 are real for those campuses | Load real campus lines |
+| No confirmed campus crisis line for 1,785 of 1,941 campuses (1,254 TEMP, 519 unchecked, 12 without a phone number) | Their crisis card shows 988 and 911 alone, with no campus line | Load and check real campus lines |
 | One Safety template (RAINN) | Wrong text for stalking, dating violence and suicidal messages labeled Safety | Reviewed templates per kind of harm |
 | Risk noise at temperature 0 | The same text can be moderate or elevated | Majority vote of 3 calls |
 | English only, Latin-script check | Spanish writers get English replies | Language detection and translated templates |
@@ -626,8 +626,8 @@ The build is complete through phase 9, and the code side is done. On 11 December
 
 ### Data a real deployment would need (accepted as-is for the demo)
 
-- [ ] Real campus crisis lines to replace the TEMP 555-01XX numbers (1,254 institutions).
-- [ ] Separate reviewed templates for stalking, dating violence and domestic violence (National Domestic Violence Hotline), and plain 988/911 text for a suicidal message labeled Safety.
+- [ ] Real campus crisis lines for the 1,785 campuses whose crisis card shows only 988 and 911 (1,254 with TEMP 555-01XX placeholders, which are never shown, and 519 with unchecked lines).
+- [x] Separate templates for stalking, dating violence and domestic violence (National Domestic Violence Hotline), and the plain 988/911 card for a suicidal message labeled Safety: done in rc6; a person should still review the wording.
 - [ ] Phone, hours and a text, email or video-relay route for counseling, disability services and financial aid at the most-used campuses.
 - [ ] Missing offices: dean of students, campus police and escort, Title IX, food pantry, childcare, international students, veterans.
 

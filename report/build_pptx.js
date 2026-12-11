@@ -261,9 +261,9 @@ pres.addSection({ title: JI });
   stat(s, 8.3, 4.4, 4.4, 2.1, "254 of 11,377", "cards (2.2%) checked against a source page by a person or an agent");
 }
 {
-  const s = content(JI, JI, "Crisis contacts are fixed; campus data is thin", `Speaker: ${JI}. Crisis contacts live in escalation_contacts.json, not in the model. Every crisis reply lists 988, the Crisis Text Line and 911 first, then the campus line only when the library holds a real number. 1,254 institutions still carry TEMP 555-01XX placeholder numbers, which are never shown in place of 988 and 911. Offices students asked for most, like the dean of students, campus police and Title IX, exist for fewer than 10 campuses. The team accepted this data as-is for the demo; a real deployment needs it filled.`);
+  const s = content(JI, JI, "Crisis contacts are fixed; campus data is thin", `Speaker: ${JI}. Crisis contacts live in escalation_contacts.json, not in the model. Every crisis reply lists 988 first, by call, text, chat, ASL videophone or TTY, then the Crisis Text Line and 911. A campus line follows only when a person or an agent confirmed it: that is 156 of 1,941 campuses. The other 1,785 show 988 and 911 alone; no student ever sees a TEMP placeholder or an unchecked line. Stalking and dating violence now get the National Domestic Violence Hotline, and sexual assault keeps RAINN. Offices students asked for most, like the dean of students, campus police and Title IX, exist for fewer than 10 campuses. The team accepted this data as-is for the demo; a real deployment needs it filled.`);
   heading(s, "Crisis reply order", 0.6, 1.5, 5.6);
-  const order = [["988", "call or text"], ["Crisis Text Line", "text HOME to 741741"], ["911", "immediate danger"], ["Campus line", "only when the number is real"]];
+  const order = [["988", "call, text, chat, ASL video"], ["Crisis Text Line", "text HOME to 741741"], ["911", "immediate danger"], ["Campus line", "only if checked: 156 of 1,941"]];
   order.forEach(([a, b], i) => {
     const y = 2.05 + i * 1.05;
     const fill = i === 0 ? MARIGOLD : MIST;
@@ -273,10 +273,10 @@ pres.addSection({ title: JI });
   });
   heading(s, "Gaps, accepted as-is for the demo", 6.9, 1.5, 5.8, ALERT);
   bullets(s, [
-    "TEMP 555-01XX campus numbers for 1,254 institutions",
+    "No checked crisis line for 1,785 campuses: their card shows 988 and 911 alone",
     "Dean of students, campus police, Title IX, advising, food pantries: fewer than 10 campuses",
     "Most cards are a website with no phone or hours",
-    "One Safety template (RAINN) for every kind of harm",
+    "Safety templates split in rc6 (RAINN; DV Hotline); wording needs a person's review",
   ], 6.9, 2.05, 5.8, 4.4, 16);
 }
 

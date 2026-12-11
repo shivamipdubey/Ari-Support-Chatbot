@@ -34,9 +34,10 @@ labels and timings only.
 | Persona simulation (18 students, 1 counselor) | Counselor 4.72/5, Ari alone 1.58/5 | `04_data/results/phase9_personas/` |
 | Unit tests | 154 (142 in `tests/`, 12 in `03_code/`) | `pytest -q` |
 
-Open, outside the code: Howie's product decisions (listed with recommendations in the report, section 14) and the
-slides. The resource data is accepted as-is for the demo; 1,254 campuses still use clearly marked placeholder
-numbers (555-01XX), and 988 and 911 are always shown first.
+Open, outside the code: Howie's product decisions (listed with recommendations in the report, section 14). The
+slides are done. The resource data is accepted as-is for the demo. The crisis card shows a campus line only for the
+156 of 1,941 campuses whose line a person or an agent confirmed; the other 1,785 show 988 and 911 alone. No student
+ever sees a TEMP 555-01XX placeholder or an unchecked campus line, and 988 and 911 always come first.
 
 ## Quick start
 
@@ -69,7 +70,7 @@ cp .env.example .env                # then fill it in
 | `.env` | `NVIDIA_API_KEY`; optional Telegram alerts (`ALERT_TELEGRAM_BOT_TOKEN`, `ALERT_TELEGRAM_CHAT_ID`, `ALERT_DIGEST_MINUTES`, `ALERT_DASHBOARD_URL`); `COUNSELOR_PASSWORD`. Never committed |
 | `config/settings.json` | Model (`nvidia/nemotron-3.5-super-vl-120b-a12b`, thinking off, temperature 0), 35 requests a minute, 12 s timeout with 2 retries, risk levels that escalate, follow-up cap, retrieval mode and thresholds, kill switch |
 | `config/replies.json` | Every fixed reply and card label shown to students |
-| `04_data/resource_library/escalation_contacts.json` | Crisis and safety templates (the only source of crisis text) |
+| `04_data/resource_library/escalation_contacts.json` | Crisis and safety templates, the only source of crisis text (988 by call, text, chat, ASL videophone and TTY; RAINN; National Domestic Violence Hotline; date each was checked). TEMP 555-01XX lines are stored but never shown to a student |
 | `01_plan_and_requirements/taxonomy.json` | Categories, tie-break rules, office routing, risk levels |
 | `.streamlit/config.toml` | Interface colours (WCAG 2.2 AA contrast checked) |
 
