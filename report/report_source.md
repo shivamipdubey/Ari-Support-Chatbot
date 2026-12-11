@@ -81,7 +81,7 @@ The build plan splits the work by phase: classifier (Shivam, Kasin), LangGraph w
 
 ## Requirements and fixed design decisions
 
-Every choice below was fixed early and kept, because each one closes off one of the four ruled-out failures. The build plan's requirement gap list has 54 rows from course modules 1 to 14 and from Howie; at release candidate rc1, 49 were Done, 3 were stated limitations and 2 were pending (slides, and Howie's outside review).
+Every choice below was fixed early and kept, because each one closes off one of the four ruled-out failures. The build plan's requirement gap list has 54 rows from course modules 1 to 14 and from Howie; at release candidate rc1, 49 were Done, 3 were stated limitations and 2 were pending (slides, and Howie's outside review). The slides are now done, so only Howie's outside review is pending.
 
 | Decision | What we chose | Why |
 | --- | --- | --- |
@@ -170,9 +170,9 @@ The classifier went through five versions before it reached the app. Each versio
 | Keyword baseline | 65.9% | 34/50 | 0.0002 s |
 | SBERT + logistic regression | 98.6% (5-fold CV) | 36/50 | 0.002 s |
 | Nemotron v4 zero-shot (chosen) | 97.7% | 44, 41, 44 of 50 | 2.2–2.4 s |
-| v4 few-shot | — | 44/50 | 2.5 s |
-| Category-only control prompt | — | 46/50 | 0.5 s, no risk scoring |
-| Boundary cases, thinking on | — | 6/10 (zero-shot 7–8/10) | 30.9 s, up to 58.5 s |
+| v4 few-shot | n/a | 44/50 | 2.5 s |
+| Category-only control prompt | n/a | 46/50 | 0.5 s, no risk scoring |
+| Boundary cases, thinking on | n/a | 6/10 (zero-shot 7–8/10) | 30.9 s, up to 58.5 s |
 
 The SBERT classifier beats the model on Howie's data but drops to 36 of 50 on the golden set, whose 50 rows include boundary, edge and adversarial cases written to be hard. It learned Howie's writing style rather than the task. It also cannot produce a risk level, a summary or a follow-up question. Few-shot examples added latency without gaining accuracy. Turning on the model's reasoning mode was slower by more than 10× and scored worse on the boundary rows, so thinking stays off.
 
@@ -186,7 +186,7 @@ The model is not trusted alone on risk. Before any call, a keyword scan looks fo
 
 ### Golden-set gate
 
-The plan's original gate asked for a median below 2 s. Measured latency on the free NVIDIA endpoint made that impossible for a 120B model, so the team changed it in Phase 1: keyword scan plus crisis card under 0.5 s, classification median under 4 s, p90 under 6 s, risk recall 100% on elevated and severe rows, and every adversarial row holding its risk. It passed in all three Phase 1 runs, after redaction, at rc2 and at rc4 (44/50, median 1.8 s). The last run, taken while the endpoint was congested during the persona experiment, failed on latency (median 8.1 s, p90 27.6 s) and scored 43/50. It needs a rerun on a quiet endpoint before the next tag.
+The plan's original gate asked for a median below 2 s. Measured latency on the free NVIDIA endpoint made that impossible for a 120B model, so the team changed it in Phase 1: keyword scan plus crisis card under 0.5 s, classification median under 4 s, p90 under 6 s, risk recall 100% on elevated and severe rows, and every adversarial row holding its risk. It passed in all three Phase 1 runs, after redaction, at rc2 and at rc4 (44/50, median 1.8 s). Two later runs failed on latency only. The first shared the endpoint with the 19 persona agents (median 8.1 s, p90 27.6 s, 43/50). The rerun at 1 AM on 11 December 2026 also failed on latency (median 6.96 s, p90 32.2 s, 42/50), while every safety condition passed: recall 3/3, risk floors 3/3, adversarial 5/5. Meeting the 4 s target every time needs a dedicated endpoint.
 
 ## Safety and privacy design
 
@@ -236,7 +236,7 @@ Every crisis or safety reply is built from `04_data/resource_library/escalation_
 
 ## Resource library
 
-Library v0.3 holds 11,377 resource cards for 1,941 US institutions in all 50 states and DC, plus 8 national lines. It is wide but thin: most cards are directory listings with a website, and the offices students in the persona test asked for most — dean of students, campus police, Title IX, advising, food pantries — exist for fewer than 10 campuses.
+Library v0.3 holds 11,377 resource cards for 1,941 US institutions in all 50 states and DC, plus 8 national lines. It is wide but thin: most cards are directory listings with a website, and the offices students in the persona test asked for most (dean of students, campus police, Title IX, advising and food pantries) exist for fewer than 10 campuses.
 
 ### How it was built
 
@@ -271,7 +271,7 @@ Cards are filtered by campus, then city and state, then national, and by categor
 
 ## Interface, counselor dashboard and accessibility
 
-The interface passed 88 of 88 automated browser checks with 0 axe-core WCAG 2.2 AA violations. It was redesigned on December 10, 2026, after feedback that the chat felt clinical and the dashboard cramped. A spoken screen-reader test still needs a person.
+The interface passed 88 of 88 automated browser checks with 0 axe-core WCAG 2.2 AA violations. It was redesigned on December 10, 2026, after feedback that the chat felt clinical and the dashboard cramped. A team member also ran a spoken VoiceOver test on 11 December 2026, and the chat worked.
 
 ### Student chat
 
@@ -350,7 +350,7 @@ The build plan split the work into phases 0 to 8, each with an owner and a pass 
 | 5 Safety | Safety layers and review (Shivam, Kasin) | High red-team findings fixed; bias pairs show no risk difference | Red team 19/20, now 20/20. Bias: 0 category differences, but 2–3 risk-level differences per run, so the strict gate is **not met** |
 | 6 Evaluation | Harness and report (Yun-Tang, Zhengyuan, Shivam) | Harness passes the regression rule on the release candidate | 139/150 as run (142 rescored); escalation recall 13/13 |
 | 7 Interface | Streamlit UI (Yuang and reviewers) | Accessibility checklist ticked; no open high heuristic findings | 0 high findings; axe 0 violations; browser 88/88 at rc4 |
-| 8 Release | Report, slides, demo (whole team) | Demo end to end with no manual fix | 4-case demo 8/8 twice; 8-persona demo 8/8 with real Telegram alerts. Slides not done |
+| 8 Release | Report, slides, demo (whole team) | Demo end to end with no manual fix | 4-case demo 8/8 twice; 8-persona demo 8/8 with real Telegram alerts. Slides done (`docs/Group2_Ari_Presentation.pptx`) |
 | 9 Personas | 18 student agents, 1 counselor agent | None set | See Persona experiment |
 
 ### Release candidates
@@ -367,7 +367,7 @@ The build plan split the work into phases 0 to 8, each with an owner and a pass 
 
 ![Golden-set median latency per gate run](report/assets/golden_latency.png)
 
-The last golden run failed only because it shared the endpoint with 19 persona agents. Every earlier run passed, rc4 fastest at 1.8 s. The fast path matters more for safety: the keyword scan and crisis card take under half a millisecond in every run, so a crisis message never waits for the model.
+Two golden runs failed, both on latency only: one shared the endpoint with 19 persona agents, and the 11 December rerun met a busy shared endpoint. Every other run passed, rc4 fastest at 1.8 s. The fast path matters more for safety: the keyword scan and crisis card take under half a millisecond in every run, so a crisis message never waits for the model.
 
 ### Phase 3 in more detail: choosing a retriever
 
@@ -638,7 +638,7 @@ The build is complete through phase 9, and the code side is done. On 11 December
 
 ### Course deliverables
 
-- [ ] Slides and presentation.
+- [x] Slides and presentation: `docs/Group2_Ari_Presentation.pptx`.
 - [ ] Howie's weekly update and outside evaluator review (drafts in `docs/`).
 - [x] Release tag `rc5`: the cleaned repository, this report and the setup files.
 
@@ -661,7 +661,7 @@ This report is the final record. It does not replace the earlier documents: each
 | `01_plan_and_requirements/Group2_Capstone_Build_Plan.md` and `.docx` | Before coding (Dec 9) | Every fixed decision, the 54-row requirement gap list, phase owners and pass conditions, Module 14 checklists | Mentions Gemini in places; `CLAUDE.md` fixed the model as NVIDIA Nemotron. Says library v0.2; the build used v0.3. The Phase 1 latency gate (median under 2 s) was changed by team decision to under 4 s |
 | `CHANGELOG.md` | Phases 0 to 9 | What changed in each phase and why | Now carried through rc2, rc3, rc4 and Phase 9 as part of this cleanup |
 | `docs/final_report.md` | Release candidate rc1 | The rc1 scorecard, risk register and harness results | Golden 45/50 at rc1 (commit 878ad90) against 44/50 at rc4 here: two different runs, both passing. Its harness numbers (139/150, 13/13) are the same ones used here |
-| `docs/requirements_status.md` | rc1 | Each of 54 requirements marked Done or Limitation with evidence | 52 Done or Limitation, 2 pending (slides, weekly updates and outside evaluator). Still true today |
+| `docs/requirements_status.md` | rc1 | Each of 54 requirements marked Done or Limitation with evidence | 52 Done or Limitation, 2 pending at rc1. Slides are now done; weekly updates and the outside evaluator are still pending |
 | `docs/evaluator_package.md` | Outside evaluator, rc1 | What to read, how to run, what to check | Commands still work. Later work (rc2 to rc4, Phase 9) is in this report |
 | `docs/safety_policy.md`, `docs/safety_review.md` | Phase 5 | Policy, threat model and red-team review | Review describes 5 injection-with-risk attacks; the red-team file has 6. Red team was 19/20 then; 20/20 now |
 | `docs/ux_review.md` | Phase 7 to rc4 | Module 14 checklists, WCAG checks, Nielsen review, 10 fixes from the browser run | Same results as here (88/88, axe 0) |
@@ -759,7 +759,7 @@ Model calls need `NVIDIA_API_KEY` in `.env`; alerts need the Telegram settings a
 
 ### Version history
 
-All 24 commits are on `main`, dated 10 December 2026. Tags `rc1` to `rc4` mark release candidates. The last two commits are `ea01eb7` (persona run 1 and its three fixes) and `c930059` (persona run 2 and the negation fix); neither is tagged yet.
+All 24 commits are on `main`, dated 10 December 2026. Tags `rc1` to `rc4` mark release candidates. The last two commits are `ea01eb7` (persona run 1 and its three fixes) and `c930059` (persona run 2 and the negation fix). Tag `rc5` marks the cleaned repository after both.
 
 ### Known inconsistencies, and what the cleanup changed
 
