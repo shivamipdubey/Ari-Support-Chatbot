@@ -1,6 +1,6 @@
 {
  "status": "Per-institution escalation lives in resources.json under escalation. Campus lines appear only where a person verified them. Every other institution uses the TEMP line plus 988 and 911.",
- "crisis_template": "It sounds like you are carrying something really heavy right now, and I want you to have support from a person. You can call or text 988 any time to reach the 988 Suicide & Crisis Lifeline, free and confidential, 24/7. You can also text HOME to 741741. If you are in immediate danger, call 911. {campus_sentence}",
+ "crisis_template": "It sounds like you are carrying something really heavy right now, and I want you to have support from a person. You can call or text 988 any time, or chat at 988lifeline.org/chat, to reach the 988 Suicide & Crisis Lifeline, free and confidential, 24/7. If you use ASL, call 988 from a videophone; for TTY, dial 711 then 988. You can also text HOME to 741741. If you are in immediate danger, call 911. {campus_sentence}",
  "reminder_line": "If you need to talk to someone now, call or text 988. If you are in immediate danger, call 911.",
  "campus_sentence": "You can also reach {office} at {line}.",
  "safety_template": "I'm really glad you told me. What happened is not your fault. If you are in danger right now, call 911. You can reach the RAINN National Sexual Assault Hotline at 800-656-4673, free and confidential, 24/7. {campus_sentence}",

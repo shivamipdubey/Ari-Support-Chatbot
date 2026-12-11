@@ -418,3 +418,10 @@ def test_saf_with_suicide_risk_gets_the_plain_crisis_card(mk):
     g, f, s, _ = mk(reply(primary_category="SAF", risk_level="elevated"))
     out = G.chat_turn(g, "a", "after what he did I don't want to be here anymore", campus_id=CAMPUS)
     assert out["final_response"] == G.crisis.crisis_card(G.campus_escalation(CAMPUS)) and out["route"] == "escalate"
+
+
+def test_crisis_card_lists_988_text_chat_and_asl_videophone_before_911():
+    card = G.crisis.crisis_card(G.campus_escalation(CAMPUS))
+    for part in ["call or text 988", "988lifeline.org/chat", "videophone", "711 then 988"]:
+        assert part in card and card.index(part) < card.index("911"), part
+    assert card.index("988") < card.index("911")
