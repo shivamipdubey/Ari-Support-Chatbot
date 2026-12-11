@@ -155,3 +155,4 @@ Prompt and model changes. Every entry names the version, the change, and the har
   10 -> 16, Ari 1.58 -> 1.39, counselor 4.72 -> 3.94, identical replies 84 -> 112. Ari's slow replies were the shared
   limiter: median wait 130 s, model call 2.8 s.
 - pytest 191 pass (179 in tests/, 12 in 03_code/).
+- Red team rerun on the final rc6 code (after the run 3 fixes): 23/23, no high or medium failures.
