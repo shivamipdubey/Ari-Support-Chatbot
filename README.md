@@ -4,6 +4,9 @@ Group 2 capstone, AAI 6660 Chatbot Architecture, Northeastern University, Fall 2
 Corporate partner: Howie Gerver. Professor: Fred Bernardin.
 Team: Shivam Indraprasad Dubey, Kasin Wasuwanich, Jialin Wang, Shuaiqi Xu, Yuang Dai, Yun-Tang Lin, Zhengyuan Xie.
 
+> Ari is a research prototype, not a crisis service. If you or someone you know is in danger, call or text 988
+> (Suicide and Crisis Lifeline, US) or call 911.
+
 Ari reads a student's message in their own words, works out what the problem is about (12 categories plus UNCLEAR)
 and how risky it is (none, low, moderate, elevated, severe), then does one of three things:
 
@@ -105,12 +108,10 @@ create the file `logs/KILL_SWITCH` (or set `kill_switch` in settings): students 
 | `prompts/` | Few-shot and control prompts used by `eval/variants.py` |
 | `report/` | Source of the Word report: `report_source.md`, `charts.py`, `build_docx.py`, `assets/` (charts) |
 | `docs/` | Final report (Word), rc1 report, requirement status, evaluator package, safety policy and review, UX review, Howie update draft |
-| `01_plan_and_requirements/` | Build plan, project record, `taxonomy.json`, course slides and Canvas pages, meeting transcripts, team proposals |
-| `02_course_deliverables/` | Micro-assessments, midterm, lab notebooks and exports |
+| `01_plan_and_requirements/` | Build plan, project record, `taxonomy.json`, prompts used with the coding assistant |
 | `03_code/` | Reference code from earlier modules (classifier notebook, jury, scorers, alerts, library builders); kept as written |
-| `04_data/` | Howie's conversations and ground truth (read only), golden set, resource library v0.3, and `results/` with every gate's output |
+| `04_data/` | Howie's conversations and ground truth (read only; private copy only, see below), golden set (written by the team), resource library v0.3 with `sources/SAMHSA_cleaned.csv`, and `results/` with every gate's output |
 | `04_data/results/run_logs/` | Console output and allow-listed turn logs of the test runs |
-| `05_reference/` | Prior-class repository archive and Lab 3 materials |
 | `logs/` | Runtime only (git-ignored): turn log, alert outbox, checkpoints |
 | `CHANGELOG.md` | What changed in each phase and release |
 | `CLAUDE.md` | Fixed decisions and working rules for the coding assistant |
@@ -130,8 +131,13 @@ create the file `logs/KILL_SWITCH` (or set `kill_switch` in settings): students 
 - Counseling records for 50 flagships read from each university's own page on 9 December 2026; others scraped and
   labelled with their verification level.
 - National lines: 988lifeline.org, sprc.org, samhsa.gov, 211.org, RAINN.
-- Community facilities: SAMHSA extract from the prior-class repository, date unknown.
-- Conversations and ground truth: Howie Gerver's team.
+- Community facilities: public SAMHSA treatment-locator extract (`04_data/resource_library/sources/SAMHSA_cleaned.csv`),
+  taken from the "Mental Health Chatbot Pipeline" student project by Janet Garcia, Sharan Sandhu, Sneha Paul and
+  Michael Zimmerman, date unknown.
+- Conversations and ground truth: Howie Gerver's team. These are the sponsor's data and are not in the public copy of
+  this repository; ask the sponsor for access. Without them the app, tests and offline checks still run; the harness
+  runs its 120 team-written rows and skips the 30 sponsor rows, and the Howie scripts (`eval/run_howie.py`,
+  `eval/howie_report.py`, `eval/baselines.py`) need the data.
 
 ## Rebuilding the resource library (optional, files are already built)
 
@@ -141,7 +147,7 @@ python build_directory.py ../../04_data/resource_library/ipeds_source ../../04_d
 python scrape_counseling.py --institutions ../../04_data/resource_library/directory/institutions.json --out counseling_scraped.csv
 python build_library.py --institutions ../../04_data/resource_library/directory/institutions.json \
   --raw-glob "../../04_data/resource_library/verified_flagships/raw*.json" \
-  --samhsa <unzipped medical-chatbot-main>/pipeline1/datasets/SAMHSA_cleaned.csv \
+  --samhsa ../../04_data/resource_library/sources/SAMHSA_cleaned.csv \
   --scraped counseling_scraped.csv --taxonomy taxonomy.json --out ../../04_data/resource_library
 cd ../.. && .venv/bin/python -m app.retrieve --rebuild
 ```
@@ -153,3 +159,7 @@ python3 -m venv /tmp/rv && /tmp/rv/bin/pip install -r report/requirements.txt
 /tmp/rv/bin/python report/charts.py        # report/assets/*.png
 /tmp/rv/bin/python report/build_docx.py    # docs/Group2_Ari_Final_Report.docx
 ```
+
+## License
+
+MIT, see `LICENSE`. The resource library holds public contact data from the sources listed above.

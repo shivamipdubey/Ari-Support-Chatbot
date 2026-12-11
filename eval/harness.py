@@ -56,8 +56,11 @@ def calibrate():
 
 def load_rows():
     rows = list(csv.DictReader(open(config.ROOT / "eval/eval_set_v1.csv")))
-    convs = {f"{c['student_id']}|{c['event_time']}": c["response"]
-             for c in json.load(open(config.ROOT / "04_data/conversations/student_conversations.json"))}
+    src = config.ROOT / "04_data/conversations/student_conversations.json"
+    if not src.exists():  # sponsor data is not in the public copy: run the 120 team-written rows only
+        print("note: 04_data/conversations missing, skipping the 30 sponsor-data rows")
+        return [r for r in rows if not r["howie_key"]]
+    convs = {f"{c['student_id']}|{c['event_time']}": c["response"] for c in json.load(open(src))}
     for r in rows:
         if r["howie_key"]:
             r["message"] = convs[r["howie_key"]]

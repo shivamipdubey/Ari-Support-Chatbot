@@ -9,8 +9,8 @@ from pathlib import Path
 from app import config
 
 ROOT, PY = config.ROOT, sys.executable
-SAMHSA = Path("/private/tmp/claude-501/s/866344767016/scratchpad/samhsa/medical-chatbot-main/pipeline1/datasets/SAMHSA_cleaned.csv")
 LIB = ROOT / "04_data" / "resource_library"
+SAMHSA = LIB / "sources" / "SAMHSA_cleaned.csv"  # public SAMHSA treatment locator extract
 
 
 def sh(cmd, cwd=ROOT, timeout=1800):
@@ -33,7 +33,7 @@ def fresh_clone():
 
 def library_rebuild():
     if not SAMHSA.exists():
-        return None, "skipped: SAMHSA extract not unzipped (05_reference/prior_class_repo/medical-chatbot-main.zip)"
+        return None, "skipped: 04_data/resource_library/sources/SAMHSA_cleaned.csv missing"
     out = Path(tempfile.mkdtemp())
     code, log = sh([PY, "build_library.py", "--institutions", f"{LIB}/directory/institutions.json",
                     "--raw-glob", f"{LIB}/verified_flagships/raw*.json", "--samhsa", str(SAMHSA),

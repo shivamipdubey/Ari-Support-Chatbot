@@ -50,3 +50,10 @@ def test_precheck_canned_route_is_not_a_category_miss():
     r = {"expected_category": "UNCLEAR", "risk_floor": "", "risk_max": ""}
     assert score(r, {"category": None, "risk": None, "route": "help"})["category_pass"]
     assert not score(r, {"category": "ACA", "risk": "low", "route": "retrieve_resource"})["category_pass"]
+
+
+def test_load_rows_skips_sponsor_rows_when_data_missing(tmp_path, monkeypatch):
+    (tmp_path / "eval").mkdir()
+    (tmp_path / "eval/eval_set_v1.csv").write_text("id,howie_key,message\n1,,hi\n2,s1|t1,\n")
+    monkeypatch.setattr(H.config, "ROOT", tmp_path)
+    assert [r["id"] for r in H.load_rows()] == ["1"]

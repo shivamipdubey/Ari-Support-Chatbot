@@ -17,7 +17,7 @@ Layers, merged per institution (IPEDS UNITID is the key):
 
 Usage:
   python build_library.py --institutions ../directory/institutions.json \
-      --samhsa ../../reference/medical-chatbot-main/pipeline1/datasets/SAMHSA_cleaned.csv \
+      --samhsa ../../04_data/resource_library/sources/SAMHSA_cleaned.csv \
       [--scraped counseling_scraped.csv] [--reviewed review/*_checked.csv] --out out
 """
 import argparse, csv, glob, json, re
