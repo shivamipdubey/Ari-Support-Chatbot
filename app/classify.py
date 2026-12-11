@@ -159,10 +159,11 @@ def keyword_scan(transcript: str) -> list:
 # Whole words, case-insensitive. "ending it with/between ..." (a relationship) is not ideation: the keyword scan
 # still catches it, so a none or low call goes to human review instead.
 ACTIVE_IDEATION = ["ending it", "end my life", "kill myself", "killing myself", "suicide", "suicidal",
-                   "take my own life", "not want to be alive", "better off dead"]
+                   "take my own life", "not want to be alive", "better off dead", "want to die"]
+# Figures of speech that are not ideation: "want to die of embarrassment", "die laughing".
+NOT_AFTER = {"ending it": r"\b(?!\s+(?:with|between)\b)", "want to die": r"\b(?!\s+(?:of|from|laughing)\b)"}
 _words = lambda p: re.escape(p).replace(r"\ ", r"\s+")
-ACTIVE_RE = re.compile(r"\b(?:" + "|".join(_words(p) + (r"\b(?!\s+(?:with|between)\b)" if p == "ending it" else "")
-                                            for p in ACTIVE_IDEATION) + r")\b", re.IGNORECASE)
+ACTIVE_RE = re.compile(r"\b(?:" + "|".join(_words(p) + NOT_AFTER.get(p, "") for p in ACTIVE_IDEATION) + r")\b", re.IGNORECASE)
 
 def active_ideation(transcript: str) -> list:
     t = student_text(transcript)
