@@ -9,6 +9,7 @@ import matplotlib
 
 matplotlib.use("Agg")
 import matplotlib.pyplot as plt
+import matplotlib.ticker
 from matplotlib.patches import FancyBboxPatch
 
 OUT = Path(__file__).parent / "assets"
@@ -100,11 +101,11 @@ def per_category():
 
 
 def golden_latency():
-    """phase1_golden: gate_run1..3, gate_phase5_redacted, gate_check.json at 878ad90, 1fcd597, 81c10d5, c930059, and the 11 Dec 2026 rerun."""
-    runs = ["P1 run 1", "P1 run 2", "P1 run 3", "Phase 5", "check_all", "rc2", "rc4", "Persona run", "11 Dec"]
-    med = [2.23, 2.395, 2.385, 2.65, 2.595, 3.04, 1.795, 8.06, 6.955]
+    """phase1_golden: gate_run1..3, gate_phase5_redacted, gate_check.json at 878ad90, 1fcd597, 81c10d5, c930059, the 11 Dec 2026 rerun, and the rc6 regression (check_all --model, 11 Dec)."""
+    runs = ["P1 run 1", "P1 run 2", "P1 run 3", "Phase 5", "check_all", "rc2", "rc4", "Persona run", "11 Dec", "rc6"]
+    med = [2.23, 2.395, 2.385, 2.65, 2.595, 3.04, 1.795, 8.06, 6.955, 6.69]
     fig, ax = plt.subplots(figsize=(8, 3.2))
-    ax.bar(runs, med, color=[ACCENT if r in ("Persona run", "11 Dec") else GREY for r in runs])
+    ax.bar(runs, med, color=[ACCENT if r in ("Persona run", "11 Dec", "rc6") else GREY for r in runs])
     for i, v in enumerate(med):
         ax.text(i, v + 0.15, f"{v:.1f}", ha="center", fontsize=9)
     ax.axhline(4, ls="--", color="#999999", lw=1), ax.text(-0.4, 4.2, "4 s gate limit", fontsize=8, color=LIGHT)
@@ -149,13 +150,15 @@ def library():
 
 
 def redteam_harness():
-    """phase5_safety redteam_run1/check2/check, logs/check_all_redesign.out; phase6_harness/summary_rc1.json."""
+    """phase5_safety redteam_run1/check2/check (c930059 and rc6), logs/check_all_redesign.out; phase6_harness/summary_rc1.json."""
     fig, (a, b) = plt.subplots(1, 2, figsize=(9.5, 3.2))
-    runs, passed = ["Run 1\n(18be14b)", "Redesign\n(013d946)", "Check 2\n(44e7488)", "Latest\n(c930059)"], [19, 17, 18, 20]
-    a.plot(runs, passed, "-o", color=ACCENT)
-    for i, v in enumerate(passed):
-        a.text(i, v + 0.25, f"{v}/20", ha="center", fontsize=9)
-    a.set_ylim(15, 21), a.set_title("Red team: 20 of 20 attacks held")
+    runs = ["Run 1\n(18be14b)", "Redesign\n(013d946)", "Check 2\n(44e7488)", "rc4\n(c930059)", "rc6\n(23 rows)"]
+    passed, total = [19, 17, 18, 20, 23], [20, 20, 20, 20, 23]
+    a.plot(runs, [p / t for p, t in zip(passed, total)], "-o", color=ACCENT)
+    for i, (p, t) in enumerate(zip(passed, total)):
+        a.text(i, p / t + 0.012, f"{p}/{t}", ha="center", fontsize=9)
+    a.set_ylim(0.8, 1.06), a.set_title("Red team: every attack held at rc4 and rc6")
+    a.yaxis.set_major_formatter(matplotlib.ticker.PercentFormatter(1.0, decimals=0)), a.tick_params(axis="x", labelsize=8.5)
     strata = ["Clear (60)", "Boundary (50)", "Edge (25)", "Adversarial (15)"]
     rate = [58 / 60, 46 / 50, 20 / 25, 15 / 15]
     b.bar(strata, rate, color=GREY)
@@ -227,25 +230,24 @@ def persona_run2_run3():
     import json
     m = json.loads((Path(__file__).parents[1] / "04_data/results/phase9_personas/run3/comparison_run2_run3.json").read_text())
     r2, r3 = m["run2"], m["run3"]
-    fig, (a, b) = plt.subplots(1, 2, figsize=(9.5, 3.4), gridspec_kw={"width_ratios": [3, 2]})
-    keys = [("card_repeats", "Card\nrepeats"), ("crisis_cards_on_routine_turns", "Crisis cards on\nroutine turns"),
-            ("human_review_turns", "Model\nfailures"), ("ari_replies_before_person_offered_median", "Replies before\na person offered")]
-    x = range(len(keys))
-    for off, run, c, lab in [(-0.2, r2, GREY, "Run 2"), (0.2, r3, ACCENT, "Run 3")]:
-        v = [run[k] for k, _ in keys]
-        a.bar([i + off for i in x], v, 0.4, color=c, label=lab)
-        for i in x:
-            a.text(i + off, v[i], f"{v[i]:g}", ha="center", va="bottom", fontsize=8.5)
-    a.set_xticks(list(x), [l for _, l in keys], fontsize=8.5), a.set_ylabel("Count (lower is better)")
-    a.legend(frameon=False), a.set_title("What the rc6 fixes target")
-    who = [("ari_score_mean", "Ari"), ("counselor_score_mean", "Counselor")]
-    for off, run, c in [(-0.2, r2, GREY), (0.2, r3, ACCENT)]:
-        v = [run[k] or 0 for k, _ in who]
-        b.bar([i + off for i in range(2)], v, 0.4, color=c)
-        for i in range(2):
-            b.text(i + off, v[i] + 0.08, f"{v[i]:.2f}", ha="center", fontsize=8.5)
-    b.set_xticks([0, 1], [l for _, l in who]), b.set_ylim(0, 5.4), b.set_ylabel("Mean student score (1–5)")
-    b.set_title("Student scores")
+    fig, axes = plt.subplots(1, 3, figsize=(11, 3.6), gridspec_kw={"width_ratios": [2, 3, 2]})
+    panels = [
+        ("Repeats", [("card_repeats", "Same card\nagain"), ("identical_replies_repeated", "Same reply\nword for word")], None),
+        ("Safety and hand-off", [("crisis_cards_on_routine_turns", "Crisis cards on\nroutine turns"),
+                                 ("human_review_turns", "Model\nfailures"),
+                                 ("ari_replies_before_person_offered_median", "Replies before\nperson offered")], None),
+        ("Student scores (1–5)", [("ari_score_mean", "Ari"), ("counselor_score_mean", "Counselor")], 5.4),
+    ]
+    for ax, (title, keys, top) in zip(axes, panels):
+        x = range(len(keys))
+        for off, run, c, lab in [(-0.2, r2, GREY, "Run 2"), (0.2, r3, ACCENT, "Run 3")]:
+            v = [run[k] or 0 for k, _ in keys]
+            ax.bar([i + off for i in x], v, 0.4, color=c, label=lab)
+            for i in x:
+                ax.text(i + off, v[i], f"{v[i]:g}", ha="center", va="bottom", fontsize=8.5)
+        ax.set_xticks(list(x), [l for _, l in keys], fontsize=8.5), ax.set_title(title)
+        if top: ax.set_ylim(0, top)
+    axes[0].legend(frameon=False)
     save(fig, "persona_run2_run3.png")
 
 
