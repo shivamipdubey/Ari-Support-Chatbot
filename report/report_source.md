@@ -674,7 +674,7 @@ What sets Ari apart is the combination: a model that classifies but never writes
 
 ## What is left, decisions needed, recommendations
 
-The build is complete through phase 9, and the code side is done. On 11 December 2026 the team closed the data check (accepted as-is for the demo), the spoken screen-reader test (passed) and the release tags (`rc5`, then `rc6` with the fixes below). What remains is Howie's review of the decisions below. The slides are done (`docs/Group2_Ari_Presentation.pptx`). This is a class project, so the demo runs on the current data; the short data list below is only for a later real deployment.
+The build is complete through phase 9, and the code side is done. On 11 December 2026 the team closed the data check (accepted as-is for the demo), the spoken screen-reader test (passed) and the release tags (`rc5`, then `rc6` with the fixes below). What remains is Howie's review of the decisions below. The slides are done (`docs/Group2_Ari_Presentation.pptx`). The demo runs on the current resource library; what real data to add before a deployment is Howie's decision (below).
 
 ### Decisions for Howie
 
@@ -685,11 +685,11 @@ The build is complete through phase 9, and the code side is done. On 11 December
 - [ ] Settle the WRK/WEL rule for golden row 26. **Recommended:** Howie picks the label; the golden set keeps its current expected label until then.
 - [ ] What Ari says after the "no other office" reply. Today it repeats that line (with the counselor button) each time no new office is left. **Simple option:** after the second time, offer the counselor directly, as the handoff reply already does. Howie can choose this or keep it as is.
 
-### Data for a later real deployment (not needed for this project)
+### Real data before deployment
 
-The demo works with the current library: 988 and 911 always come first, and no unchecked number is shown. Only a real deployment would need more:
+The library does not yet hold checked data for every campus: 156 of 1,941 campuses have a checked crisis line, and many cards have no phone number or hours. 988 and 911 always come first, and no unchecked number is shown to a student.
 
-- Checked campus crisis lines and office phone numbers and hours for the campuses that would use it.
+- [ ] Howie decides which real data to add before deployment, for example checked campus crisis lines and office phone numbers and hours for the campuses that would use Ari.
 
 ### Tests
 
