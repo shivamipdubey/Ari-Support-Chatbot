@@ -47,3 +47,13 @@ def test_classify_counts_tokens_across_attempts(monkeypatch):
                                   "usage": type("U", (), {"prompt_tokens": 900, "completion_tokens": 150})})()
     r = C.classify("x", F(), sleep=lambda s: None)
     assert r["attempts"] == 2 and r["prompt_tokens"] == 1800 and r["completion_tokens"] == 300
+
+
+def test_uuid_session_ids_survive_the_phone_check(tmp_path):
+    p = tmp_path / "t.jsonl"
+    sid = "4b2c6173732772aa9f0e5d1c2b3a4f5e"   # uuid4().hex holding a phone-shaped digit run: ~9% of real ids
+    assert L.PHONE.search(sid)
+    row = L.write_turn({"session_id": sid, "case_id": "C-1", "turn": 1}, p)
+    assert row["session_id"] == sid
+    for bad in ["6173732772", "617-373-2772", "Priya Shah"]:   # a non-uuid session id still gets the full check
+        assert L.write_turn({"session_id": bad}, p)["session_id"] == "[REDACTED]"

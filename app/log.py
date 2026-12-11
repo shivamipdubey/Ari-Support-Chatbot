@@ -15,6 +15,7 @@ TURN_FIELDS = ["ts", "session_id", "case_id", "turn", "route", "precheck", "tone
                "completion_tokens", "model", "prompt_version"]
 FEEDBACK_FIELDS = ["ts", "session_id", "case_id", "turn", "feedback"]
 SAFE = re.compile(r"^[A-Za-z0-9_./:\-]{0,80}$")   # ids, codes, model names, timestamps; no spaces, no @
+UUID_HEX = re.compile(r"^[0-9a-f]{32}$")   # uuid4().hex session ids: about 9% hold a phone-shaped digit run
 
 
 def clean(v):
@@ -34,7 +35,7 @@ def now():
 def _write(rec, fields, path):
     path = config.ROOT / (path or config.SETTINGS["turn_log"])
     path.parent.mkdir(parents=True, exist_ok=True)
-    row = {k: clean(rec.get(k)) for k in fields}
+    row = {k: rec[k] if k == "session_id" and UUID_HEX.match(str(rec.get(k))) else clean(rec.get(k)) for k in fields}
     with path.open("a") as fh:
         fh.write(json.dumps(row) + "\n")
     return row
