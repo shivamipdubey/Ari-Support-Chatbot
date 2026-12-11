@@ -88,7 +88,7 @@ Every choice below was fixed early and kept, because each one closes off one of 
 | --- | --- | --- |
 | Language and runtime | Python 3.11+ | Team skills; every library we need is Python-first |
 | Conversation engine | LangGraph state graph with a SQLite checkpointer | Routing is explicit code, not a prompt; each session's state survives a restart; the course (Module 11) teaches it |
-| Model | NVIDIA Nemotron 3.5 Super (120B total, 12B active), through the OpenAI client at integrate.api.nvidia.com | Free tier for a class project; strong instruction following; one call returns category, risk, follow-up and summary |
+| Model | NVIDIA Nemotron 3.5 Super (120B total, 12B active), through the OpenAI client at integrate.api.nvidia.com | No cost during development and testing; strong instruction following; one call returns category, risk, follow-up and summary |
 | Model settings | Thinking off, temperature 0, 12 s timeout, 2 retries, under 35 requests a minute | Thinking on scored 6/10 on boundary cases at a median 30.9 s, no gain; temperature 0 cuts noise |
 | Classifier | v4 system prompt, a pydantic schema, validate and retry, copied unchanged from the notebook | 97.4% category accuracy on Howie's labels; any change is re-measured first |
 | Categories | 12 plus UNCLEAR, from `taxonomy.json` | Howie's nine non-clinical categories plus three added by Group 2: Safety, Substance use, Physical health and disability |
