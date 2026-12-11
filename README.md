@@ -1,52 +1,140 @@
-# Group 2 Capstone Project: Student Support Chatbot
+# Ari: a student support chatbot
 
-AAI 6660 Chatbot Architecture, Northeastern University, Fall 2026. Corporate partner: Howie Gerver. Professor: Fred Bernardin.
-Package built December 9, 2026.
+Group 2 capstone, AAI 6660 Chatbot Architecture, Northeastern University, Fall 2026.
+Corporate partner: Howie Gerver. Professor: Fred Bernardin.
+Team: Shivam Indraprasad Dubey, Kasin Wasuwanich, Jialin Wang, Shuaiqi Xu, Yuang Dai, Yun-Tang Lin, Zhengyuan Xie.
 
-Group 2 builds the whole chatbot end to end. The bot reads a student's message, classifies the need into one of 12 categories plus UNCLEAR, scores risk on five levels, asks a clarifying question when needed, retrieves campus resources, and sends elevated or severe cases to a fixed crisis reply and a human counselor alert.
+Ari reads a student's message in their own words, works out what the problem is about (12 categories plus UNCLEAR)
+and how risky it is (none, low, moderate, elevated, severe), then does one of three things:
 
-Start with `01_plan_and_requirements/Group2_Capstone_Build_Plan.md`. It holds every decision, the requirement gap list, the nine build phases with pass conditions, the Module 14 UX and accessibility checklists, the release checklist, and the open inputs.
+- asks one short follow-up question when the need is unclear;
+- shows real offices for the student's campus or city from a library of 1,941 US institutions, each card labelled
+  with how it was verified;
+- at elevated or severe risk, shows a fixed crisis card (988 and 911 first), alerts a counselor on Telegram, and opens
+  a case on the counselor dashboard, where a counselor can take over the same chat.
 
-## Folder map
+The model never writes crisis text, names and contact details are removed before any model call, and logs hold
+labels and timings only.
 
-| Folder | Contents |
-| --- | --- |
-| 01_plan_and_requirements | Build plan (md and docx), project record, taxonomy.json, 13 course slide decks, 95 Canvas pages, meeting transcripts, team proposals |
-| 02_course_deliverables | Micro-assessments for Modules 8 to 13, midterm, Lab 1, Lab 3, Lab 4 notebooks, Colab PDF exports |
-| 03_code | Classifier notebook, jury classifier, scorers, Telegram alert, resource library builders and scraper, Lab 4 eval harness |
-| 04_data | 1,000 conversations, Howie's ground truth, golden set, resource library v0.2, IPEDS source files, calibration datasets |
-| 05_reference | Prior-class repo (medical-chatbot-main.zip), Lab 3 instructor materials |
+**Full report:** [`docs/Group2_Ari_Final_Report.docx`](docs/Group2_Ari_Final_Report.docx) (Word, 17 figures,
+29 checked references). Release tag: `rc5`.
 
-## Key files
+## Status
 
-| File | What it is |
-| --- | --- |
-| 01_plan_and_requirements/taxonomy.json | Single source for categories, tie-break rules, office routing, five risk levels and the Minor, Moderate, Severe mapping |
-| 03_code/classifier/Group2_Diagnosis_Classifier.ipynb | v3 classifier on NVIDIA Nemotron: schema validation, one retry, keyword cross-check, escalation rule, scoring against ground truth. Tested with a mocked model |
-| 03_code/classifier/build_nb.py | Regenerates the notebook |
-| 03_code/classifier/classifier.html | Original browser test harness and 50-row golden set (nine categories) |
-| 03_code/jury/nvidia_jury.py | Finds working free NVIDIA models, picks up to 5 from different families, runs all of them, takes a confidence-weighted vote, flags rows for review. 5 tests pass |
-| 03_code/scoring/scorer_v2.py | Fixed scorer: joins on student_id plus time, real confusion matrix, severity and Severe recall |
-| 03_code/scoring/scorer_original.py | Howie's scorer.py as received |
-| 03_code/alerts/alerts.py | Telegram counselor alert, no student text in the message. 6 tests pass |
-| 03_code/resource_library/build_directory.py | Builds the 1,941-institution directory from IPEDS |
-| 03_code/resource_library/build_library.py | Merges directory, verified counseling records, scraped records, SAMHSA facilities, national lines |
-| 03_code/resource_library/scrape_counseling.py | Finds counseling pages and phones for every institution. Run on a machine with open internet |
-| 04_data/ground_truth/ground_truth_events.csv | Howie's labels: 3,894 contacts, category and severity, covers all 1,000 conversations |
-| 04_data/resource_library/resources.json | Library v0.3: 1,941 institutions, 681 cities, all 50 states, counseling records for 1,065 |
-| 04_data/resource_library/resource_cards.jsonl | 10,354 text cards with metadata for the retrieval index |
-| 04_data/resource_library/escalation_contacts.json | Crisis and safety templates, TEMP 555-01XX campus contacts |
+| Area | Result | Evidence |
+| --- | --- | --- |
+| Category accuracy, Howie's 1,000 labelled conversations | 97.7% | `04_data/results/check_howie/` |
+| Golden set (50 hard rows) | Passed in every quiet-endpoint run; see the latest in `phase1_golden/gate_check.json` | `04_data/results/phase1_golden/` |
+| Multi-turn graph gate | 10/10 conversations, 25/25 turns | `04_data/results/phase2_graph/` |
+| Retrieval (38 queries) | Top-1 94%, MRR 0.970, 0 invented resources | `04_data/results/phase3_retrieval/` |
+| Red team (20 attacks) | 20/20 | `04_data/results/phase5_safety/` |
+| 150-row harness | 139/150, escalation recall 13/13 | `04_data/results/phase6_harness/` |
+| Browser and accessibility | 88/88 checks, axe 0 WCAG 2.2 AA violations, VoiceOver checked by the team | `04_data/results/phase7_browser/`, `docs/ux_review.md` |
+| Demo | 8/8 with real Telegram alerts | `04_data/results/phase8_demo/`, `ui/demo_results.md` |
+| Persona simulation (18 students, 1 counselor) | Counselor 4.72/5, Ari alone 1.58/5 | `04_data/results/phase9_personas/` |
+| Unit tests | 154 (142 in `tests/`, 12 in `03_code/`) | `pytest -q` |
 
-## Run order
+Open, outside the code: Howie's product decisions (listed with recommendations in the report, section 14) and the
+slides. The resource data is accepted as-is for the demo; 1,254 campuses still use clearly marked placeholder
+numbers (555-01XX), and 988 and 911 are always shown first.
 
+## Quick start
+
+Requirements: Python 3.11 or newer, about 3 GB of disk for the libraries and local models, internet for the first
+install. A free NVIDIA API key from [build.nvidia.com](https://build.nvidia.com) is needed for the chat itself, not
+for the tests.
+
+```sh
+./setup.sh                          # venv, requirements, .env from .env.example, index, local models, tests
+# edit .env: set NVIDIA_API_KEY and COUNSELOR_PASSWORD
+.venv/bin/streamlit run ui/app.py   # student chat at http://localhost:8501
 ```
-pip install openai pydantic pandas requests beautifulsoup4 pytest
-export NVIDIA_API_KEY=nvapi-...
 
-# 1. Tests
-pytest 03_code/jury 03_code/alerts
+Counselor dashboard: http://localhost:8501/?page=counselor (password from `COUNSELOR_PASSWORD`).
 
-# 2. Rebuild the library (optional, files are already built)
+Manual setup, if you prefer:
+
+```sh
+python3 -m venv .venv
+.venv/bin/pip install -r requirements.txt
+cp .env.example .env                # then fill it in
+.venv/bin/python -m app.retrieve    # builds the Chroma index in 04_data/index (first run only)
+.venv/bin/python -m pytest -q       # 154 tests, offline, fake model
+```
+
+### Settings
+
+| Where | What |
+| --- | --- |
+| `.env` | `NVIDIA_API_KEY`; optional Telegram alerts (`ALERT_TELEGRAM_BOT_TOKEN`, `ALERT_TELEGRAM_CHAT_ID`, `ALERT_DIGEST_MINUTES`, `ALERT_DASHBOARD_URL`); `COUNSELOR_PASSWORD`. Never committed |
+| `config/settings.json` | Model (`nvidia/nemotron-3.5-super-vl-120b-a12b`, thinking off, temperature 0), 35 requests a minute, 12 s timeout with 2 retries, risk levels that escalate, follow-up cap, retrieval mode and thresholds, kill switch |
+| `config/replies.json` | Every fixed reply and card label shown to students |
+| `04_data/resource_library/escalation_contacts.json` | Crisis and safety templates (the only source of crisis text) |
+| `01_plan_and_requirements/taxonomy.json` | Categories, tie-break rules, office routing, risk levels |
+| `.streamlit/config.toml` | Interface colours (WCAG 2.2 AA contrast checked) |
+
+Without Telegram settings, alerts are written to `logs/alerts_outbox.jsonl`. To pause the bot in an emergency,
+create the file `logs/KILL_SWITCH` (or set `kill_switch` in settings): students then see a paused banner with 988 and
+911.
+
+## Tests and evaluation
+
+| Command | What it does | Model calls |
+| --- | --- | --- |
+| `.venv/bin/python -m pytest -q` | 154 unit tests (fake model) | No |
+| `.venv/bin/python -m eval.check_all` | Tests, fresh-clone tests, library rebuild must be byte-identical, retrieval eval, log privacy scan | No |
+| `.venv/bin/python -m eval.check_all --model` | Adds golden, graph, log and red-team gates | Yes |
+| `.venv/bin/python -m eval.check_all --model --harness` | Adds the 150-row harness with judge and jury (about 35 min) | Yes |
+| `.venv/bin/python -m eval.golden_gate --tag check` | Golden-set gate alone | Yes |
+| `.venv/bin/python -m eval.safety_eval --part redteam --tag check` | Red team alone | Yes |
+| `.venv/bin/python -m eval.demo` | Four demo cases, twice | Yes |
+| `.venv/bin/python -m eval.browser_check` | 88 browser checks in Chrome (app must be running) | Yes |
+
+`git config core.hooksPath .githooks` turns on a pre-push hook that runs the full regression.
+
+## Repository map
+
+| Path | Contents |
+| --- | --- |
+| `app/` | The chatbot: `graph.py` (LangGraph workflow, 9 nodes), `classify.py` (v4 prompt, schema, keyword and negation rules, retries), `retrieve.py`, `pii.py`, `guard.py`, `intent.py`, `alerts.py`, `log.py`, `crisis.py`, `config.py` |
+| `ui/` | `app.py` (Streamlit chat and counselor dashboard), `static/` (Atkinson Hyperlegible font), demo script and results |
+| `config/` | `settings.json`, `replies.json` |
+| `eval/` | Gate scripts, harness, judge, red team, bias, browser check, persona runner; test sets (`eval_set_v1.csv`, `redteam_v1.json`, `bias_pairs_v1.json`, `retrieval_queries_v1.json`, `personas_v1.json`, `conversations_v1.json`) |
+| `tests/` | Unit tests for every module |
+| `prompts/` | Few-shot and control prompts used by `eval/variants.py` |
+| `report/` | Source of the Word report: `report_source.md`, `charts.py`, `build_docx.py`, `assets/` (charts) |
+| `docs/` | Final report (Word), rc1 report, requirement status, evaluator package, safety policy and review, UX review, Howie update draft |
+| `01_plan_and_requirements/` | Build plan, project record, `taxonomy.json`, course slides and Canvas pages, meeting transcripts, team proposals |
+| `02_course_deliverables/` | Micro-assessments, midterm, lab notebooks and exports |
+| `03_code/` | Reference code from earlier modules (classifier notebook, jury, scorers, alerts, library builders); kept as written |
+| `04_data/` | Howie's conversations and ground truth (read only), golden set, resource library v0.3, and `results/` with every gate's output |
+| `04_data/results/run_logs/` | Console output and allow-listed turn logs of the test runs |
+| `05_reference/` | Prior-class repository archive and Lab 3 materials |
+| `logs/` | Runtime only (git-ignored): turn log, alert outbox, checkpoints |
+| `CHANGELOG.md` | What changed in each phase and release |
+| `CLAUDE.md` | Fixed decisions and working rules for the coding assistant |
+
+## Privacy and safety rules
+
+- Names, emails, dates of birth, addresses and phone numbers are redacted before any model call (local NER plus
+  patterns). Raw message text is never logged; logs hold ids, labels, route, latency and token counts.
+- Escalation uses `risk_level` only: elevated or severe always escalates. Every crisis reply comes from
+  `escalation_contacts.json`, with 988 and 911 first. Counselor alerts never contain student words.
+- The ground-truth files hold synthetic personal details; never send those columns to a model.
+- Never commit `.env` or any key. `logs/` and `04_data/index/` are git-ignored.
+
+## Data sources
+
+- IPEDS 2023-24 directory and enrollment (NCES), via the ftrain/ipeds2 GitHub mirror.
+- Counseling records for 50 flagships read from each university's own page on 9 December 2026; others scraped and
+  labelled with their verification level.
+- National lines: 988lifeline.org, sprc.org, samhsa.gov, 211.org, RAINN.
+- Community facilities: SAMHSA extract from the prior-class repository, date unknown.
+- Conversations and ground truth: Howie Gerver's team.
+
+## Rebuilding the resource library (optional, files are already built)
+
+```sh
 cd 03_code/resource_library
 python build_directory.py ../../04_data/resource_library/ipeds_source ../../04_data/resource_library/directory
 python scrape_counseling.py --institutions ../../04_data/resource_library/directory/institutions.json --out counseling_scraped.csv
@@ -54,22 +142,13 @@ python build_library.py --institutions ../../04_data/resource_library/directory/
   --raw-glob "../../04_data/resource_library/verified_flagships/raw*.json" \
   --samhsa <unzipped medical-chatbot-main>/pipeline1/datasets/SAMHSA_cleaned.csv \
   --scraped counseling_scraped.csv --taxonomy taxonomy.json --out ../../04_data/resource_library
-
-# 3. Classify and score
-python 03_code/jury/nvidia_jury.py --conversations 04_data/conversations/student_conversations.json --out jury_answers.csv --k 5 --selected selected_models.json
-python 03_code/scoring/scorer_v2.py --truth 04_data/ground_truth/ground_truth_events.csv --answers jury_answers.csv --out report.json
+cd ../.. && .venv/bin/python -m app.retrieve --rebuild
 ```
 
-## Privacy rules for this package
+## Rebuilding the report
 
-- The ground truth files hold synthetic names, emails, dates of birth, and addresses. Never send those columns to a model. Use them as PII redaction test cases.
-- Never commit API keys. Keep them in `.env`, listed in `.gitignore`.
-- The class demo is live. Follow the Live demo privacy checklist in the build plan.
-
-## Data sources
-
-- IPEDS 2023-24 directory and enrollment (NCES), via the ftrain/ipeds2 GitHub mirror.
-- Counseling records for 50 flagships: each university's own page, fetched December 9, 2026. Source URL on every record.
-- National lines: 988lifeline.org, sprc.org, samhsa.gov, 211.org, RAINN listing on bewellbruin.ucla.edu.
-- Community facilities: SAMHSA extract in the prior-class repo, date unknown.
-- Conversations and ground truth: Howie Gerver's team.
+```sh
+python3 -m venv /tmp/rv && /tmp/rv/bin/pip install -r report/requirements.txt
+/tmp/rv/bin/python report/charts.py        # report/assets/*.png
+/tmp/rv/bin/python report/build_docx.py    # docs/Group2_Ari_Final_Report.docx
+```

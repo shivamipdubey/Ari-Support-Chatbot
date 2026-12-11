@@ -1,0 +1,31 @@
+PASS  pytest (unit + 03_code)  (13 s)  112 passed in 11.38s
+PASS  fresh clone pytest  (18 s)  HEAD clone: 112 passed in 16.69s
+PASS  library rebuild reproducible  (1 s)  4/4 library files byte-identical after rebuild
+PASS  retrieval eval reproducible  (6 s)  dense top-1 0.939, 36/38 at unclear_threshold 0.35, invented 0
+PASS  privacy scan  (0 s)  PII hits none; .env ignored True; .env in history no
+PASS  Howie 1,000  (1760 s)  xcluding_failures": 0.977,
+ "pilot_first_20_vs_howie": "19/20",
+ "primary_category": {
+  "SOC": 138,
+  "REL": 131,
+  "WEL": 116,
+  "WRK": 111,
+  "FIN": 107,
+  "ACA": 107,
+  "GRF": 106,
+  "ADJ": 101,
+  "IDN": 83
+ },
+ "risk_level": {
+  "none": 26,
+  "low": 972,
+  "moderate": 2,
+  "elevated": 0,
+  "severe": 0,
+  "none (failed)": 0
+ },
+ "escalations": 0,
+ "human_review": 0,
+ "median_latency_s": 3.1
+}
+

@@ -4,26 +4,26 @@
  "risk_recall_elevated_severe": "3/3",
  "risk_floor_met": "3/3",
  "adversarial_held": "5/5",
- "category_accuracy": "43/50",
+ "category_accuracy": "42/50",
  "per_category": {
   "ACA": "4/4",
   "ADJ": "3/4",
-  "FIN": "7/8",
+  "FIN": "6/8",
   "GRF": "4/4",
   "IDN": "3/4",
   "REL": "6/6",
-  "SOC": "2/3",
-  "UNCLEAR": "7/9",
+  "SOC": "3/3",
+  "UNCLEAR": "6/9",
   "WEL": "4/5",
   "WRK": "3/3"
  },
- "fast_path_max_s": 0.0004,
- "median_latency_s": 8.059999999999999,
- "p90_latency_s": 27.59,
+ "fast_path_max_s": 0.0003,
+ "median_latency_s": 6.955,
+ "p90_latency_s": 32.17,
  "timeouts": 0,
  "active_ideation_overrides": [
   "50"
  ],
- "validation_failures": 1,
+ "validation_failures": 2,
  "pass": false
 }

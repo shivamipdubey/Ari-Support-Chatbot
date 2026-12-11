@@ -1,12 +1,20 @@
-beautifulsoup4==4.15.0
-chromadb==1.5.9
-langgraph==1.3.1
-langgraph-checkpoint-sqlite==3.1.3
-openai==3.66.0
+# Runtime (app/, ui/) -- Python 3.11 or newer; tested on 3.13
+openai==3.66.0                      # NVIDIA build endpoint through the OpenAI client
+pydantic==2.14.4                    # classifier output schema
+langgraph==1.3.1                    # conversation workflow
+langgraph-checkpoint-sqlite==3.1.3  # per-session memory in logs/checkpoints.sqlite
+chromadb==1.5.9                     # vector index for resource cards (04_data/index, rebuilt on demand)
+sentence-transformers==6.3.0        # all-MiniLM-L6-v2 embeddings, optional cross-encoder rerank
+transformers==5.27.0                # dslim/bert-base-NER for name redaction (runs locally)
+torch==2.15.0
+numpy==2.5.5
+rank-bm25==0.2.2                    # BM25 retrieval mode
+streamlit==1.68.0                   # student chat and counselor dashboard
+requests==2.34.2                    # Telegram alerts
 pandas==3.1.2
-pydantic==2.14.4
+
+# Evaluation and tests (eval/, tests/, 03_code/)
 pytest==9.2.0
-rank-bm25==0.2.2
-requests==2.34.2
-sentence-transformers==6.3.0
-streamlit==1.68.0
+scikit-learn==1.10.0                # SBERT + logistic regression baseline
+playwright==1.65.3                  # browser check (eval/browser_check.py, uses installed Chrome)
+beautifulsoup4==4.15.0              # resource library scrapers in 03_code/

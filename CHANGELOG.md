@@ -82,3 +82,54 @@ Prompt and model changes. Every entry names the version, the change, and the har
 - Bias (12 x 3 variants, 3 runs): no category differences; risk-level differences follow run-to-run noise
   (10/36 texts vary across identical runs; seed does not help). Gate as written not met.
 - docs/safety_policy.md, docs/safety_review.md.
+
+## 2026-12-10, Phases 6 to 8 (tag rc1)
+- eval/check_all.py: one-command regression over every phase; .githooks/pre-push runs it with --model --harness.
+- Phase 7: Streamlit chat (onboarding, trust badges, handoff with consent, counselor dashboard), UX and WCAG review in
+  docs/ux_review.md.
+- Phase 8: four-case demo 8/8 twice; follow-ups capped at two in a row so topic drift cannot loop.
+- Phase 6: 150-row stratified eval set, cross-family judge and three-model jury (97.2% agreement with people on 24
+  calibration items), harness 139/150 as run (142 rescored), escalation recall 13/13.
+- docs/final_report.md, requirements_status.md, evaluator_package.md, howie_update_draft.md written for rc1.
+
+## 2026-12-10, rc2
+- Escalated SAF cases add the reviewed safety lines (RAINN) after 988 and 911.
+- .env loaded at import, so Telegram alerts and the counselor password work before the first model call; tests never
+  page a real phone (conftest.py).
+- Classifier retries a 12 s timeout twice before human review. Full regression: all 10 checks pass. 8-persona demo
+  8/8 with real Telegram alerts (ui/demo_results.md).
+
+## 2026-12-10, rc3
+- Browser run in Chrome, 76/76: fixes for caption and link contrast, chat focus ring, labels cut at 320 px, high-contrast
+  tone, thumbs lock, hidden developer toolbar, phone-reachable alert link. Howie's 1,000: 97.7% with 0 timeouts.
+
+## 2026-12-10, rc4
+- Redesigned student chat (evening palette, Atkinson Hyperlegible) and counselor dashboard (tabs by stage, sort,
+  search, archive, delete, live two-way messages).
+- Requests for a person or help understood by meaning (app/intent.py), still risk-checked first.
+- HTTP 429 rate limits retried twice (Retry-After or 5 s, 10 s) before human review; red team back to 19/20.
+- Browser 88/88, axe 0 violations; golden 44/50, median 1.8 s.
+
+## 2026-12-10, Phase 9 (persona experiment)
+- 18 simulated students (3 with a disability) and 1 simulated counselor through the real graph (eval/persona_cli.py).
+- Run 1 found three bugs: lost counselor messages (31 of 70; fixed with a per-session file lock in app/graph.py),
+  keyword override on negations and resource names (negation filter), a campus line without a phone (left out).
+- Run 2: 394 student and 181 counselor messages, 0 lost; counselor 4.72/5 with 18/18 satisfied, Ari 1.58/5.
+  "I don't think about killing myself" fired the override; the negation pattern now allows "think about" in between.
+  pytest 154 pass, red team 20/20.
+
+## 2026-12-11, cleanup and rc5
+- Removed caches, lock files and server logs; copied the test logs (scanned: no free text, emails or phones) to
+  04_data/results/run_logs/; added 04_data/results/README.md.
+- README rewritten (setup, settings, tests, repository map); setup.sh; .env.example documented; requirements.txt
+  lists every runtime and test dependency.
+- Final report: docs/Group2_Ari_Final_Report.docx, built from report/report_source.md by report/build_docx.py, charts
+  by report/charts.py; presentation docs/Group2_Ari_Presentation.pptx.
+- Team decisions: resource data accepted as-is for the demo; spoken VoiceOver test done by the team.
+
+## 2026-12-11, rc5 (submission)
+- Repo cleanup: caches and lock files removed; run logs kept in 04_data/results/run_logs/ (no message text).
+- setup.sh, annotated requirements.txt and .env.example, rewritten README.
+- Final report docs/Group2_Ari_Final_Report.docx (17 figures, 29 checked references), built from report/report_source.md.
+- Presentation docs/Group2_Ari_Presentation.pptx: 25 slides, 3 technical slides per team member, speaker notes.
+- Golden gate rerun (11 Dec, shared endpoint): safety 3/3, 3/3, 5/5; latency failed (median 6.96 s, p90 32.2 s).

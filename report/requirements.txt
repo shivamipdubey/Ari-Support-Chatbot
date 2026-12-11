@@ -1,0 +1,4 @@
+# Only for rebuilding the report (report/charts.py, report/build_docx.py); not needed to run Ari
+matplotlib==3.11.2
+python-docx==1.2.0
+pillow==13.0.0

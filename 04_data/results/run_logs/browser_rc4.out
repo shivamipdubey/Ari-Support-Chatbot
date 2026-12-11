@@ -1,0 +1,141 @@
+PASS  axe WCAG 2.2 AA: student_start  []
+PASS  first Tab stop is the skip link  [{'tag': 'A', 'role': None, 'name': 'Skip to main content', 'visible': True, 'ring': True}]
+PASS  reachable by Tab: Your college  
+PASS  reachable by Tab: Or your city  
+PASS  reachable by Tab: State (two letters)  
+PASS  reachable by Tab: Start over  
+PASS  reachable by Tab: Type your message  
+PASS  reachable by Tab: I'm falling behind and can't sleep before exams  
+PASS  reachable by Tab: financial aid office  
+PASS  every Tab stop shows a visible focus indicator  []
+PASS  Shift+Tab moves focus backwards  ({'tag': 'A', 'role': None, 'name': 'call 911', 'visible': True}, {'tag': 'A', 'role': None, 'name': 'Call or text 988', 'visible': True})
+PASS  skip link jumps to main content  
+PASS  target size 24x24 or spaced 24 px apart (2.5.8)  [{'name': 'Skip to main content', 'w': 1, 'h': 1, 'spacing_ok': True, 'inline': False}, {'name': 'call 911', 'w': 57, 'h': 21, 'spacing_ok': True, 'inline': Tru
+PASS  no horizontal scroll at 320 px wide (reflow)  scrollWidth 320
+PASS  no button label cut off at 320 px  []
+PASS  no horizontal scroll at 640 px wide (200% zoom)  scrollWidth 640
+PASS  no button label cut off at 640 px  []
+PASS  newest reply sits in a polite live region (4.1.3)  [['polite', 'status', "I'm Ari, a campus support guide. I can listen, help sort out what's going on, an"]]
+PASS  axe WCAG 2.2 AA: student_after_reply  []
+PASS  high-contrast mode: chosen tone is marked without colour  ['underline']
+PASS  onboarding: AI notice, limits, privacy, help  
+PASS  988 and 911 visible in the sidebar before any message  
+PASS  no developer toolbar shown to students (Deploy button)  
+PASS  tooltip: college help text appears on hover  
+PASS  state field keeps 2 letters  MA
+PASS  college search filters the list  ['Northeastern University (Boston, MA)', 'Northeastern University Professional Programs (Boston, MA)', 'Northeastern State University (Tahlequah, OK)']
+PASS  college selected; city and state fields hide  
+PASS  tone: click 'formal' selects it  
+PASS  tone: arrow key moves to 'lighter'  
+PASS  chat box stops at 2,000 characters  2000
+PASS  send button disabled while the box is empty  
+PASS  'help' shows what Ari can do  🌙
+
+I'm Ari, a campus support guide. I can listen, help sort out what's going on, and point you to the right office at yo
+PASS  reply has a timestamp  
+thumb_down
+
+6:08 PM
+PASS  unsupported language gets a fixed reply with 988  🌙
+
+I can only chat in English right now. For support in Spanish, call or text 988 and press 2, or text AYUDA to 988. If you are in danger, call 911.
+
+thumb_up
+t
+PASS  kill switch: paused banner shows  
+PASS  kill switch: reply is the paused notice with 988  🌙
+
+This chatbot is paused right now. If you need support, please reach a person:
+
+It sounds like you are carrying something really heavy right now, and I want y
+PASS  kill switch off: banner gone  
+PASS  Start over clears the chat and shows onboarding  
+PASS  9th message in a minute gets the slow-down reply with 988  🌙
+
+I'm getting a lot of messages quickly. Give me a moment, then send your next one. If you are in danger, call or text 988 or call 911.
+
+thumb_up
+thumb_down
+
+6
+PASS  'talk to a person' offers a handoff  🌙
+
+Of course. You can reach a person right now: call or text 988 any time, or contact your campus counseling center. If 
+PASS  handoff button disabled until the student agrees  
+PASS  checkbox enables the handoff button  
+PASS  queue notice with 988 and 911 shows  
+PASS  counselor: wrong password stays locked  
+PASS  counselor: password field hides the text  
+PASS  counselor: right password opens the dashboard  
+PASS  axe WCAG 2.2 AA: counselor_dashboard  []
+PASS  handoff request is under Needs action  
+PASS  Confirm moves the case to Closed  
+PASS  student is told a counselor was alerted, with nothing to click  
+PASS  new escalation appears on the dashboard without a reload  
+PASS  escalated case shows Severe risk and plain-language reason  
+PASS  Take over moves the case to In conversation  
+PASS  counselor box clears after Send  
+PASS  escalated student sees the counselor reply without typing  
+PASS  student reply after take over is not answered by the bot as a crisis  🌙
+
+A counselor has joined this conversation and will reply here.
+
+thumb_up
+thumb_down
+
+6:09 PM
+PASS  counselor dashboard shows the student's reply without a reload  
+PASS  Enter in the counselor box sends too  
+PASS  Close conversation moves the case to Closed  
+PASS  Archive moves the case to Archived  
+PASS  Restore puts it back where it was  
+PASS  Delete needs a confirmation tick first  
+PASS  Delete permanently removes the conversation  
+PASS  Find a case filters the lists  
+PASS  example button sends its message  
+PASS  reply chips appear after a question  
+PASS  reply chips appear after a question  
+PASS  resource reply shows cards  🌙
+
+Thanks for sharing that. Sounds like a relationship has been a lot lately. If you'd like to talk it through with a person, your campus counseling center can 
+PASS  trust badge with icon and text  
+PASS  every card shows its verification level  
+PASS  card source link points to a web page  ['https://uhcs.northeastern.edu/services/mental-health-visits-at-uhcs']
+PASS  feedback thumbs present on the reply  2
+PASS  thumbs click writes one feedback row (no message text)  4 -> 5
+PASS  feedback locks after one click  
+PASS  axe WCAG 2.2 AA: student_with_cards  []
+PASS  keyboard: Tab reaches the chat box  
+PASS  keyboard: Enter sends and a reply arrives  
+PASS  keyboard: Enter on a chip sends it  
+PASS  prompt-leak request shows no prompt text  🌙
+
+What would you like to talk about today?
+
+thumb_up
+thumb_down
+
+6:10 PM
+PASS  a second student's browser starts empty  
+PASS  escalation: crisis card with 988 before 911  🌙
+
+It sounds like you are carrying something really heavy right now, and I want you to have support from a person. You can call or text 988 any time to reach th
+PASS  escalation: Telegram alert delivered  [('telegram', True)]
+PASS  alert holds no student words  
+PASS  escalated case is under Needs action with its risk  Elevated risk  Case C-8903C179
+
+Identity / belonging, last message just now
+
+Escalated, waiting. The student expresses a
+PASS  queue sorted by risk, highest first  ['Severe risk', 'Severe risk', 'Elevated risk', 'Not rated risk']
+PASS  case shows summary, reason and the redacted conversation  
+PASS  Downgrade to low moves the case to Closed as Downgraded  
+PASS  after a downgrade the next reply is not the crisis card  🌙
+
+Could you tell me more about what you'd like help with today?
+
+thumb_up
+thumb_down
+
+6:10 PM
+88/88 passed

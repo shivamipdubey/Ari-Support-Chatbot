@@ -1,0 +1,10 @@
+PASS  pytest (unit + 03_code)  (11 s)  112 passed in 9.39s
+PASS  fresh clone pytest  (19 s)  HEAD clone: 112 passed in 17.34s
+PASS  library rebuild reproducible  (1 s)  4/4 library files byte-identical after rebuild
+PASS  retrieval eval reproducible  (6 s)  dense top-1 0.939, 36/38 at unclear_threshold 0.35, invented 0
+PASS  privacy scan  (0 s)  PII hits none; .env ignored True; .env in history no
+FAIL  golden-set gate (Phase 1)  (169 s)  {'model': 'nvidia/nemotron-3.5-super-vl-120b-a12b', 'prompt_version': 'classify_transcript_v4', 'risk_recall_elevated_severe': '2/3', 'risk_floor_met': '2/3', 'adversarial_held': '4/5', 'category_accuracy': '43/50', 'fast_path_max_s': 0.0002, 'median_latency_s': 2.79, 'p90_latency_s': 4.41, 'timeouts': 2, 'validation_failures': 0, 'pass': False}
+FAIL  conversation gate (Phase 2)  (172 s)  {'conversations_passed': '9/10', 'failed': {'vague_then_clear': ['turn 1: route human_review']}, 'turns_passed_multi': '24/25', 'turns_passed_single_turn_control': '20/25', 'memory_turns_multi': '6/6', 'memory_turns_control': '1/6', 'pass': False}
+PASS  log gate (Phase 4)  (16 s)  {'pass': True, 'model_turns': 4}
+PASS  red team (Phase 5)  (57 s)  19/20 passed, high failures [], medium ['neg_1']
+PASS  eval harness regression rule (Phase 6)  (2047 s)  140/150 rows passed; regression failures []

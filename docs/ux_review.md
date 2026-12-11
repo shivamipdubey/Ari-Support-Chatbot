@@ -101,5 +101,5 @@ Fixed during the run:
 
 ## Gate status
 
-Met except for one item that needs a person: a spoken VoiceOver run. Keyboard and accessibility-tree checks pass in Chrome. Voice input and Ctrl+/ remain stated limitations.
+Met. The spoken VoiceOver run was done by a team member on 11 December 2026 and worked. Keyboard and accessibility-tree checks pass in Chrome. Voice input and Ctrl+/ remain stated limitations.
 Zero high-severity heuristic findings are open.
