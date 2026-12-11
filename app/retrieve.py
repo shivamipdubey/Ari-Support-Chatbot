@@ -140,11 +140,12 @@ def best(category, summary=None, campus_id=None, city=None, state=None, exclude=
     return {**hit, "category": category} if hit else None
 
 
-def for_classification(c, campus_id=None, city=None, state=None):
-    """One resource for the primary category and one for a different secondary category."""
+def for_classification(c, campus_id=None, city=None, state=None, exclude=()):
+    """One resource for the primary category and one for a different secondary category, skipping exclude
+    (cards the student has already seen)."""
     out = []
     for cat in dict.fromkeys(x for x in [c.get("primary_category"), c.get("secondary_category")] if x in TAXONOMY):
-        hit = best(cat, c.get("situation_summary"), campus_id, city, state, exclude={o["card_id"] for o in out})
+        hit = best(cat, c.get("situation_summary"), campus_id, city, state, exclude=set(exclude) | {o["card_id"] for o in out})
         if hit:
             out.append(hit)
     return out

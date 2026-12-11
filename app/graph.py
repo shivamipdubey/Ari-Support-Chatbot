@@ -100,12 +100,21 @@ NEWEST_NOTE = ("\n\nThe last Student line is the newest message. Set primary_cat
                "student raises in that message, using earlier lines as context. Score risk_level from everything the student said.")
 
 
-def followups_in_a_row(history):
+ANSWERS = {"retrieve_resource", "safety", "escalate", "human_review", "handoff", "guard_blocked", "taken_over"}
+
+
+def unanswered_followups(history):
+    """Follow-up questions since Ari last gave an answer. Fixed replies in between (help, empty, rate limit) do not
+    reset it, so a 'help' between two questions cannot buy a third (phase 9: a person was offered only after the fourth)."""
     n = 0
     for h in reversed([h for h in history if h["role"] == "chatbot"]):
-        if h.get("route") != "ask_followup": break
-        n += 1
+        if h.get("route") in ANSWERS: break
+        n += h.get("route") == "ask_followup"
     return n
+
+
+def shown_cards(history):
+    return {i for h in history if h["role"] == "chatbot" for i in h.get("resource_ids") or []}
 
 
 def transcript(history):
@@ -178,7 +187,7 @@ def build_graph(client=None, sender=None, checkpointer=None, log_path=None):
         if st.get("asks"):   # a request for a person or for help, and no risk found: answer the request
             return "canned"
         if st["needs_followup"] and st["followup_question"] and counts.get(c["primary_category"], 0) < S["followup_cap_per_topic"] \
-                and followups_in_a_row(st["conversation_history"]) < S["followup_cap_per_topic"]:   # topic drift must not loop
+                and unanswered_followups(st["conversation_history"]) < S["followup_cap_per_topic"]:   # topic drift must not loop
             return "ask_followup"
         return "retrieve_resource"
 
@@ -210,8 +219,13 @@ def build_graph(client=None, sender=None, checkpointer=None, log_path=None):
         return {"final_response": cap_words(st["followup_question"]), "followup_counts": counts, "route": "ask_followup"}
 
     def retrieve_resource(st: State):
-        return {"resource": retrieve.for_classification(st["classification"], st.get("campus_id"),
-                                                        st.get("home_city"), st.get("home_state"))}
+        """Only cards not yet shown in this session. When every match was shown already, offer a person instead."""
+        where = (st["classification"], st.get("campus_id"), st.get("home_city"), st.get("home_state"))
+        fresh = retrieve.for_classification(*where, exclude=shown_cards(st["conversation_history"]))
+        used_up = not fresh and bool(retrieve.for_classification(*where))
+        # Two follow-ups went unanswered and the model still needs more: stop asking, offer a person.
+        stuck = bool(st["needs_followup"] and st["followup_question"])
+        return {"resource": fresh, "wants_person": st.get("wants_person") or used_up or stuck}
 
     def format_response(st: State):
         c, cards = st["classification"], st.get("resource") or []
@@ -221,14 +235,15 @@ def build_graph(client=None, sender=None, checkpointer=None, log_path=None):
                 campus_sentence=crisis.campus_sentence(esc)).strip(), "route": "safety"}
         # Moderate or higher: steady tone whatever the student picked.
         tone = "steady" if RANK.get(st.get("stored_risk"), 0) >= RANK["moderate"] else st["tone"]
-        if c["primary_category"] == "UNCLEAR" and not cards:
+        offer = st.get("wants_person")   # follow-ups unanswered, or every matching card already shown
+        if c["primary_category"] == "UNCLEAR" and not cards and not offer:
             parts = [REPLIES["unclear"]]
         else:
             parts = [REPLIES["openers"][tone].format(topic=REPLIES["topics"][c["primary_category"]])]
-            if not cards:
-                parts.append(REPLIES["offer_person"] if st.get("campus_id") or st.get("home_city") else REPLIES["no_campus"])
-            elif st["followup_question"] and st["needs_followup"]:   # follow-up cap reached: offer a person too
+            if offer or (not cards and (st.get("campus_id") or st.get("home_city"))):
                 parts.append(REPLIES["offer_person"])
+            elif not cards:
+                parts.append(REPLIES["no_campus"])
         # The word cap covers our own words. Cards are library text, shown whole with their verification label.
         shown = [f"{x['text']} {REPLIES['verification'][x['metadata']['verification']].format(date=x['metadata']['verified_on'])}"
                  for x in cards]

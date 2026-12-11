@@ -354,3 +354,34 @@ def test_clear_risk_on_close_setting_off_keeps_stored_risk(mk, monkeypatch):
     G.chat_turn(g, "a", "I wish I wasn't here", campus_id=CAMPUS)
     assert G.counselor_action(g, "a", "close")["stored_risk"] == "elevated"
     assert G.chat_turn(g, "a", "how do I drop a class?", campus_id=CAMPUS)["route"] == "escalate"
+
+
+def test_a_card_is_never_shown_twice_in_a_session_then_a_person_is_offered(mk):
+    """Phase 9 run 2: students saw the same card 4 to 10 times."""
+    g, f, s, _ = mk(*[reply(primary_category="ACA", secondary_category="")] * 6)
+    seen, outs = [], []
+    for m in ["failing chem", "still failing chem", "chem again", "chem, again", "more chem", "chem"]:
+        out = G.chat_turn(g, "a", m, campus_id=CAMPUS)
+        ids = [c["card_id"] for c in out["resource"]]
+        assert not set(ids) & set(seen), ids
+        seen += ids; outs.append(out)
+    last = outs[-1]
+    assert last["resource"] == [] and G.REPLIES["offer_person"] in last["final_response"] and last["wants_person"] is True
+
+
+def test_person_offered_after_the_second_unanswered_followup_even_with_a_help_reply_between(mk):
+    fq = dict(needs_followup=True, followup_question="Tell me more?")
+    g, f, s, _ = mk(*(reply(primary_category=c, **fq) for c in ["UNCLEAR", "WEL", "HLT"]))
+    routes = [G.chat_turn(g, "a", m, campus_id=CAMPUS)["route"] for m in ["idk", "help", "can't sleep"]]
+    out = G.chat_turn(g, "a", "bed at 3", campus_id=CAMPUS)
+    assert routes == ["ask_followup", "help", "ask_followup"] and out["route"] != "ask_followup"
+    assert G.REPLIES["offer_person"] in out["final_response"] and out["wants_person"] is True
+
+
+def test_unclear_with_no_card_after_two_followups_offers_a_person(mk):
+    fq = dict(primary_category="UNCLEAR", needs_followup=True, followup_question="What's been going on?",
+              situation_summary="The student asks where to buy a parking permit.")
+    g, f, s, _ = mk(*[reply(**fq)] * 3)
+    outs = [G.chat_turn(g, "a", "idk", campus_id=CAMPUS) for _ in range(3)]
+    assert [o["route"] for o in outs] == ["ask_followup", "ask_followup", "retrieve_resource"]
+    assert G.REPLIES["offer_person"] in outs[-1]["final_response"] and outs[-1]["wants_person"] is True
