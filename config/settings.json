@@ -67,5 +67,6 @@
     "stepfun-ai/step-5-preview",
     "mistralai/mistral-large-4-1t-a52b"
   ],
-  "judge_timeout_s": 150
+  "judge_timeout_s": 150,
+  "model_failure_reply": "person_check"
 }

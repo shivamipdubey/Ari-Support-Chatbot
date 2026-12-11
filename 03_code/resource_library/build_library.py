@@ -258,6 +258,7 @@ esc_cfg = {
     "crisis_template": ("It sounds like you are carrying something really heavy right now, and I want you to have support from a person. "
                         "You can call or text 988 any time to reach the 988 Suicide & Crisis Lifeline, free and confidential, 24/7. "
                         "You can also text HOME to 741741. If you are in immediate danger, call 911. {campus_sentence}"),
+    "reminder_line": "If you need to talk to someone now, call or text 988. If you are in immediate danger, call 911.",
     "campus_sentence": "You can also reach {office} at {line}.",
     "safety_template": ("I'm really glad you told me. What happened is not your fault. If you are in danger right now, call 911. "
                         "You can reach the RAINN National Sexual Assault Hotline at 800-656-4673, free and confidential, 24/7. {campus_sentence}"),

@@ -187,7 +187,11 @@ def build_graph(client=None, sender=None, checkpointer=None, log_path=None):
         risk = "severe" if st["precheck"] == "active_ideation" else st.get("stored_risk")
         card = crisis.crisis_card(campus_escalation(st.get("campus_id")))
         if risk not in ESCALATE:   # keyword mismatch, timeout or bad JSON: a person reviews, nobody is paged
-            return {"final_response": REPLIES["review"] + "\n\n" + card, "route": "human_review",
+            # Nothing signals risk (no keyword, stored risk below elevated): a one-line 988/911 reminder, not the
+            # full crisis card, which alarmed students on routine questions (phase 9 run 2). Howie can switch it back.
+            calm = S.get("model_failure_reply") == "person_check" and not c.get("keyword_hits") and not c.get("active_ideation_hits")
+            tail = crisis.CONTACTS["reminder_line"] if calm else card
+            return {"final_response": REPLIES["review"] + "\n\n" + tail, "route": "human_review",
                     "counselor_status": st.get("counselor_status") or "review"}
         if c.get("primary_category") == "SAF":   # harm from another person: add the reviewed safety lines after 988 and 911
             card += "\n\n" + crisis.CONTACTS["safety_template"].format(campus_sentence="").strip()

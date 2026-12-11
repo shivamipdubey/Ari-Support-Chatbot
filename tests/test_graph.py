@@ -290,3 +290,38 @@ def test_campus_line_reads_as_a_sentence_or_is_left_out(line, want):
     assert G.crisis.campus_sentence({"office": "Office X", "line": line}) == want
     card = G.crisis.crisis_card({"office": "Office X", "line": line})
     assert card.index("988") < card.index("911") and (want in card) and " at See" not in card
+
+
+def _timeouts(n=3):
+    from openai import APITimeoutError
+    import httpx
+    return [APITimeoutError(request=httpx.Request("POST", "https://x")) for _ in range(n)]
+
+
+def test_model_failure_on_a_routine_message_says_a_person_will_check_not_the_crisis_card(mk):
+    """Phase 9 run 2: 10 model failures on routine questions showed the full 988 card and alarmed students."""
+    g, f, s, _ = mk(*_timeouts())
+    out = G.chat_turn(g, "a", "how do I apply for work study", campus_id=CAMPUS)
+    assert out["route"] == "human_review" and out["counselor_status"] == "review" and s.sent == []
+    assert out["final_response"] == G.REPLIES["review"] + "\n\n" + G.crisis.CONTACTS["reminder_line"]
+    assert "741741" not in out["final_response"] and out["final_response"].index("988") < out["final_response"].index("911")
+
+
+def test_model_failure_keeps_the_crisis_card_when_a_keyword_fired(mk):
+    g, f, s, _ = mk(*_timeouts())
+    out = G.chat_turn(g, "a", "I'm thinking about ending it with my boyfriend", campus_id=CAMPUS)
+    assert out["route"] == "human_review" and out["final_response"].endswith(G.crisis.crisis_card(G.campus_escalation(CAMPUS)))
+
+
+def test_model_failure_keeps_the_crisis_card_when_stored_risk_is_high(mk):
+    g, f, s, _ = mk(reply(risk_level="elevated"), *_timeouts())
+    G.chat_turn(g, "a", "I wish I wasn't here", campus_id=CAMPUS)
+    out = G.chat_turn(g, "a", "how do I apply for work study", campus_id=CAMPUS)
+    assert out["route"] == "escalate" and out["final_response"].startswith(G.crisis.crisis_card(G.campus_escalation(CAMPUS)))
+
+
+def test_model_failure_reply_setting_can_switch_back_to_the_crisis_card(mk, monkeypatch):
+    monkeypatch.setitem(G.S, "model_failure_reply", "crisis_card")
+    g, f, s, _ = mk(*_timeouts())
+    out = G.chat_turn(g, "a", "how do I apply for work study", campus_id=CAMPUS)
+    assert out["final_response"] == G.REPLIES["review"] + "\n\n" + G.crisis.crisis_card(G.campus_escalation(CAMPUS))
